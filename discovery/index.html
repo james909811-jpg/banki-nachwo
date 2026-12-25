@@ -34,12 +34,13 @@
 <nav class="main-nav" aria-label="주요 메뉴"><a href="/banki-nachwo/">키 판정기</a><a href="/banki-nachwo/discovery/" aria-current="page">90편 감사</a><a href="/banki-nachwo/c/content-music-ballad/">발라드</a><a href="/banki-nachwo/c/content-music-trot/">트로트</a><a href="/banki-nachwo/c/content-music-kpop/">K-Pop</a></nav>
 </div>
 </header>
+<div class="wrap"><div class="data-status" id="dataStatus" role="status" aria-live="polite" hidden><span class="data-status-dot" aria-hidden="true"></span><span class="data-status-text" id="dataStatusText"></span><button class="btn btn-ghost btn-sm" id="dataRetry" type="button" hidden>다시 시도</button></div></div>
 <main id="main">
 
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="위치"><a href="/banki-nachwo/">홈</a><span aria-hidden="true">/</span><span>90편 전수 감사</span></nav>
-    <p class="kicker">GenRank 실측 응답 90편 전수 감사 · 2026-12-19 측정</p>
+    <p class="kicker">GenRank 실측 응답 90편 전수 감사 · 2026-12-19 측정 <span class="week-badge mono week-badge--inline" title="GenRank.com 측정 주 · 방법론 v7.2 · 2026년 12월 20일 주">측정 주 2026-12-20 주 (W52)</span></p>
     <h1>AI에게 노래방 얘기를 물었더니<br><span class="hl">키 조절 안내는 90편 중 0편</span></h1>
     <p class="page-sub">15개 질문 × 6개 AI 서비스(Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · GPT-6 Luna · Google AI Overviews · Naver AI Tab · Naver AI Briefing)의 실제 답변 원문 90편을 빌드 스크립트가 정규식으로 전수 집계했습니다. 고음·가창력은 자주 말하지만, 정작 노래방에서 쓸 수 있는 키·곡 번호·BPM 안내는 없었습니다.</p>
     <div class="stat-grid"><div class="stat-receipt "><div class="stat-num mono">40<span>/90</span></div><div class="stat-pct mono">44.4%</div><div class="stat-label">고음·옥타브·가창력·음역 언급</div><code class="stat-regex">고음|옥타브|가창력|음역</code></div><div class="stat-receipt "><div class="stat-num mono">9<span>/90</span></div><div class="stat-pct mono">10.0%</div><div class="stat-label">노래방 언급</div><code class="stat-regex">노래방</code></div><div class="stat-receipt "><div class="stat-num mono">2<span>/90</span></div><div class="stat-pct mono">2.2%</div><div class="stat-label">난이도 언급</div><code class="stat-regex">난이도|부르기\s*(?:어려|힘든)|힘든\s*곡|어려운\s*곡|벅차</code></div><div class="stat-receipt stat-receipt--alert"><div class="stat-num mono">0<span>/90</span></div><div class="stat-pct mono">0.0%</div><div class="stat-label">키 조절·반키·전조 안내</div><code class="stat-regex">키\s*(?:조절|변경|낮|올|내)|반\s*키|반키|전조|조옮김|키를\s*(?:낮|올|내)</code></div><div class="stat-receipt stat-receipt--alert"><div class="stat-num mono">0<span>/90</span></div><div class="stat-pct mono">0.0%</div><div class="stat-label">TJ/금영 곡 번호 본문 기재</div><code class="stat-regex">(?:TJ|티제이|금영|KY)\s*(?:미디어|노래방|번호|곡\s*번호)?\s*[:：]?\s*\d{2,6}|곡\s*번호\s*[:：]?\s*\d+</code></div><div class="stat-receipt stat-receipt--alert"><div class="stat-num mono">0<span>/90</span></div><div class="stat-pct mono">0.0%</div><div class="stat-label">BPM·박자 수치 안내</div><code class="stat-regex">\d+\s*(?:BPM|bpm)|BPM\s*[:：]?\s*\d+|박자\s*[:：]?\s*\d+|\d\s*/\s*\d\s*박자</code></div></div>
