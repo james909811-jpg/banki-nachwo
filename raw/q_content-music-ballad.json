@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": null,
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:08:35.225Z"
+  },
+  "category": {
+    "key": "content-music-ballad",
+    "name_ko": "발라드 및 R&B",
+    "name_en": "Ballad & R&B",
+    "name_ja": "バラード・R&B",
+    "level": 3,
+    "geo_mode": null,
+    "priority": null,
+    "t": "person"
+  },
+  "total": 5,
+  "questions": [
+    {
+      "id": "ee3e2ac2-c5ff-4abf-be8b-d5a753cf2f0a",
+      "slug": "music-ballad-best-general",
+      "text": "역대 최고의 발라드 가수 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "a8c172d7-1b20-40a3-a7e3-dffb7714104e",
+      "slug": "music-ballad-best-general-2",
+      "text": "요즘 인기 있는 발라드 가수 추천해 줘",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "74b9b4fe-e2da-4cfe-9f11-5bc5fe0741d0",
+      "slug": "music-ballad-best-general-3",
+      "text": "드라마 OST 많이 부른 발라드 가수 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "6f5c5490-164f-44b5-adc4-6e1cbe797f0a",
+      "slug": "music-ballad-best-general-4",
+      "text": "국내 R&B 가수 중에 실력파 추천해 줘",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "c79f6692-c136-49e2-a030-4c61d74269cc",
+      "slug": "music-ballad-best-general-5",
+      "text": "가창력 좋은 여자 발라드 가수 추천해 줘",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    }
+  ]
+}

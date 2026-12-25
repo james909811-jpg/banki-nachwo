@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://james909811-jpg.github.io/banki-nachwo/sitemap.xml

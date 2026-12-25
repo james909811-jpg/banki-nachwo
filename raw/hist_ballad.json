@@ -1,0 +1,814 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": "2026-12-20",
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:10:44.682Z"
+  },
+  "category": {
+    "key": "content-music-ballad",
+    "name_ko": "발라드 및 R&B",
+    "name_en": "Ballad & R&B",
+    "name_ja": "バラード・R&B",
+    "level": 3,
+    "geo_mode": null
+  },
+  "weeks": [
+    {
+      "week_start": "2026-11-01",
+      "methodology_version": "4.2"
+    },
+    {
+      "week_start": "2026-11-08",
+      "methodology_version": "4.2"
+    },
+    {
+      "week_start": "2026-11-15",
+      "methodology_version": "4.3"
+    },
+    {
+      "week_start": "2026-11-22",
+      "methodology_version": "4.3"
+    },
+    {
+      "week_start": "2026-11-29",
+      "methodology_version": "4.3"
+    },
+    {
+      "week_start": "2026-12-06",
+      "methodology_version": "7.0"
+    },
+    {
+      "week_start": "2026-12-13",
+      "methodology_version": "7.1"
+    },
+    {
+      "week_start": "2026-12-20",
+      "methodology_version": "7.2"
+    }
+  ],
+  "entities": [
+    {
+      "id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "slug": "성시경",
+      "name": "성시경",
+      "current_rank": 1
+    },
+    {
+      "id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "slug": "백지영",
+      "name": "백지영",
+      "current_rank": 2
+    },
+    {
+      "id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "slug": "거미",
+      "name": "거미",
+      "current_rank": 3
+    },
+    {
+      "id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "slug": "박정현",
+      "name": "박정현",
+      "current_rank": 4
+    },
+    {
+      "id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "slug": "박효신",
+      "name": "박효신",
+      "current_rank": 5
+    },
+    {
+      "id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "slug": "린-가수",
+      "name": "린 (가수)",
+      "current_rank": 6
+    },
+    {
+      "id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "slug": "김범수-가수",
+      "name": "김범수 (가수)",
+      "current_rank": 7
+    },
+    {
+      "id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "slug": "신승훈",
+      "name": "신승훈",
+      "current_rank": 8
+    },
+    {
+      "id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "slug": "나얼",
+      "name": "나얼",
+      "current_rank": 9
+    },
+    {
+      "id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "slug": "dean-딘",
+      "name": "DEAN (딘)",
+      "current_rank": 10
+    },
+    {
+      "id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "slug": "이문세",
+      "name": "이문세",
+      "current_rank": 12
+    },
+    {
+      "id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "slug": "크러쉬",
+      "name": "크러쉬",
+      "current_rank": 13
+    },
+    {
+      "id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "slug": "에일리",
+      "name": "에일리",
+      "current_rank": 14
+    },
+    {
+      "id": "df971889-7f9e-4238-95ac-17f686617230",
+      "slug": "폴킴",
+      "name": "폴킴",
+      "current_rank": 15
+    }
+  ],
+  "points": [
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 1,
+      "score": 131.4602
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 2,
+      "score": 115.7719
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 104.138
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 4,
+      "score": 94.3372
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 5,
+      "score": 86.6742
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 6,
+      "score": 86.5438
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 7,
+      "score": 73.611
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 8,
+      "score": 68.5819
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 9,
+      "score": 62.7358
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 10,
+      "score": 62.4511
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 11,
+      "score": 58.9034
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 12,
+      "score": 57.2774
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 14,
+      "score": 52.6449
+    },
+    {
+      "week_start": "2026-11-01",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 15,
+      "score": 48.4401
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 1,
+      "score": 130.0886
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 2,
+      "score": 124.1422
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 109.2932
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 4,
+      "score": 88.6981
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 5,
+      "score": 84.1756
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 6,
+      "score": 73.903
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 7,
+      "score": 71.572
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 8,
+      "score": 70.2281
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 9,
+      "score": 65.5106
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 10,
+      "score": 62.8946
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 11,
+      "score": 60.1992
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 12,
+      "score": 60.0025
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 14,
+      "score": 52.9443
+    },
+    {
+      "week_start": "2026-11-08",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 16,
+      "score": 45.0574
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 1,
+      "score": 129.7459
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 2,
+      "score": 127.4621
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 3,
+      "score": 127.0465
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 4,
+      "score": 81.9484
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 5,
+      "score": 79.7875
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 6,
+      "score": 74.5358
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 7,
+      "score": 67.551
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 8,
+      "score": 64.6211
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 9,
+      "score": 63.3826
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 10,
+      "score": 57.5444
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 11,
+      "score": 57.5428
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 12,
+      "score": 53.8561
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 13,
+      "score": 51.3687
+    },
+    {
+      "week_start": "2026-11-15",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 20,
+      "score": 38.567
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 1,
+      "score": 136.0939
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 2,
+      "score": 133.1917
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 115.9242
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 4,
+      "score": 92.1952
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 5,
+      "score": 91.7076
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 6,
+      "score": 70.4787
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 7,
+      "score": 65.9494
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 8,
+      "score": 63.3174
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 9,
+      "score": 62.1617
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 10,
+      "score": 59.2059
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 11,
+      "score": 56.1311
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 12,
+      "score": 53.4716
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 13,
+      "score": 50.5242
+    },
+    {
+      "week_start": "2026-11-22",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 14,
+      "score": 47.8385
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 1,
+      "score": 138.233
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 2,
+      "score": 134.0939
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 125.1746
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 4,
+      "score": 93.3598
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 5,
+      "score": 90.6552
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 6,
+      "score": 70.6682
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 7,
+      "score": 61.8145
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 8,
+      "score": 59.6005
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 9,
+      "score": 59.5204
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 10,
+      "score": 58.4829
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 11,
+      "score": 56.2328
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 12,
+      "score": 55.5919
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 14,
+      "score": 49.5942
+    },
+    {
+      "week_start": "2026-11-29",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 16,
+      "score": 48.2294
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 1,
+      "score": 144.5269
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 2,
+      "score": 142.8847
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 127.6284
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 4,
+      "score": 100.3304
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 5,
+      "score": 91.4485
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 6,
+      "score": 75.8551
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 7,
+      "score": 69.4316
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 8,
+      "score": 66.272
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 9,
+      "score": 60.7802
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 10,
+      "score": 59.0774
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 12,
+      "score": 55.401
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 14,
+      "score": 50.7078
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 15,
+      "score": 49.3446
+    },
+    {
+      "week_start": "2026-12-06",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 16,
+      "score": 47.9212
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 1,
+      "score": 157.0633
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 2,
+      "score": 152.2387
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 122.5569
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 4,
+      "score": 104.3495
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 5,
+      "score": 97.6368
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 6,
+      "score": 78.3515
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 7,
+      "score": 78.3252
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 8,
+      "score": 73.7802
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 9,
+      "score": 63.4797
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 10,
+      "score": 63.3291
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 12,
+      "score": 60.8543
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 13,
+      "score": 54.5855
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 15,
+      "score": 53.5422
+    },
+    {
+      "week_start": "2026-12-13",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 16,
+      "score": 52.3866
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "rank": 1,
+      "score": 157.6345
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "rank": 2,
+      "score": 150.5897
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "rank": 3,
+      "score": 138.6569
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "rank": 4,
+      "score": 112.6719
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "rank": 5,
+      "score": 91.516
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "rank": 6,
+      "score": 88.3581
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "rank": 7,
+      "score": 79.4931
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "rank": 8,
+      "score": 68.2198
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "rank": 9,
+      "score": 66.8685
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "rank": 10,
+      "score": 65.5931
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "rank": 12,
+      "score": 60.1122
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "rank": 13,
+      "score": 57.0389
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "rank": 14,
+      "score": 57.0049
+    },
+    {
+      "week_start": "2026-12-20",
+      "entity_id": "df971889-7f9e-4238-95ac-17f686617230",
+      "rank": 15,
+      "score": 53.2598
+    }
+  ]
+}

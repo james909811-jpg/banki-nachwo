@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": null,
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:08:36.735Z"
+  },
+  "category": {
+    "key": "content-music-trot",
+    "name_ko": "트로트",
+    "name_en": "Trot",
+    "name_ja": "トロット",
+    "level": 3,
+    "geo_mode": null,
+    "priority": null,
+    "t": "person"
+  },
+  "total": 5,
+  "questions": [
+    {
+      "id": "c2c1bb9b-edbd-473a-ab16-5ba2135ab635",
+      "slug": "music-trot-best-general",
+      "text": "요즘 인기 있는 트로트 가수 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "13f94b66-1752-4c01-b35d-f46532c1f8c6",
+      "slug": "music-trot-best-general-2",
+      "text": "역대 레전드 트로트 가수 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "a4d34ad1-0287-4dfb-a7a7-568f768bd1ad",
+      "slug": "music-trot-best-general-3",
+      "text": "요즘 뜨는 신인 트로트 가수 추천해 줘",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "2b1ff126-c472-45b2-b810-9e354edde667",
+      "slug": "music-trot-best-general-4",
+      "text": "인기 많은 여자 트로트 가수 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "cf314859-bc68-4cc0-abad-2e08a4c5bd30",
+      "slug": "music-trot-best-general-5",
+      "text": "부모님 모시고 콘서트 가기 좋은 트로트 가수 추천해 줘",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": null,
+        "search_component": null,
+        "estimate_component": null,
+        "basis": "none",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    }
+  ]
+}

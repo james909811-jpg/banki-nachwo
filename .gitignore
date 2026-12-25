@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 비밀값 — API 키는 GitHub Actions secret(GENRANK_API_KEY)에만 저장
+.env
+.env.*
+*.secret
+*.secret.*
+raw/*.secret*
+raw/*.tmp
+dist/**/*.tmp
+
+# 도구 · OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+
+# 로컬 빌드 메모
+*.local

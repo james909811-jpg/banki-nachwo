@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": null,
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:08:38.222Z"
+  },
+  "category": {
+    "key": "content-music-kpop",
+    "name_ko": "K-Pop",
+    "name_en": "K-Pop",
+    "name_ja": "K-POP",
+    "level": 3,
+    "geo_mode": null,
+    "priority": null,
+    "t": "person"
+  },
+  "total": 9,
+  "questions": [
+    {
+      "id": "65ab3a97-931b-45f1-b3a3-090e1374372c",
+      "slug": "music-kpop-best-general",
+      "text": "요즘 인기 있는 걸그룹 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 100,
+        "search_component": null,
+        "estimate_component": 100,
+        "basis": "estimate_only",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 2
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 1
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 1
+        }
+      ],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "f246e19d-48d0-4899-9f84-5a8e019173d0",
+      "slug": "music-kpop-best-general-2",
+      "text": "요즘 인기 있는 보이그룹 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 85.71,
+        "search_component": null,
+        "estimate_component": 85.71,
+        "basis": "estimate_only",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 3
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 2
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 2
+        }
+      ],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "5d917058-ca63-414f-b5c5-626093cd1af5",
+      "slug": "popular-k-pop-artists-ko",
+      "text": "가장 인기 있는 케이팝 아티스트는?",
+      "intent": null,
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 60.72,
+        "search_component": 50,
+        "estimate_component": 71.43,
+        "basis": "combined",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": {
+        "naver_pc": 0,
+        "naver_mobile": null,
+        "google": null,
+        "fetched_at": "2026-12-09T04:25:56.877+00:00"
+      },
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 1
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 4
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 3
+        }
+      ],
+      "first_measured_week": "2026-05-10",
+      "weeks_measured": 15,
+      "gate": null
+    },
+    {
+      "id": "28e0bd41-12f5-4e6f-b2bb-e5389c7c3a68",
+      "slug": "music-kpop-best-general-5",
+      "text": "인기 많은 케이팝 솔로 가수 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 57.14,
+        "search_component": null,
+        "estimate_component": 57.14,
+        "basis": "estimate_only",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 6
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 3
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 4
+        }
+      ],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "51962cd1-cad3-4812-bd7a-e32d5ff76f50",
+      "slug": "music-kpop-best-general-3",
+      "text": "역대 레전드 아이돌 그룹 누구야?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 42.86,
+        "search_component": null,
+        "estimate_component": 42.86,
+        "basis": "estimate_only",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 5
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 5
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 5
+        }
+      ],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "5298799e-d20e-46d0-bbdd-9ae7ff230fd3",
+      "slug": "k-pop-groups-influential-globally-ko",
+      "text": "글로벌하게 가장 영향력 있는 케이팝 그룹은?",
+      "intent": null,
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 39.28,
+        "search_component": 50,
+        "estimate_component": 28.57,
+        "basis": "combined",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": {
+        "naver_pc": 0,
+        "naver_mobile": null,
+        "google": null,
+        "fetched_at": "2026-12-09T04:24:52.984+00:00"
+      },
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 4
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 6
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 7
+        }
+      ],
+      "first_measured_week": "2026-05-10",
+      "weeks_measured": 15,
+      "gate": null
+    },
+    {
+      "id": "54f09271-61fd-4107-9291-0a5b3b138a99",
+      "slug": "music-kpop-best-general-6",
+      "text": "올해 데뷔한 신인 아이돌 중에 주목할 그룹 있어?",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 14.29,
+        "search_component": null,
+        "estimate_component": 14.29,
+        "basis": "estimate_only",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 7
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 7
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 6
+        }
+      ],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "d607d70d-9d77-4546-9475-17cda7886dda",
+      "slug": "music-kpop-best-general-4",
+      "text": "라이브 잘하는 아이돌 추천해 줘",
+      "intent": "best",
+      "topic": null,
+      "region_id": null,
+      "status": "active",
+      "retired_at": null,
+      "replaced_by": null,
+      "rank": {
+        "score": 0,
+        "search_component": null,
+        "estimate_component": 0,
+        "basis": "estimate_only",
+        "computed_at": "2026-12-09T05:02:46.076+00:00"
+      },
+      "signals": null,
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "rank": 8
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 8
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 8
+        }
+      ],
+      "first_measured_week": "2026-10-25",
+      "weeks_measured": 9,
+      "gate": null
+    },
+    {
+      "id": "730549c8-4482-49f1-aa90-126cb8575b77",
+      "slug": "k-pop-acts-new-fans-ko",
+      "text": "입문자에게 추천할 케이팝 아티스트는?",
+      "intent": null,
+      "topic": null,
+      "region_id": null,
+      "status": "retired",
+      "retired_at": "2026-10-23T01:39:08.087+00:00",
+      "replaced_by": "music-kpop-best-general",
+      "rank": {
+        "score": 50,
+        "search_component": 100,
+        "estimate_component": 0,
+        "basis": "combined",
+        "computed_at": "2026-10-22T06:04:52.502+00:00"
+      },
+      "signals": {
+        "naver_pc": 0,
+        "naver_mobile": null,
+        "google": null,
+        "fetched_at": "2026-10-22T03:20:53.237+00:00"
+      },
+      "estimates": [
+        {
+          "model_id": "google/gemini-3.6-flash",
+          "rank": 3
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "rank": 3
+        },
+        {
+          "model_id": "openai/gpt-6-luna",
+          "rank": 2
+        }
+      ],
+      "first_measured_week": "2026-05-10",
+      "weeks_measured": 6,
+      "gate": null
+    }
+  ]
+}

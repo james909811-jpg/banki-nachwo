@@ -1,0 +1,1139 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": "2026-12-20",
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:10:30.701Z"
+  },
+  "category": {
+    "key": "content-music-trot",
+    "name_ko": "트로트",
+    "name_en": "Trot",
+    "name_ja": "トロット",
+    "level": 3,
+    "geo_mode": null
+  },
+  "window": {
+    "from_week": "2026-11-29",
+    "to_week": "2026-12-20"
+  },
+  "surfaces": [
+    {
+      "model_id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "role": "scored",
+      "weight": 25
+    },
+    {
+      "model_id": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing",
+      "role": "scored",
+      "weight": 23
+    },
+    {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "role": "scored",
+      "weight": 19
+    },
+    {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "role": "scored",
+      "weight": 16
+    },
+    {
+      "model_id": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews",
+      "role": "scored",
+      "weight": 9
+    },
+    {
+      "model_id": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab",
+      "role": "scored",
+      "weight": 8
+    }
+  ],
+  "rows": [
+    {
+      "id": "965e81de-645f-44fd-a87b-588bc20cc08f",
+      "slug": "송가인",
+      "name": "송가인",
+      "rank": 1,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 13
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 13
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 12
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 7
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 65
+      }
+    },
+    {
+      "id": "b4aa18f4-70a4-43e3-8717-7fc07e804a56",
+      "slug": "임영웅",
+      "name": "임영웅",
+      "rank": 2,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 12
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 11
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 11
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 7
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 59
+      }
+    },
+    {
+      "id": "a8ae087e-5781-4552-933b-8d903c86caca",
+      "slug": "장윤정",
+      "name": "장윤정",
+      "rank": 3,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 12
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 11
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 9
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 57
+      }
+    },
+    {
+      "id": "19f775d9-ba63-4023-9f8a-de5d7e521f7c",
+      "slug": "이찬원",
+      "name": "이찬원",
+      "rank": 4,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 8
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 47
+      }
+    },
+    {
+      "id": "66467010-f6ab-4137-a829-f301f2ffc90c",
+      "slug": "박지현",
+      "name": "박지현",
+      "rank": 5,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 9
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 4
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 37
+      }
+    },
+    {
+      "id": "61074347-98f0-4e25-9f65-434ad957a029",
+      "slug": "전유진",
+      "name": "전유진",
+      "rank": 6,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 11
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 5
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 37
+      }
+    },
+    {
+      "id": "394dda58-cc2b-4af6-b53c-4abf59794009",
+      "slug": "김다현",
+      "name": "김다현",
+      "rank": 7,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 5
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 35
+      }
+    },
+    {
+      "id": "459d4098-363e-4b12-8640-3168010dee78",
+      "slug": "영탁",
+      "name": "영탁",
+      "rank": 8,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 5
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 37
+      }
+    },
+    {
+      "id": "c268f960-6dcc-4d08-a0c7-43068248c99e",
+      "slug": "남진",
+      "name": "남진",
+      "rank": 9,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 6
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 30
+      }
+    },
+    {
+      "id": "c7b9cf07-3ffe-4bc4-8d47-191d99fa4ed3",
+      "slug": "주현미",
+      "name": "주현미",
+      "rank": 10,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 6
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 33
+      }
+    },
+    {
+      "id": "00721885-36dc-44eb-9324-d8fa59ba1078",
+      "slug": "김용빈-트로트-가수",
+      "name": "김용빈 (트로트 가수)",
+      "rank": 11,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 2
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 6
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 26
+      }
+    },
+    {
+      "id": "7dab5b68-e1e7-473a-bd86-1d60dcf091f7",
+      "slug": "성리",
+      "name": "성리",
+      "rank": 12,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 8
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 6
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 28
+      }
+    },
+    {
+      "id": "55b522de-4cc0-4074-8972-84f18bbbf23e",
+      "slug": "박서진",
+      "name": "박서진",
+      "rank": 13,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 2
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 7
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 27
+      }
+    },
+    {
+      "id": "b87c040d-75c1-459f-bd6a-6a6864e0e7ff",
+      "slug": "이미자",
+      "name": "이미자",
+      "rank": 14,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 0
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 2
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 18
+      }
+    },
+    {
+      "id": "d3ef43f4-0361-43ab-9c3e-9ccb36b5f169",
+      "slug": "나훈아",
+      "name": "나훈아",
+      "rank": 15,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 4
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 22
+      }
+    },
+    {
+      "id": "859c6bd5-6b3a-41f8-8a90-f47111b95f37",
+      "slug": "양지은",
+      "name": "양지은",
+      "rank": 16,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 10
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 3
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 22
+      }
+    },
+    {
+      "id": "c53bf551-724b-4461-b141-a28bfea4ef6a",
+      "slug": "진성",
+      "name": "진성",
+      "rank": 17,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 7
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 26
+      }
+    },
+    {
+      "id": "96702731-28a9-4ede-9866-53df3b730dd8",
+      "slug": "김연자",
+      "name": "김연자",
+      "rank": 18,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 3
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 24
+      }
+    },
+    {
+      "id": "f666acee-8dae-47bc-8c01-4ec97138f190",
+      "slug": "장한별",
+      "name": "장한별",
+      "rank": 19,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 0
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 6
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 23
+      }
+    },
+    {
+      "id": "b56acecc-0de8-423e-bf33-82511ce6cf5e",
+      "slug": "강혜연",
+      "name": "강혜연",
+      "rank": 20,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 2
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 1
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 4
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 19
+      }
+    },
+    {
+      "id": "e1efe10c-8253-4cf8-b2ad-82cd294db135",
+      "slug": "홍지윤",
+      "name": "홍지윤",
+      "rank": 21,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 2
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 2
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 7
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 2
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 2
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 20
+      }
+    },
+    {
+      "id": "6dc3cdf2-d370-423a-8df4-5d914ce3ba83",
+      "slug": "설운도",
+      "name": "설운도",
+      "rank": 22,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 0
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 4
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 22
+      }
+    },
+    {
+      "id": "ae1e28c8-6d28-410c-8da9-e35a75b06c6a",
+      "slug": "김태연",
+      "name": "김태연",
+      "rank": 23,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 0
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 6
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 3
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 18
+      }
+    },
+    {
+      "id": "3dd461e9-f1bc-4562-9fa8-c26a4859e54e",
+      "slug": "태진아",
+      "name": "태진아",
+      "rank": 24,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 0
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 5
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 3
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 20
+      }
+    },
+    {
+      "id": "0761c00c-1aa0-4d59-945e-8fb7d32d46dd",
+      "slug": "송대관",
+      "name": "송대관",
+      "rank": 25,
+      "pinned": false,
+      "cells": [
+        {
+          "model_id": "openai/gpt-6-luna",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/naver-ai-overview",
+          "trials": 20,
+          "mentions": 0
+        },
+        {
+          "model_id": "anthropic/claude-haiku-5.5",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "google/gemini-3.5-flash-lite",
+          "trials": 20,
+          "mentions": 4
+        },
+        {
+          "model_id": "serpapi/google-ai-overview",
+          "trials": 20,
+          "mentions": 3
+        },
+        {
+          "model_id": "serpapi/naver-ai-mode",
+          "trials": 20,
+          "mentions": 2
+        }
+      ],
+      "total": {
+        "trials": 120,
+        "mentions": 17
+      }
+    }
+  ]
+}

@@ -1,0 +1,1551 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": null,
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:08:34.156Z"
+  },
+  "total": 622,
+  "categories": [
+    {
+      "key": "people",
+      "name_ko": "인물",
+      "name_en": "People",
+      "name_ja": "人物",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 104,
+      "regional_questions": 0,
+      "brands": 3453,
+      "leaders": [
+        {
+          "id": "30cdf4d3-501e-449f-8015-4b000020fe16",
+          "slug": "방탄소년단",
+          "name": "방탄소년단",
+          "score": 663.5155
+        },
+        {
+          "id": "b4aa18f4-70a4-43e3-8717-7fc07e804a56",
+          "slug": "임영웅",
+          "name": "임영웅",
+          "score": 396.4031
+        },
+        {
+          "id": "e3e50e4d-b868-4640-b0d7-cde1d36791e2",
+          "slug": "taylor-swift-2",
+          "name": "Taylor Swift",
+          "score": 384.7131
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "products",
+      "name_ko": "제품",
+      "name_en": "Products",
+      "name_ja": "製品",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 996,
+      "regional_questions": 0,
+      "brands": 51570,
+      "leaders": [
+        {
+          "id": "47b65312-286a-45b9-9923-3ffcb93e0934",
+          "slug": "유니클로",
+          "name": "유니클로",
+          "score": 1200.7039
+        },
+        {
+          "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
+          "slug": "무신사-스탠다드",
+          "name": "무신사 스탠다드",
+          "score": 874.7826
+        },
+        {
+          "id": "482b4141-201f-4304-850e-e4f6bdf3ae72",
+          "slug": "다이소",
+          "name": "다이소",
+          "score": 850.2235
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "software",
+      "name_ko": "소프트웨어 및 디지털 제품",
+      "name_en": "Software & Digital Products",
+      "name_ja": "ソフトウェア・デジタルサービス",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 432,
+      "regional_questions": 0,
+      "brands": 8352,
+      "leaders": [
+        {
+          "id": "82371df6-bbd8-4d4d-b0ee-3ccbd98bcd63",
+          "slug": "chatgpt-2",
+          "name": "ChatGPT",
+          "score": 1476.4499
+        },
+        {
+          "id": "b25d897d-876e-49a3-9d7d-8425d4c26b31",
+          "slug": "notion-2",
+          "name": "Notion",
+          "score": 1099.7301
+        },
+        {
+          "id": "5eef8fe8-6671-4efd-a8d4-083eefecef35",
+          "slug": "캔바-canva",
+          "name": "캔바 (Canva)",
+          "score": 1046.6407
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "services",
+      "name_ko": "서비스",
+      "name_en": "Services",
+      "name_ja": "サービス",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 970,
+      "regional_questions": 3573,
+      "brands": 28356,
+      "leaders": [
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "slug": "숨고",
+          "name": "숨고",
+          "score": 2434.3888
+        },
+        {
+          "id": "97b295eb-db2f-4622-9d34-f2e2a175313d",
+          "slug": "서울아산병원",
+          "name": "서울아산병원",
+          "score": 1493.772
+        },
+        {
+          "id": "ac85ca45-0e92-41f2-90ec-a35efb9884ce",
+          "slug": "서울대학교병원",
+          "name": "서울대학교병원",
+          "score": 1404.0214
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "content",
+      "name_ko": "콘텐츠 및 미디어",
+      "name_en": "Content & Media",
+      "name_ja": "コンテンツ・メディア",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 225,
+      "regional_questions": 0,
+      "brands": 9652,
+      "leaders": [
+        {
+          "id": "fb3ee194-cfd7-4ee9-8d6a-b197198f992b",
+          "slug": "넷플릭스",
+          "name": "넷플릭스",
+          "score": 603.9029
+        },
+        {
+          "id": "3c22e0c7-cd8f-4ae0-9b2e-a3e38c964ea0",
+          "slug": "stardew-valley-2",
+          "name": "Stardew Valley",
+          "score": 399.1943
+        },
+        {
+          "id": "7a5845ab-b84a-491c-9979-897f450729bb",
+          "slug": "아주-작은-습관의-힘",
+          "name": "아주 작은 습관의 힘",
+          "score": 357.5123
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "places",
+      "name_ko": "장소 및 위치",
+      "name_en": "Places & Locations",
+      "name_ja": "場所・スポット",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 74,
+      "regional_questions": 38,
+      "brands": 3936,
+      "leaders": [
+        {
+          "id": "be239a1b-395a-43d6-b4bd-45a69209da7b",
+          "slug": "일본",
+          "name": "일본",
+          "score": 402.4616
+        },
+        {
+          "id": "3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+          "slug": "제주",
+          "name": "제주",
+          "score": 367.1411
+        },
+        {
+          "id": "73721fd0-5804-4b1a-a840-008ae82800cd",
+          "slug": "베트남",
+          "name": "베트남",
+          "score": 331.761
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "organizations",
+      "name_ko": "조직",
+      "name_en": "Organizations",
+      "name_ja": "組織・団体",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 52,
+      "regional_questions": 0,
+      "brands": 2019,
+      "leaders": [
+        {
+          "id": "7c0557db-aa58-47d1-aed4-0f78e69619bf",
+          "slug": "애플",
+          "name": "애플",
+          "score": 295.3691
+        },
+        {
+          "id": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+          "slug": "samsung-electronics-2",
+          "name": "Samsung Electronics",
+          "score": 285.1078
+        },
+        {
+          "id": "e639316e-dbbe-4a38-bf0e-952662ee7da9",
+          "slug": "서울대학교",
+          "name": "서울대학교",
+          "score": 282.7582
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "activities",
+      "name_ko": "활동 및 실천",
+      "name_en": "Activities & Practices",
+      "name_ja": "アクティビティ・プラクティス",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 5,
+      "regional_questions": 0,
+      "brands": 479,
+      "leaders": [
+        {
+          "id": "823de738-203e-4a12-983f-f32a681089de",
+          "slug": "python-2",
+          "name": "Python",
+          "score": 100
+        },
+        {
+          "id": "e503242a-5cab-444e-be6b-f8cd323277b5",
+          "slug": "요양보호사",
+          "name": "요양보호사",
+          "score": 75.5271
+        },
+        {
+          "id": "0136ccd5-cd3f-45ae-9751-6e53ffa98daf",
+          "slug": "전기기능사",
+          "name": "전기기능사",
+          "score": 75.2859
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "concepts",
+      "name_ko": "개념 및 지식",
+      "name_en": "Concepts & Knowledge",
+      "name_ja": "コンセプト・知識",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 10,
+      "regional_questions": 0,
+      "brands": 440,
+      "leaders": [
+        {
+          "id": "55b8fbf7-8595-486e-90f8-09c339dcf623",
+          "slug": "일본어",
+          "name": "일본어",
+          "score": 212.6703
+        },
+        {
+          "id": "c5b61e83-217e-4248-abff-d08eccf3fb7a",
+          "slug": "스페인어",
+          "name": "스페인어",
+          "score": 195.2538
+        },
+        {
+          "id": "bc09c7fa-0b76-43e9-90b9-4b49e5c8800e",
+          "slug": "영어",
+          "name": "영어",
+          "score": 186.4573
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "animals",
+      "name_ko": "동물 및 자연",
+      "name_en": "Animals & Nature",
+      "name_ja": "動物・自然",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 21,
+      "regional_questions": 0,
+      "brands": 488,
+      "leaders": [
+        {
+          "id": "f1de9026-a24e-489b-a56d-5aaf59234952",
+          "slug": "푸들",
+          "name": "푸들",
+          "score": 308.0618
+        },
+        {
+          "id": "33720d84-dc9d-4f8d-a3a6-fd6191868ca3",
+          "slug": "말티즈",
+          "name": "말티즈",
+          "score": 297.1061
+        },
+        {
+          "id": "8c43bc11-eb6c-4924-853f-1026501821d5",
+          "slug": "랙돌",
+          "name": "랙돌",
+          "score": 256.4973
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "events",
+      "name_ko": "이벤트 및 경험",
+      "name_en": "Events & Experiences",
+      "name_ja": "イベント・体験",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 36,
+      "regional_questions": 0,
+      "brands": 2340,
+      "leaders": [
+        {
+          "id": "ef68aa83-4a2a-4a40-b9cd-5a5455790891",
+          "slug": "리우-카니발",
+          "name": "리우 카니발",
+          "score": 136.1413
+        },
+        {
+          "id": "f3116d9b-d314-40bc-b4e5-0193ebbc7ba2",
+          "slug": "해운대-빛축제",
+          "name": "해운대 빛축제",
+          "score": 133.4967
+        },
+        {
+          "id": "ddae1159-acf8-4dbe-bd83-dc494354913d",
+          "slug": "화천-산천어축제",
+          "name": "화천 산천어축제",
+          "score": 131.2279
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "digital-assets",
+      "name_ko": "디지털 및 가상 자산",
+      "name_en": "Digital & Virtual Assets",
+      "name_ja": "デジタル資産・暗号資産",
+      "level": 1,
+      "geo_mode": null,
+      "parent_key": null,
+      "questions": 13,
+      "regional_questions": 0,
+      "brands": 212,
+      "leaders": [
+        {
+          "id": "4a60bf3a-89b8-464c-b241-1d285fa5429b",
+          "slug": "이더리움",
+          "name": "이더리움",
+          "score": 502.2928
+        },
+        {
+          "id": "23d8b6f5-3046-4b2d-9434-0b6470f54037",
+          "slug": "비트코인",
+          "name": "비트코인",
+          "score": 487.9856
+        },
+        {
+          "id": "25b6945b-c2d5-4359-998d-724902294232",
+          "slug": "solana-2",
+          "name": "Solana",
+          "score": 288.7992
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "activities-fitness",
+      "name_ko": "피트니스 및 운동",
+      "name_en": "Fitness & Exercise",
+      "name_ja": "フィットネス・運動",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "activities",
+      "questions": 0,
+      "regional_questions": 0,
+      "brands": 0,
+      "leaders": [],
+      "match": null
+    },
+    {
+      "key": "animals-dogs",
+      "name_ko": "강아지",
+      "name_en": "Dogs",
+      "name_ja": "犬",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "animals",
+      "questions": 6,
+      "regional_questions": 0,
+      "brands": 71,
+      "leaders": [
+        {
+          "id": "f1de9026-a24e-489b-a56d-5aaf59234952",
+          "slug": "푸들",
+          "name": "푸들",
+          "score": 308.0618
+        },
+        {
+          "id": "33720d84-dc9d-4f8d-a3a6-fd6191868ca3",
+          "slug": "말티즈",
+          "name": "말티즈",
+          "score": 297.1061
+        },
+        {
+          "id": "9ecf3b5f-07fb-4f5c-bace-da7057f9695f",
+          "slug": "비숑-프리제",
+          "name": "비숑 프리제",
+          "score": 252.3893
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "concepts-science",
+      "name_ko": "과학 및 자연",
+      "name_en": "Science & Nature",
+      "name_ja": "科学・自然",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "concepts",
+      "questions": 1,
+      "regional_questions": 0,
+      "brands": 62,
+      "leaders": [
+        {
+          "id": "aa41b719-7401-4ccd-9b18-01f08809216c",
+          "slug": "진화론",
+          "name": "진화론",
+          "score": 61.7185
+        },
+        {
+          "id": "6000a939-e8a6-4686-96d4-0f6091259c18",
+          "slug": "지동설",
+          "name": "지동설",
+          "score": 46.352
+        },
+        {
+          "id": "c2b0f4c7-454e-4709-95f9-eacfb59058de",
+          "slug": "세균-이론",
+          "name": "세균 이론",
+          "score": 43.9348
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "content-film",
+      "name_ko": "영화 및 시네마",
+      "name_en": "Film & Cinema",
+      "name_ja": "映画",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "content",
+      "questions": 49,
+      "regional_questions": 0,
+      "brands": 1847,
+      "leaders": [
+        {
+          "id": "f3043dc8-ca68-45d3-8f5a-40b92952950b",
+          "slug": "센과-치히로의-행방불명",
+          "name": "센과 치히로의 행방불명",
+          "score": 293.8345
+        },
+        {
+          "id": "c3407a13-7393-422d-95af-47273c0317ab",
+          "slug": "기생충",
+          "name": "기생충",
+          "score": 282.9956
+        },
+        {
+          "id": "9ec795e1-96ab-4ef7-b922-b03555ff27de",
+          "slug": "너의-이름은-2016년-애니메이션-영화",
+          "name": "너의 이름은. (2016년 애니메이션 영화)",
+          "score": 191.5642
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "digital-crypto",
+      "name_ko": "암호화폐",
+      "name_en": "Cryptocurrencies",
+      "name_ja": "仮想通貨（暗号資産）",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "digital-assets",
+      "questions": 8,
+      "regional_questions": 0,
+      "brands": 156,
+      "leaders": [
+        {
+          "id": "4a60bf3a-89b8-464c-b241-1d285fa5429b",
+          "slug": "이더리움",
+          "name": "이더리움",
+          "score": 372.1401
+        },
+        {
+          "id": "23d8b6f5-3046-4b2d-9434-0b6470f54037",
+          "slug": "비트코인",
+          "name": "비트코인",
+          "score": 287.9856
+        },
+        {
+          "id": "25b6945b-c2d5-4359-998d-724902294232",
+          "slug": "solana-2",
+          "name": "Solana",
+          "score": 232.2899
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "events-entertainment",
+      "name_ko": "엔터테인먼트 이벤트",
+      "name_en": "Entertainment Events",
+      "name_ja": "エンタメイベント（フェス・舞台）",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "events",
+      "questions": 6,
+      "regional_questions": 0,
+      "brands": 331,
+      "leaders": [
+        {
+          "id": "118048e9-b562-452a-97d3-7736e8273520",
+          "slug": "인천-펜타포트-락-페스티벌",
+          "name": "인천 펜타포트 락 페스티벌",
+          "score": 70.9245
+        },
+        {
+          "id": "df7ff757-9dcb-428d-8ed5-752bfe29dbce",
+          "slug": "coachella-2",
+          "name": "Coachella",
+          "score": 70.4124
+        },
+        {
+          "id": "d54f601a-805d-44cb-9e48-13ec072efb4e",
+          "slug": "레베카-뮤지컬",
+          "name": "레베카 (뮤지컬)",
+          "score": 68.2415
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "orgs-companies",
+      "name_ko": "기업 및 회사",
+      "name_en": "Businesses & Companies",
+      "name_ja": "企業",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "organizations",
+      "questions": 6,
+      "regional_questions": 0,
+      "brands": 359,
+      "leaders": [
+        {
+          "id": "546b663f-ca57-4a50-bbcc-b40fa0e62496",
+          "slug": "sk하이닉스",
+          "name": "SK하이닉스",
+          "score": 160.1026
+        },
+        {
+          "id": "7c0557db-aa58-47d1-aed4-0f78e69619bf",
+          "slug": "애플",
+          "name": "애플",
+          "score": 151.0391
+        },
+        {
+          "id": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+          "slug": "samsung-electronics-2",
+          "name": "Samsung Electronics",
+          "score": 127.1003
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "products-electronics",
+      "name_ko": "전자기기 및 가젯",
+      "name_en": "Electronics & Gadgets",
+      "name_ja": "デジタル機器・ガジェット",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "products",
+      "questions": 91,
+      "regional_questions": 0,
+      "brands": 5021,
+      "leaders": [
+        {
+          "id": "50ac2319-cb57-473f-89de-798fce8c54b6",
+          "slug": "canon-eos-r50-2",
+          "name": "Canon EOS R50",
+          "score": 197.2348
+        },
+        {
+          "id": "d211c2ab-a7e0-4e22-8234-240383b218a0",
+          "slug": "삼성-갤럭시-s26-울트라",
+          "name": "삼성 갤럭시 S26 울트라",
+          "score": 183.1452
+        },
+        {
+          "id": "34f2c3df-b23c-4e5e-887f-d5d8c45401ba",
+          "slug": "apple-airpods-pro-3-2",
+          "name": "Apple AirPods Pro 3",
+          "score": 165.9704
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "activities-wellness",
+      "name_ko": "웰빙 및 셀프케어",
+      "name_en": "Wellness & Self-Care",
+      "name_ja": "ウェルネス・セルフケア",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "activities",
+      "questions": 0,
+      "regional_questions": 0,
+      "brands": 0,
+      "leaders": [],
+      "match": null
+    },
+    {
+      "key": "animals-cats",
+      "name_ko": "고양이",
+      "name_en": "Cats",
+      "name_ja": "猫",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "animals",
+      "questions": 4,
+      "regional_questions": 0,
+      "brands": 36,
+      "leaders": [
+        {
+          "id": "8c43bc11-eb6c-4924-853f-1026501821d5",
+          "slug": "랙돌",
+          "name": "랙돌",
+          "score": 256.4973
+        },
+        {
+          "id": "69178266-db79-4680-bf0b-eaf8926c8269",
+          "slug": "메인쿤",
+          "name": "메인쿤",
+          "score": 137.3269
+        },
+        {
+          "id": "fd470bee-0fd8-42e2-a732-07dbdfcd48a3",
+          "slug": "러시안-블루",
+          "name": "러시안 블루",
+          "score": 135.1518
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "concepts-technology",
+      "name_ko": "기술 및 컴퓨팅",
+      "name_en": "Technology & Computing",
+      "name_ja": "テクノロジー・コンピューティング",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "concepts",
+      "questions": 0,
+      "regional_questions": 0,
+      "brands": 0,
+      "leaders": [],
+      "match": null
+    },
+    {
+      "key": "content-tv",
+      "name_ko": "TV 및 스트리밍",
+      "name_en": "Television & Streaming",
+      "name_ja": "テレビ・配信番組",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "content",
+      "questions": 51,
+      "regional_questions": 0,
+      "brands": 1976,
+      "leaders": [
+        {
+          "id": "fb3ee194-cfd7-4ee9-8d6a-b197198f992b",
+          "slug": "넷플릭스",
+          "name": "넷플릭스",
+          "score": 431.7023
+        },
+        {
+          "id": "47265102-ba03-42db-8f6a-a0432d0f64d6",
+          "slug": "런닝맨",
+          "name": "런닝맨",
+          "score": 325.3518
+        },
+        {
+          "id": "b979e3a7-f14e-471e-abf5-604b284d458f",
+          "slug": "breaking-bad-2",
+          "name": "Breaking Bad",
+          "score": 245.7313
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "digital-nfts",
+      "name_ko": "NFT 및 디지털 수집품",
+      "name_en": "NFTs & Digital Collectibles",
+      "name_ja": "NFT・デジタルコレクティブル",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "digital-assets",
+      "questions": 3,
+      "regional_questions": 0,
+      "brands": 53,
+      "leaders": [
+        {
+          "id": "d6cada67-ddae-4f36-a122-f1d06077f4e7",
+          "slug": "cryptopunks-2",
+          "name": "CryptoPunks",
+          "score": 196.0087
+        },
+        {
+          "id": "df0ae0a5-acef-4259-abb5-5be5a86efd3e",
+          "slug": "bored-ape-yacht-club-2",
+          "name": "Bored Ape Yacht Club",
+          "score": 132.8298
+        },
+        {
+          "id": "377d12bd-d708-49e3-9574-d9362595b966",
+          "slug": "opensea-2",
+          "name": "OpenSea",
+          "score": 99.4794
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "events-sports",
+      "name_ko": "스포츠 이벤트",
+      "name_en": "Sports Events",
+      "name_ja": "スポーツイベント",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "events",
+      "questions": 5,
+      "regional_questions": 0,
+      "brands": 349,
+      "leaders": [
+        {
+          "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+          "slug": "서울마라톤",
+          "name": "서울마라톤",
+          "score": 111.401
+        },
+        {
+          "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+          "slug": "jtbc-서울마라톤-마라톤-대회",
+          "name": "JTBC 서울마라톤 (마라톤 대회)",
+          "score": 82.7535
+        },
+        {
+          "id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+          "slug": "fifa-월드컵",
+          "name": "FIFA 월드컵",
+          "score": 81.361
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "orgs-brands",
+      "name_ko": "브랜드",
+      "name_en": "Brands",
+      "name_ja": "ブランド",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "organizations",
+      "questions": 5,
+      "regional_questions": 0,
+      "brands": 409,
+      "leaders": [
+        {
+          "id": "7c0557db-aa58-47d1-aed4-0f78e69619bf",
+          "slug": "애플",
+          "name": "애플",
+          "score": 114.3834
+        },
+        {
+          "id": "83bc0592-0203-4d9d-8022-93d83885f655",
+          "slug": "구글",
+          "name": "구글",
+          "score": 102.3796
+        },
+        {
+          "id": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+          "slug": "samsung-electronics-2",
+          "name": "Samsung Electronics",
+          "score": 82.0897
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "places-travel",
+      "name_ko": "여행지 및 관광",
+      "name_en": "Destinations & Tourism",
+      "name_ja": "旅行先・観光",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "places",
+      "questions": 34,
+      "regional_questions": 0,
+      "brands": 1843,
+      "leaders": [
+        {
+          "id": "be239a1b-395a-43d6-b4bd-45a69209da7b",
+          "slug": "일본",
+          "name": "일본",
+          "score": 396.7174
+        },
+        {
+          "id": "73721fd0-5804-4b1a-a840-008ae82800cd",
+          "slug": "베트남",
+          "name": "베트남",
+          "score": 331.761
+        },
+        {
+          "id": "7a2778f5-1d30-436a-b991-551b03d49503",
+          "slug": "태국",
+          "name": "태국",
+          "score": 252.332
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "products-vehicles",
+      "name_ko": "차량 및 교통",
+      "name_en": "Vehicles & Transportation",
+      "name_ja": "自動車・乗り物",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "products",
+      "questions": 44,
+      "regional_questions": 0,
+      "brands": 1505,
+      "leaders": [
+        {
+          "id": "05c17fc9-ddcc-4118-9ac2-45784c845103",
+          "slug": "기아-ev3",
+          "name": "기아 EV3",
+          "score": 267.4711
+        },
+        {
+          "id": "0d8d4d71-65b7-4fd6-a1cd-751e59fafd36",
+          "slug": "현대-캐스퍼-일렉트릭",
+          "name": "현대 캐스퍼 일렉트릭",
+          "score": 262.5664
+        },
+        {
+          "id": "6ce83b42-4275-4296-a773-a5e3e3f1aeef",
+          "slug": "혼다-pcx-125",
+          "name": "혼다 PCX 125",
+          "score": 243.3862
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "activities-diet",
+      "name_ko": "식단 및 영양",
+      "name_en": "Diet & Nutrition",
+      "name_ja": "ダイエット・栄養",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "activities",
+      "questions": 0,
+      "regional_questions": 0,
+      "brands": 0,
+      "leaders": [],
+      "match": null
+    },
+    {
+      "key": "animals-pets",
+      "name_ko": "기타 반려동물",
+      "name_en": "Other Pets",
+      "name_ja": "その他のペット（小動物・鳥・魚・爬虫類）",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "animals",
+      "questions": 2,
+      "regional_questions": 0,
+      "brands": 46,
+      "leaders": [
+        {
+          "id": "41474ddc-b204-4c2e-9100-44aa7d7bc9f5",
+          "slug": "사랑앵무",
+          "name": "사랑앵무",
+          "score": 92.4739
+        },
+        {
+          "id": "a87c0148-c906-4edf-bc2a-3fcd3803f457",
+          "slug": "구피",
+          "name": "구피",
+          "score": 91.5026
+        },
+        {
+          "id": "f96d57aa-3c7d-4bd2-a9a6-885a9ad7baf1",
+          "slug": "코카틸",
+          "name": "코카틸",
+          "score": 69.1877
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "concepts-business",
+      "name_ko": "비즈니스 및 전략",
+      "name_en": "Business & Strategy",
+      "name_ja": "ビジネス・戦略",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "concepts",
+      "questions": 1,
+      "regional_questions": 0,
+      "brands": 39,
+      "leaders": [
+        {
+          "id": "b392c43e-7175-401b-8089-6118deb67db9",
+          "slug": "swot-분석",
+          "name": "SWOT 분석",
+          "score": 84.4818
+        },
+        {
+          "id": "3ce5cc03-ea1e-41d0-89b9-d9a4080a1d34",
+          "slug": "pest-pestel-분석",
+          "name": "PEST / PESTEL 분석",
+          "score": 47.4511
+        },
+        {
+          "id": "0738883d-14d5-4d5a-be0b-626afb3acb74",
+          "slug": "okr",
+          "name": "OKR",
+          "score": 41.8287
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "events-professional",
+      "name_ko": "전문 이벤트",
+      "name_en": "Professional Events",
+      "name_ja": "ビジネスイベント（展示会・カンファレンス）",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "events",
+      "questions": 7,
+      "regional_questions": 0,
+      "brands": 464,
+      "leaders": [
+        {
+          "id": "eacd45c9-316c-4d79-9d0a-b900966016f8",
+          "slug": "ces-2",
+          "name": "CES",
+          "score": 85.7388
+        },
+        {
+          "id": "60748249-419e-4ae0-a1a6-f7d281d5c804",
+          "slug": "서울리빙디자인페어",
+          "name": "서울리빙디자인페어",
+          "score": 83.6242
+        },
+        {
+          "id": "c47335a5-1eb2-4aa0-8c99-6048fecd6f33",
+          "slug": "홈-테이블데코페어",
+          "name": "홈·테이블데코페어",
+          "score": 74.4319
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "orgs-media",
+      "name_ko": "미디어 및 엔터테인먼트",
+      "name_en": "Media & Entertainment",
+      "name_ja": "メディア・エンタメ企業",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "organizations",
+      "questions": 5,
+      "regional_questions": 0,
+      "brands": 180,
+      "leaders": [
+        {
+          "id": "d9df4494-b0ef-42a3-b971-237f3eef7489",
+          "slug": "hybe",
+          "name": "HYBE",
+          "score": 182.9016
+        },
+        {
+          "id": "8fb1ddd0-a9f5-4847-a5e7-50f2d616c142",
+          "slug": "스튜디오드래곤",
+          "name": "스튜디오드래곤",
+          "score": 181.6061
+        },
+        {
+          "id": "be6495be-ffc8-4f58-b889-ec3a6598bfaa",
+          "slug": "jyp",
+          "name": "JYP",
+          "score": 105.7367
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "products-home",
+      "name_ko": "홈 및 리빙",
+      "name_en": "Home & Living",
+      "name_ja": "住まい・暮らし",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "products",
+      "questions": 156,
+      "regional_questions": 0,
+      "brands": 8541,
+      "leaders": [
+        {
+          "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+          "slug": "이케아",
+          "name": "이케아",
+          "score": 650.3473
+        },
+        {
+          "id": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+          "slug": "lg전자",
+          "name": "LG전자",
+          "score": 558.7206
+        },
+        {
+          "id": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+          "slug": "samsung-electronics-2",
+          "name": "Samsung Electronics",
+          "score": 437.2457
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "activities-learning",
+      "name_ko": "학습 및 스킬 개발",
+      "name_en": "Learning & Skill Development",
+      "name_ja": "学習・スキル開発",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "activities",
+      "questions": 3,
+      "regional_questions": 0,
+      "brands": 113,
+      "leaders": [
+        {
+          "id": "823de738-203e-4a12-983f-f32a681089de",
+          "slug": "python-2",
+          "name": "Python",
+          "score": 100
+        },
+        {
+          "id": "e503242a-5cab-444e-be6b-f8cd323277b5",
+          "slug": "요양보호사",
+          "name": "요양보호사",
+          "score": 75.5271
+        },
+        {
+          "id": "0136ccd5-cd3f-45ae-9751-6e53ffa98daf",
+          "slug": "전기기능사",
+          "name": "전기기능사",
+          "score": 75.2859
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "animals-horses",
+      "name_ko": "말 및 승마",
+      "name_en": "Horses & Equestrian",
+      "name_ja": "馬・乗馬・競馬",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "animals",
+      "questions": 3,
+      "regional_questions": 0,
+      "brands": 98,
+      "leaders": [
+        {
+          "id": "ee3c98c2-0621-416f-aa34-003a4df686c1",
+          "slug": "서러브레드",
+          "name": "서러브레드",
+          "score": 122.706
+        },
+        {
+          "id": "fb454671-2523-4a4d-a3d4-aded1eaf8345",
+          "slug": "쿼터호스",
+          "name": "쿼터호스",
+          "score": 110.8549
+        },
+        {
+          "id": "d6b7d5cb-e9a7-419d-8103-08b6614c4d78",
+          "slug": "웜블러드",
+          "name": "웜블러드",
+          "score": 100.6651
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "concepts-finance",
+      "name_ko": "금융 및 경제",
+      "name_en": "Finance & Economics",
+      "name_ja": "金融・経済",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "concepts",
+      "questions": 0,
+      "regional_questions": 0,
+      "brands": 0,
+      "leaders": [],
+      "match": null
+    },
+    {
+      "key": "content-gaming",
+      "name_ko": "게임",
+      "name_en": "Gaming",
+      "name_ja": "ゲーム",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "content",
+      "questions": 32,
+      "regional_questions": 0,
+      "brands": 1085,
+      "leaders": [
+        {
+          "id": "3c22e0c7-cd8f-4ae0-9b2e-a3e38c964ea0",
+          "slug": "stardew-valley-2",
+          "name": "Stardew Valley",
+          "score": 399.1943
+        },
+        {
+          "id": "23065b45-d47c-4813-8270-ac704ca371f8",
+          "slug": "t1-2",
+          "name": "T1",
+          "score": 290.7192
+        },
+        {
+          "id": "44c6dee9-26c9-47bb-ad42-30f5b5ca3840",
+          "slug": "beat-saber-2",
+          "name": "Beat Saber",
+          "score": 247.5464
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "events-cultural",
+      "name_ko": "문화 이벤트",
+      "name_en": "Cultural Events",
+      "name_ja": "文化イベント（祭り・花火・展覧会）",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "events",
+      "questions": 7,
+      "regional_questions": 0,
+      "brands": 520,
+      "leaders": [
+        {
+          "id": "ddae1159-acf8-4dbe-bd83-dc494354913d",
+          "slug": "화천-산천어축제",
+          "name": "화천 산천어축제",
+          "score": 111.2737
+        },
+        {
+          "id": "9d348ab6-a664-4f59-ac9b-85115a6aaba4",
+          "slug": "진해군항제",
+          "name": "진해군항제",
+          "score": 96.2783
+        },
+        {
+          "id": "96c526da-5750-4214-b47f-d78fec3703e1",
+          "slug": "부산국제영화제",
+          "name": "부산국제영화제",
+          "score": 92.5438
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "orgs-sports",
+      "name_ko": "스포츠 조직",
+      "name_en": "Sports Organizations",
+      "name_ja": "スポーツチーム・団体",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "organizations",
+      "questions": 5,
+      "regional_questions": 0,
+      "brands": 87,
+      "leaders": [
+        {
+          "id": "625bb937-7852-493c-9f26-733c70f86c3d",
+          "slug": "댈러스-카우보이스",
+          "name": "댈러스 카우보이스",
+          "score": 161.0232
+        },
+        {
+          "id": "7ca8c7f7-2eef-4cc9-9f19-c996c1e205ac",
+          "slug": "real-madrid-2",
+          "name": "Real Madrid",
+          "score": 140.2751
+        },
+        {
+          "id": "4fdef323-6337-4768-a5a5-cd57dfd2f9dc",
+          "slug": "jeonbuk-hyundai-motors",
+          "name": "Jeonbuk Hyundai Motors",
+          "score": 108.108
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "places-cities",
+      "name_ko": "도시 및 도심",
+      "name_en": "Cities & Urban",
+      "name_ja": "都市",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "places",
+      "questions": 6,
+      "regional_questions": 0,
+      "brands": 196,
+      "leaders": [
+        {
+          "id": "32d1ea55-a175-42d9-99f8-6dd507a0d62f",
+          "slug": "전주",
+          "name": "전주",
+          "score": 154.4599
+        },
+        {
+          "id": "73cac8f4-dabe-43fe-b3d0-1667a26eb41b",
+          "slug": "부산",
+          "name": "부산",
+          "score": 147.6085
+        },
+        {
+          "id": "60fea818-5039-4492-a510-1a091f6dfa8c",
+          "slug": "도쿄",
+          "name": "도쿄",
+          "score": 138.2568
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "products-fashion",
+      "name_ko": "패션 및 의류",
+      "name_en": "Fashion & Apparel",
+      "name_ja": "ファッション・アパレル",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "products",
+      "questions": 108,
+      "regional_questions": 0,
+      "brands": 5129,
+      "leaders": [
+        {
+          "id": "47b65312-286a-45b9-9923-3ffcb93e0934",
+          "slug": "유니클로",
+          "name": "유니클로",
+          "score": 1145.5797
+        },
+        {
+          "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
+          "slug": "무신사-스탠다드",
+          "name": "무신사 스탠다드",
+          "score": 872.4076
+        },
+        {
+          "id": "ddaaeb84-f151-468a-9f28-03a5385a97da",
+          "slug": "cartier-2",
+          "name": "Cartier",
+          "score": 462.3851
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "activities-hobbies",
+      "name_ko": "취미 및 레크리에이션",
+      "name_en": "Hobbies & Recreation",
+      "name_ja": "趣味・レクリエーション",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "activities",
+      "questions": 0,
+      "regional_questions": 0,
+      "brands": 0,
+      "leaders": [],
+      "match": null
+    },
+    {
+      "key": "animals-farm",
+      "name_ko": "농장 동물",
+      "name_en": "Farm Animals",
+      "name_ja": "家畜",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "animals",
+      "questions": 1,
+      "regional_questions": 0,
+      "brands": 85,
+      "leaders": [
+        {
+          "id": "1b898475-4f37-458a-87eb-ee07bdd82d3c",
+          "slug": "한우",
+          "name": "한우",
+          "score": 90.8267
+        },
+        {
+          "id": "fac29a38-d79e-4621-bbd6-9ddc3d66d47c",
+          "slug": "제주흑우",
+          "name": "제주흑우",
+          "score": 54.3406
+        },
+        {
+          "id": "b7964ec6-e06f-437d-90e5-414c873f17c5",
+          "slug": "칙소",
+          "name": "칙소",
+          "score": 52.029
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "concepts-philosophy",
+      "name_ko": "철학 및 윤리",
+      "name_en": "Philosophy & Ethics",
+      "name_ja": "哲学・倫理",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "concepts",
+      "questions": 2,
+      "regional_questions": 0,
+      "brands": 165,
+      "leaders": [
+        {
+          "id": "98fd2975-05e9-4051-93da-862092ffa229",
+          "slug": "실존주의",
+          "name": "실존주의",
+          "score": 72.795
+        },
+        {
+          "id": "139780e0-9fdd-44df-811e-4a829636bc22",
+          "slug": "스토아-학파",
+          "name": "스토아 학파",
+          "score": 72.1513
+        },
+        {
+          "id": "88a8f059-429b-4ca9-9056-26486167caae",
+          "slug": "유교",
+          "name": "유교",
+          "score": 68.2829
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "content-books",
+      "name_ko": "도서 및 문학",
+      "name_en": "Books & Literature",
+      "name_ja": "本・文学",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "content",
+      "questions": 52,
+      "regional_questions": 0,
+      "brands": 2794,
+      "leaders": [
+        {
+          "id": "7a5845ab-b84a-491c-9979-897f450729bb",
+          "slug": "아주-작은-습관의-힘",
+          "name": "아주 작은 습관의 힘",
+          "score": 357.5123
+        },
+        {
+          "id": "447a6b8a-c22a-4fb6-b927-b3dcdd81df66",
+          "slug": "how-to-win-friends-and-influence-people-2",
+          "name": "How to Win Friends and Influence People",
+          "score": 193.6337
+        },
+        {
+          "id": "26b3bd6a-5470-4d96-80e9-e907f2254699",
+          "slug": "오만과-편견-제인-오스틴-소설",
+          "name": "오만과 편견 (제인 오스틴 소설)",
+          "score": 193.574
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "events-awards",
+      "name_ko": "시상식 및 행사",
+      "name_en": "Awards & Ceremonies",
+      "name_ja": "賞・授賞式",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "events",
+      "questions": 3,
+      "regional_questions": 0,
+      "brands": 57,
+      "leaders": [
+        {
+          "id": "a955ed1a-e2b1-4bdf-916e-8cc8ca0da175",
+          "slug": "노벨상",
+          "name": "노벨상",
+          "score": 96
+        },
+        {
+          "id": "f6e60aaf-b9d6-4899-a39d-220dfbf100df",
+          "slug": "골든디스크-어워즈",
+          "name": "골든디스크 어워즈",
+          "score": 90.6773
+        },
+        {
+          "id": "dfb90fe9-c9fa-4ad6-95ad-45fcc134ed32",
+          "slug": "청룡영화상",
+          "name": "청룡영화상",
+          "score": 88.3235
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "orgs-education",
+      "name_ko": "교육 기관",
+      "name_en": "Educational Institutions",
+      "name_ja": "大学・教育機関",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "organizations",
+      "questions": 7,
+      "regional_questions": 0,
+      "brands": 180,
+      "leaders": [
+        {
+          "id": "e639316e-dbbe-4a38-bf0e-952662ee7da9",
+          "slug": "서울대학교",
+          "name": "서울대학교",
+          "score": 271.3437
+        },
+        {
+          "id": "57e5944e-f6cb-484d-b2d7-351b23a1bb31",
+          "slug": "연세대",
+          "name": "연세대",
+          "score": 227.8089
+        },
+        {
+          "id": "a35d6f31-4467-4ab2-b24c-552a1aea18a2",
+          "slug": "성균관대",
+          "name": "성균관대",
+          "score": 216.5432
+        }
+      ],
+      "match": null
+    },
+    {
+      "key": "places-entertainment",
+      "name_ko": "엔터테인먼트 시설",
+      "name_en": "Entertainment Venues",
+      "name_ja": "テーマパーク・レジャー施設",
+      "level": 2,
+      "geo_mode": null,
+      "parent_key": "places",
+      "questions": 6,
+      "regional_questions": 0,
+      "brands": 319,
+      "leaders": [
+        {
+          "id": "9029e567-f6ed-4d2d-9d3b-827c7c4f85d4",
+          "slug": "에버랜드",
+          "name": "에버랜드",
+          "score": 114.7127
+        },
+        {
+          "id": "0510d5c0-f78c-4e21-b5a2-9a38ec0299b2",
+          "slug": "캐리비안베이",
+          "name": "캐리비안베이",
+          "score": 87.07
+        },
+        {
+          "id": "dcffb5f9-d226-425b-83c8-0a88fc78d647",
+          "slug": "롯데월드-아쿠아리움",
+          "name": "롯데월드 아쿠아리움",
+          "score": 78.3611
+        }
+      ],
+      "match": null
+    }
+  ]
+}

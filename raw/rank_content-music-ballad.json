@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": "2026-12-20",
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:08:34.615Z"
+  },
+  "category": {
+    "key": "content-music-ballad",
+    "name_ko": "발라드 및 R&B",
+    "name_en": "Ballad & R&B",
+    "name_ja": "バラード・R&B",
+    "level": 3,
+    "geo_mode": null
+  },
+  "week_start": "2026-12-20",
+  "previous_week": "2026-12-13",
+  "methodology_version": "7.2",
+  "total": 172,
+  "offset": 0,
+  "rankings": [
+    {
+      "id": "29d7b32a-c96d-4967-a2ad-90f37119b3b8",
+      "slug": "성시경",
+      "name": "성시경",
+      "rank": 1,
+      "score": 157.6345,
+      "previous_rank": 2
+    },
+    {
+      "id": "baf9e8ae-12a9-4c6a-9137-eb22b755155a",
+      "slug": "백지영",
+      "name": "백지영",
+      "rank": 2,
+      "score": 150.5897,
+      "previous_rank": 1
+    },
+    {
+      "id": "7ff0e4c4-cf82-4598-91f7-7af1b328db19",
+      "slug": "거미",
+      "name": "거미",
+      "rank": 3,
+      "score": 138.6569,
+      "previous_rank": 3
+    },
+    {
+      "id": "c6c9730f-b0ab-4691-a7ad-7e96a4c0f1bd",
+      "slug": "박정현",
+      "name": "박정현",
+      "rank": 4,
+      "score": 112.6719,
+      "previous_rank": 4
+    },
+    {
+      "id": "7454ef08-8428-4a84-8e37-2cc557cc1396",
+      "slug": "박효신",
+      "name": "박효신",
+      "rank": 5,
+      "score": 91.516,
+      "previous_rank": 6
+    },
+    {
+      "id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "slug": "린-가수",
+      "name": "린 (가수)",
+      "rank": 6,
+      "score": 88.3581,
+      "previous_rank": 5
+    },
+    {
+      "id": "66ddbeaf-8fc5-4d1f-a9c3-bdf9954a4ef2",
+      "slug": "김범수-가수",
+      "name": "김범수 (가수)",
+      "rank": 7,
+      "score": 79.4931,
+      "previous_rank": 7
+    },
+    {
+      "id": "6f7be920-525a-462f-91df-eb690e02ea6e",
+      "slug": "신승훈",
+      "name": "신승훈",
+      "rank": 8,
+      "score": 68.2198,
+      "previous_rank": 8
+    },
+    {
+      "id": "32e46fa5-34c7-456a-8595-99002e531541",
+      "slug": "나얼",
+      "name": "나얼",
+      "rank": 9,
+      "score": 66.8685,
+      "previous_rank": 12
+    },
+    {
+      "id": "beae2f2b-99a7-416b-931e-03d5c297d67b",
+      "slug": "dean-딘",
+      "name": "DEAN (딘)",
+      "rank": 10,
+      "score": 65.5931,
+      "previous_rank": 9
+    },
+    {
+      "id": "7a5ca39d-56c4-4f3c-a548-8d300f27f8e2",
+      "slug": "태연",
+      "name": "태연",
+      "rank": 11,
+      "score": 64.3922,
+      "previous_rank": 11
+    },
+    {
+      "id": "228390cd-8310-4839-9939-68ddf24a20c9",
+      "slug": "이문세",
+      "name": "이문세",
+      "rank": 12,
+      "score": 60.1122,
+      "previous_rank": 15
+    },
+    {
+      "id": "c50ca7d0-8b1a-4fd2-b4ff-3217f54c6072",
+      "slug": "크러쉬",
+      "name": "크러쉬",
+      "rank": 13,
+      "score": 57.0389,
+      "previous_rank": 16
+    },
+    {
+      "id": "d6a84aa7-f185-4941-9659-a5b5de68a3e2",
+      "slug": "에일리",
+      "name": "에일리",
+      "rank": 14,
+      "score": 57.0049,
+      "previous_rank": 10
+    },
+    {
+      "id": "df971889-7f9e-4238-95ac-17f686617230",
+      "slug": "폴킴",
+      "name": "폴킴",
+      "rank": 15,
+      "score": 53.2598,
+      "previous_rank": 13
+    },
+    {
+      "id": "c6726e9d-35dd-46ab-a3c6-971c66c11ac4",
+      "slug": "로이킴",
+      "name": "로이킴",
+      "rank": 16,
+      "score": 50.2687,
+      "previous_rank": 14
+    },
+    {
+      "id": "c28b6385-9c79-4400-bb3e-d798a4cadc05",
+      "slug": "김나영",
+      "name": "김나영",
+      "rank": 17,
+      "score": 46.5974,
+      "previous_rank": 18
+    },
+    {
+      "id": "7b7471ee-9fa2-4214-b51f-30dfaa086e4b",
+      "slug": "다비치",
+      "name": "다비치",
+      "rank": 18,
+      "score": 45.1468,
+      "previous_rank": 17
+    },
+    {
+      "id": "714e5642-848e-43c3-a008-4cfa423a819b",
+      "slug": "이선희",
+      "name": "이선희",
+      "rank": 19,
+      "score": 43.704,
+      "previous_rank": 20
+    },
+    {
+      "id": "b4aa18f4-70a4-43e3-8717-7fc07e804a56",
+      "slug": "임영웅",
+      "name": "임영웅",
+      "rank": 20,
+      "score": 42.2432,
+      "previous_rank": 19
+    },
+    {
+      "id": "0dc77139-5952-48f2-bf4b-5d5122ac4cfe",
+      "slug": "소향",
+      "name": "소향",
+      "rank": 21,
+      "score": 41.0575,
+      "previous_rank": 23
+    },
+    {
+      "id": "8fa3d17a-8117-4039-a106-b84085611684",
+      "slug": "hynn-박혜원",
+      "name": "HYNN (박혜원)",
+      "rank": 22,
+      "score": 40.2381,
+      "previous_rank": 22
+    },
+    {
+      "id": "f4010f88-93d2-4f28-b542-3a6043c306c1",
+      "slug": "정승환-singer",
+      "name": "정승환 (가수)",
+      "rank": 23,
+      "score": 34.6445,
+      "previous_rank": 21
+    },
+    {
+      "id": "4f6f61e0-168a-411a-94c7-b06a1146b17b",
+      "slug": "이소라",
+      "name": "이소라",
+      "rank": 24,
+      "score": 33.7096,
+      "previous_rank": 24
+    },
+    {
+      "id": "9577a0c9-0bef-4bf3-ac69-44e94250e2cf",
+      "slug": "아이유",
+      "name": "아이유",
+      "rank": 25,
+      "score": 33.1263,
+      "previous_rank": 25
+    },
+    {
+      "id": "ef952667-f489-490c-80fc-456b05376b54",
+      "slug": "이하이",
+      "name": "이하이",
+      "rank": 26,
+      "score": 32.9358,
+      "previous_rank": 26
+    },
+    {
+      "id": "ddd224d7-6942-4581-96fb-77548c4713f2",
+      "slug": "백예린",
+      "name": "백예린",
+      "rank": 27,
+      "score": 31.0692,
+      "previous_rank": 33
+    },
+    {
+      "id": "4d712a6f-a19b-474d-b11c-3693852dfd0c",
+      "slug": "임재범",
+      "name": "임재범",
+      "rank": 28,
+      "score": 29.4852,
+      "previous_rank": 31
+    },
+    {
+      "id": "71d4003a-9b45-4879-bb35-0f5548e428b5",
+      "slug": "이승철",
+      "name": "이승철",
+      "rank": 29,
+      "score": 29.4262,
+      "previous_rank": 28
+    },
+    {
+      "id": "863e43fd-7ed2-41f6-9ac6-55308b84242c",
+      "slug": "빅마마",
+      "name": "빅마마",
+      "rank": 30,
+      "score": 29.282,
+      "previous_rank": 32
+    },
+    {
+      "id": "191942ce-d578-4490-993d-4fe2772845a0",
+      "slug": "zion-t",
+      "name": "Zion.T",
+      "rank": 31,
+      "score": 27.7138,
+      "previous_rank": 29
+    },
+    {
+      "id": "0699d434-1118-4611-9cab-18908395737b",
+      "slug": "김광석",
+      "name": "김광석",
+      "rank": 32,
+      "score": 27.4277,
+      "previous_rank": 38
+    },
+    {
+      "id": "eca31bf2-87cc-403c-8540-3f7b9b890b14",
+      "slug": "sole-south-korean-singer",
+      "name": "SOLE (가수)",
+      "rank": 33,
+      "score": 23.7024,
+      "previous_rank": 36
+    },
+    {
+      "id": "c16369ab-c782-4edf-84f9-cddcdf9d798a",
+      "slug": "akmu-악동뮤지션",
+      "name": "AKMU (악동뮤지션)",
+      "rank": 34,
+      "score": 23.2819,
+      "previous_rank": 34
+    },
+    {
+      "id": "498152b3-26a4-411d-918c-f10603dd4d08",
+      "slug": "수민",
+      "name": "수민",
+      "rank": 35,
+      "score": 23.2651,
+      "previous_rank": 42
+    },
+    {
+      "id": "47359055-90a6-498e-9fb0-bed0fc78cece",
+      "slug": "김조한",
+      "name": "김조한",
+      "rank": 36,
+      "score": 22.6704,
+      "previous_rank": 30
+    },
+    {
+      "id": "5f2a9b95-bf9c-486c-b6e9-6c9f6512a121",
+      "slug": "이창섭",
+      "name": "이창섭",
+      "rank": 37,
+      "score": 22.4973,
+      "previous_rank": 27
+    },
+    {
+      "id": "6bb8258d-4e44-4736-b200-47ea70ba56ca",
+      "slug": "황가람-가수",
+      "name": "황가람 (가수)",
+      "rank": 38,
+      "score": 20.444,
+      "previous_rank": 40
+    },
+    {
+      "id": "85639084-2c69-4fa2-9e2a-8ed8d75851d8",
+      "slug": "임창정",
+      "name": "임창정",
+      "rank": 39,
+      "score": 19.7345,
+      "previous_rank": 37
+    },
+    {
+      "id": "53c892e2-0070-47ae-b2c4-f794e523e9a4",
+      "slug": "윤하",
+      "name": "윤하",
+      "rank": 40,
+      "score": 17.1954,
+      "previous_rank": 41
+    },
+    {
+      "id": "894ee162-55c3-468c-9359-3a445a996944",
+      "slug": "heize",
+      "name": "HEIZE",
+      "rank": 41,
+      "score": 17.1495,
+      "previous_rank": 39
+    },
+    {
+      "id": "17e7e90b-1c5f-4693-8318-a4101e811911",
+      "slug": "g-soul-south-korean-singer",
+      "name": "G.Soul",
+      "rank": 42,
+      "score": 17.0531,
+      "previous_rank": 50
+    },
+    {
+      "id": "c674e8c3-b79c-4cfa-98e2-d533807597ec",
+      "slug": "정인",
+      "name": "정인",
+      "rank": 43,
+      "score": 16.7791,
+      "previous_rank": 54
+    },
+    {
+      "id": "9c4c6d56-61a1-4257-b8b2-d4d34907545e",
+      "slug": "이수영",
+      "name": "이수영",
+      "rank": 44,
+      "score": 16.5072,
+      "previous_rank": 53
+    },
+    {
+      "id": "d5feab36-bad3-499e-a620-334bb9f2e7c9",
+      "slug": "박재정",
+      "name": "박재정",
+      "rank": 45,
+      "score": 16.2656,
+      "previous_rank": 35
+    },
+    {
+      "id": "e672e7bc-ff53-4918-bbb7-18ef986de9c9",
+      "slug": "조용필",
+      "name": "조용필",
+      "rank": 46,
+      "score": 16.204,
+      "previous_rank": 51
+    },
+    {
+      "id": "eb16e2c7-1ce9-4ff0-8a9e-277208d4b928",
+      "slug": "정기고",
+      "name": "정기고",
+      "rank": 47,
+      "score": 16.0535,
+      "previous_rank": 44
+    },
+    {
+      "id": "f276220e-a655-400d-944c-9f46b2471715",
+      "slug": "brown-eyed-soul-south-korean-r-b-group",
+      "name": "Brown Eyed Soul",
+      "rank": 48,
+      "score": 15.8714,
+      "previous_rank": 52
+    },
+    {
+      "id": "3ead226d-083c-4496-b8e2-693dcb424b53",
+      "slug": "케이윌",
+      "name": "케이윌",
+      "rank": 49,
+      "score": 15.7985,
+      "previous_rank": 49
+    },
+    {
+      "id": "59e76982-e4d9-4d3e-aae0-3ae18f76cdfe",
+      "slug": "이영현",
+      "name": "이영현",
+      "rank": 50,
+      "score": 15.1448,
+      "previous_rank": 43
+    }
+  ]
+}

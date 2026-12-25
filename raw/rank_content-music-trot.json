@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "api_version": "v2",
+    "language": "ko",
+    "scope": "national",
+    "region_id": null,
+    "methodology_version": "7.2",
+    "week_start": "2026-12-20",
+    "measured_at": null,
+    "generated_at": "2026-12-25T04:08:36.223Z"
+  },
+  "category": {
+    "key": "content-music-trot",
+    "name_ko": "트로트",
+    "name_en": "Trot",
+    "name_ja": "トロット",
+    "level": 3,
+    "geo_mode": null
+  },
+  "week_start": "2026-12-20",
+  "previous_week": "2026-12-13",
+  "methodology_version": "7.2",
+  "total": 114,
+  "offset": 0,
+  "rankings": [
+    {
+      "id": "965e81de-645f-44fd-a87b-588bc20cc08f",
+      "slug": "송가인",
+      "name": "송가인",
+      "rank": 1,
+      "score": 198.7132,
+      "previous_rank": 1
+    },
+    {
+      "id": "b4aa18f4-70a4-43e3-8717-7fc07e804a56",
+      "slug": "임영웅",
+      "name": "임영웅",
+      "rank": 2,
+      "score": 191.8421,
+      "previous_rank": 2
+    },
+    {
+      "id": "a8ae087e-5781-4552-933b-8d903c86caca",
+      "slug": "장윤정",
+      "name": "장윤정",
+      "rank": 3,
+      "score": 162.0241,
+      "previous_rank": 3
+    },
+    {
+      "id": "19f775d9-ba63-4023-9f8a-de5d7e521f7c",
+      "slug": "이찬원",
+      "name": "이찬원",
+      "rank": 4,
+      "score": 130.7589,
+      "previous_rank": 4
+    },
+    {
+      "id": "66467010-f6ab-4137-a829-f301f2ffc90c",
+      "slug": "박지현",
+      "name": "박지현",
+      "rank": 5,
+      "score": 111.91,
+      "previous_rank": 5
+    },
+    {
+      "id": "61074347-98f0-4e25-9f65-434ad957a029",
+      "slug": "전유진",
+      "name": "전유진",
+      "rank": 6,
+      "score": 100.8786,
+      "previous_rank": 6
+    },
+    {
+      "id": "394dda58-cc2b-4af6-b53c-4abf59794009",
+      "slug": "김다현",
+      "name": "김다현",
+      "rank": 7,
+      "score": 92.0506,
+      "previous_rank": 9
+    },
+    {
+      "id": "459d4098-363e-4b12-8640-3168010dee78",
+      "slug": "영탁",
+      "name": "영탁",
+      "rank": 8,
+      "score": 84.5732,
+      "previous_rank": 7
+    },
+    {
+      "id": "c268f960-6dcc-4d08-a0c7-43068248c99e",
+      "slug": "남진",
+      "name": "남진",
+      "rank": 9,
+      "score": 81.1174,
+      "previous_rank": 8
+    },
+    {
+      "id": "c7b9cf07-3ffe-4bc4-8d47-191d99fa4ed3",
+      "slug": "주현미",
+      "name": "주현미",
+      "rank": 10,
+      "score": 78.8589,
+      "previous_rank": 10
+    },
+    {
+      "id": "00721885-36dc-44eb-9324-d8fa59ba1078",
+      "slug": "김용빈-트로트-가수",
+      "name": "김용빈 (트로트 가수)",
+      "rank": 11,
+      "score": 72.9363,
+      "previous_rank": 13
+    },
+    {
+      "id": "7dab5b68-e1e7-473a-bd86-1d60dcf091f7",
+      "slug": "성리",
+      "name": "성리",
+      "rank": 12,
+      "score": 72.8515,
+      "previous_rank": 11
+    },
+    {
+      "id": "55b522de-4cc0-4074-8972-84f18bbbf23e",
+      "slug": "박서진",
+      "name": "박서진",
+      "rank": 13,
+      "score": 59.4296,
+      "previous_rank": 12
+    },
+    {
+      "id": "b87c040d-75c1-459f-bd6a-6a6864e0e7ff",
+      "slug": "이미자",
+      "name": "이미자",
+      "rank": 14,
+      "score": 59.2576,
+      "previous_rank": 14
+    },
+    {
+      "id": "d3ef43f4-0361-43ab-9c3e-9ccb36b5f169",
+      "slug": "나훈아",
+      "name": "나훈아",
+      "rank": 15,
+      "score": 58.0931,
+      "previous_rank": 15
+    },
+    {
+      "id": "859c6bd5-6b3a-41f8-8a90-f47111b95f37",
+      "slug": "양지은",
+      "name": "양지은",
+      "rank": 16,
+      "score": 57.1345,
+      "previous_rank": 16
+    },
+    {
+      "id": "c53bf551-724b-4461-b141-a28bfea4ef6a",
+      "slug": "진성",
+      "name": "진성",
+      "rank": 17,
+      "score": 54.0509,
+      "previous_rank": 21
+    },
+    {
+      "id": "96702731-28a9-4ede-9866-53df3b730dd8",
+      "slug": "김연자",
+      "name": "김연자",
+      "rank": 18,
+      "score": 51.7688,
+      "previous_rank": 19
+    },
+    {
+      "id": "f666acee-8dae-47bc-8c01-4ec97138f190",
+      "slug": "장한별",
+      "name": "장한별",
+      "rank": 19,
+      "score": 51.3846,
+      "previous_rank": 18
+    },
+    {
+      "id": "b56acecc-0de8-423e-bf33-82511ce6cf5e",
+      "slug": "강혜연",
+      "name": "강혜연",
+      "rank": 20,
+      "score": 49.9909,
+      "previous_rank": 23
+    },
+    {
+      "id": "e1efe10c-8253-4cf8-b2ad-82cd294db135",
+      "slug": "홍지윤",
+      "name": "홍지윤",
+      "rank": 21,
+      "score": 49.178,
+      "previous_rank": 17
+    },
+    {
+      "id": "6dc3cdf2-d370-423a-8df4-5d914ce3ba83",
+      "slug": "설운도",
+      "name": "설운도",
+      "rank": 22,
+      "score": 45.6734,
+      "previous_rank": 20
+    },
+    {
+      "id": "ae1e28c8-6d28-410c-8da9-e35a75b06c6a",
+      "slug": "김태연",
+      "name": "김태연",
+      "rank": 23,
+      "score": 43.918,
+      "previous_rank": 26
+    },
+    {
+      "id": "3dd461e9-f1bc-4562-9fa8-c26a4859e54e",
+      "slug": "태진아",
+      "name": "태진아",
+      "rank": 24,
+      "score": 42.6183,
+      "previous_rank": 22
+    },
+    {
+      "id": "0761c00c-1aa0-4d59-945e-8fb7d32d46dd",
+      "slug": "송대관",
+      "name": "송대관",
+      "rank": 25,
+      "score": 37.829,
+      "previous_rank": 25
+    },
+    {
+      "id": "563ac56e-478a-4907-b574-80f17f00dbc2",
+      "slug": "장민호",
+      "name": "장민호",
+      "rank": 26,
+      "score": 35.0234,
+      "previous_rank": 29
+    },
+    {
+      "id": "ac12db2f-9d8b-40c1-9411-7a87c24d8510",
+      "slug": "홍진영",
+      "name": "홍진영",
+      "rank": 27,
+      "score": 34.6043,
+      "previous_rank": 28
+    },
+    {
+      "id": "63d48372-c65f-4c5e-949d-589cfd143344",
+      "slug": "이난영",
+      "name": "이난영",
+      "rank": 28,
+      "score": 31.7152,
+      "previous_rank": 34
+    },
+    {
+      "id": "ad2ed88a-27e9-4307-aacc-8fc15c964070",
+      "slug": "남인수",
+      "name": "남인수",
+      "rank": 29,
+      "score": 31.5602,
+      "previous_rank": 33
+    },
+    {
+      "id": "8c2fa0cd-eb47-4b6e-9604-e74c6e4684c8",
+      "slug": "심수봉",
+      "name": "심수봉",
+      "rank": 30,
+      "score": 28.7416,
+      "previous_rank": 24
+    },
+    {
+      "id": "30575630-42ab-4412-a86f-63e03a73fe5c",
+      "slug": "빈예서",
+      "name": "빈예서",
+      "rank": 31,
+      "score": 28.1266,
+      "previous_rank": 35
+    },
+    {
+      "id": "0d24b493-d3de-4866-91e7-ce6e0805053d",
+      "slug": "조항조",
+      "name": "조항조",
+      "rank": 32,
+      "score": 26.3828,
+      "previous_rank": 31
+    },
+    {
+      "id": "018f0e54-d0cf-48cf-b4a4-5ab89099dbc6",
+      "slug": "정서주",
+      "name": "정서주",
+      "rank": 33,
+      "score": 26.3699,
+      "previous_rank": 30
+    },
+    {
+      "id": "1cc4b731-56c7-4d92-84c9-aeaaf54643c7",
+      "slug": "이소나",
+      "name": "이소나",
+      "rank": 34,
+      "score": 24.854,
+      "previous_rank": 36
+    },
+    {
+      "id": "dd94e8a9-ae9a-4151-a319-35a716a14ba8",
+      "slug": "현인",
+      "name": "현인",
+      "rank": 35,
+      "score": 23.6171,
+      "previous_rank": 39
+    },
+    {
+      "id": "cfd0cf73-b817-4bae-98d7-13704f09684a",
+      "slug": "정동원",
+      "name": "정동원",
+      "rank": 36,
+      "score": 22.8168,
+      "previous_rank": 27
+    },
+    {
+      "id": "3267b11c-21f0-4995-91a1-c1a8e535b587",
+      "slug": "오유진",
+      "name": "오유진",
+      "rank": 37,
+      "score": 21.6175,
+      "previous_rank": 41
+    },
+    {
+      "id": "826545e4-7a60-495e-9ef0-35c3c385a48f",
+      "slug": "현철",
+      "name": "현철",
+      "rank": 38,
+      "score": 21.4467,
+      "previous_rank": 32
+    },
+    {
+      "id": "47182872-511c-4e43-8c97-6c05c1820c8b",
+      "slug": "배호",
+      "name": "배호",
+      "rank": 39,
+      "score": 21.1523,
+      "previous_rank": 38
+    },
+    {
+      "id": "d86cc10a-bf20-4cd9-9ab1-713024309e47",
+      "slug": "김용임",
+      "name": "김용임",
+      "rank": 40,
+      "score": 21.038,
+      "previous_rank": 42
+    },
+    {
+      "id": "1a249def-47e4-4682-bbcd-1b2b0a4334ce",
+      "slug": "마이진",
+      "name": "마이진",
+      "rank": 41,
+      "score": 16.4444,
+      "previous_rank": 37
+    },
+    {
+      "id": "2d371657-7e15-476e-ba6c-cd2355d33a76",
+      "slug": "안성훈",
+      "name": "안성훈",
+      "rank": 42,
+      "score": 16.2362,
+      "previous_rank": 44
+    },
+    {
+      "id": "deffa4da-4fc4-49a6-bab0-33fc884bc018",
+      "slug": "길려원",
+      "name": "길려원",
+      "rank": 43,
+      "score": 13.9301,
+      "previous_rank": 40
+    },
+    {
+      "id": "4a2683f4-c4b5-41ca-b6b7-6b348aadbd73",
+      "slug": "은가은",
+      "name": "은가은",
+      "rank": 44,
+      "score": 13.8641,
+      "previous_rank": 52
+    },
+    {
+      "id": "e672e7bc-ff53-4918-bbb7-18ef986de9c9",
+      "slug": "조용필",
+      "name": "조용필",
+      "rank": 45,
+      "score": 13.2638,
+      "previous_rank": 45
+    },
+    {
+      "id": "308ca707-cbb6-4dc5-8457-34762a5ce77c",
+      "slug": "린-가수",
+      "name": "린 (가수)",
+      "rank": 46,
+      "score": 13.1042,
+      "previous_rank": 48
+    },
+    {
+      "id": "23a70201-23ef-4261-b40d-0c046203834c",
+      "slug": "성민",
+      "name": "성민",
+      "rank": 47,
+      "score": 12.7967,
+      "previous_rank": 50
+    },
+    {
+      "id": "2eab4d61-5fd1-483c-82ce-a6955b9450e9",
+      "slug": "손빈아",
+      "name": "손빈아",
+      "rank": 48,
+      "score": 12.1566,
+      "previous_rank": 55
+    },
+    {
+      "id": "9b539ae5-cf6e-4fff-ad4f-f0d89f1ce7b2",
+      "slug": "배아현",
+      "name": "배아현",
+      "rank": 49,
+      "score": 11.8127,
+      "previous_rank": 53
+    },
+    {
+      "id": "8f1debf8-1c54-4f0c-9ecb-b43bf6d88788",
+      "slug": "손태진",
+      "name": "손태진",
+      "rank": 50,
+      "score": 11.0795,
+      "previous_rank": 43
+    }
+  ]
+}
