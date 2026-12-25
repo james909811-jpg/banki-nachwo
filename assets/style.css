@@ -259,25 +259,41 @@ button { touch-action: manipulation; }
   background: var(--surface); color: var(--text); font-size: 13px;
 }
 
-.song-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 282px), 1fr)); gap: 12px; }
+/* ---------- 노래방 선곡표 레일 (곡 리스트) ---------- */
+.song-list { display: flex; flex-direction: column; gap: 8px; }
 .song-card {
-  position: relative; display: flex; flex-direction: column; gap: 5px; overflow: hidden;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px 16px;
+  position: relative; display: grid;
+  grid-template-columns: 94px minmax(0, 1.15fr) minmax(190px, 0.72fr) minmax(228px, 0.82fr);
+  align-items: center; gap: 10px 18px;
+  padding: 12px 16px; border-radius: 10px;
+  background: linear-gradient(90deg, #1E1B18 0%, var(--surface) 52%, #1E1B18 100%);
+  border: 1px solid var(--line-soft); border-bottom-color: var(--line);
+  list-style: none;
 }
-.song-card::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--vc, transparent);
+.song-card:hover { border-color: var(--line); }
+.rail-rank { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.rail-main { min-width: 0; }
+.rail-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 2px; }
+.rail-top .score { margin-left: 0; font-size: 11px; }
+.rail-main .card-name { margin: 0; }
+.rail-main .card-song { margin: 1px 0 0; }
+.rail-main .card-ref { margin: 2px 0 0; }
+.rail-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.song-card .card-actions { margin-top: 0; padding-top: 0; }
+.card-genrank {
+  display: inline-flex; align-items: center; min-height: 30px; font-size: 11.5px; font-weight: 700;
+  color: var(--amber); white-space: nowrap; letter-spacing: 0.01em;
 }
-.song-card[data-vcls="ok"] { --vc: var(--green); }
-.song-card[data-vcls="adjust"] { --vc: var(--amber); }
-.song-card[data-vcls="caution"] { --vc: var(--crimson); }
-.card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.card-genrank:hover { text-decoration: underline; }
 .rank-badge {
   display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 8px; border-radius: 6px;
   background: var(--amber); color: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 0 12px rgba(255, 184, 0, 0.22);
 }
-.rank-badge small { font-size: 10.5px; font-weight: 700; font-family: var(--sans); }
+.rank-badge small { font-size: 9.5px; font-weight: 700; font-family: var(--sans); }
 .score { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-.card-name { margin: 2px 0 0; font-size: 21px; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; }
+.card-name { margin: 2px 0 0; font-size: 20px; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; }
 .card-name a { color: var(--text); }
 .card-name a:hover { color: var(--amber); text-decoration: none; }
 .card-also { margin: 0; font-size: 11.5px; color: var(--muted); }
@@ -293,8 +309,9 @@ button { touch-action: manipulation; }
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; padding: 7px 10px;
   border-radius: 10px; border: 1px solid var(--line); background: #191714; color: var(--muted);
 }
+.song-card .verdict { margin-top: 0; }
 .verdict-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; flex: none; }
-.verdict-label { font-family: var(--mono); font-size: 15px; font-weight: 800; }
+.verdict-label { font-family: var(--mono); font-size: 15px; font-weight: 800; text-shadow: 0 0 12px currentColor; }
 .verdict-sub { margin-left: auto; font-size: 11.5px; color: var(--muted); text-align: right; }
 .verdict[data-cls="ok"] { color: var(--green-soft); border-color: rgba(45, 154, 107, 0.55); background: rgba(45, 154, 107, 0.1); }
 .verdict[data-cls="adjust"] { color: var(--amber); border-color: rgba(255, 184, 0, 0.5); background: rgba(255, 184, 0, 0.08); }
@@ -629,6 +646,199 @@ button { touch-action: manipulation; }
 .source-line a { color: var(--amber); font-weight: 700; }
 .fine { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
 .noscript-note { padding: 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 12.5px; margin: 16px auto; }
+
+/* ---------- 측정 주 배지 · 헤더 GenRank 원문 링크 ---------- */
+.week-badge {
+  display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+  padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(255, 184, 0, 0.45);
+  background: rgba(255, 184, 0, 0.1); color: var(--amber-deep);
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
+}
+.week-badge--card { font-size: 10px; padding: 1px 6px; }
+.week-badge--inline { font-size: 10px; }
+.week-mini { font-size: 9.5px; color: var(--amber-deep); margin-left: 4px; opacity: 0.85; }
+.head-ext { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.head-ext-label { font-size: 10px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+.head-ext a {
+  display: inline-flex; align-items: center; gap: 3px; min-height: 34px; padding: 2px 4px;
+  font-size: 12px; font-weight: 700; color: var(--muted); border-radius: 6px;
+}
+.head-ext a:hover { color: var(--amber); }
+.head-ext svg { width: 11px; height: 11px; }
+
+/* ---------- 데이터 상태 안내 배너 (느린 응답 · 실패 시 폴백 · 다시 시도) ---------- */
+.data-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin: 10px 0 0; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2); font-size: 12.5px; color: var(--text);
+}
+.data-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; box-shadow: 0 0 8px var(--amber); }
+.data-status[data-kind="slow"] { border-color: rgba(255, 184, 0, 0.55); background: rgba(255, 184, 0, 0.1); color: var(--amber-deep); }
+.data-status[data-kind="error"] { border-color: rgba(224, 62, 45, 0.6); background: rgba(224, 62, 45, 0.12); color: #FFC9C1; }
+.data-status[data-kind="error"] .data-status-dot { background: var(--crimson); box-shadow: 0 0 8px var(--crimson); }
+.data-status .btn { margin-left: auto; }
+
+/* ---------- 개인화 요약 배지 · 프로필 저장 안내 ---------- */
+.personal-badge {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  margin: 14px 0 0; padding: 10px 14px; border-radius: 10px;
+  background: #12100E; border: 1px solid rgba(255, 184, 0, 0.42); font-size: 13.5px; color: var(--text);
+}
+.personal-badge b { color: var(--amber); font-family: var(--mono); font-size: 15px; }
+.personal-badge .pb-item { white-space: nowrap; }
+.personal-badge #pbTop a { color: var(--amber); font-weight: 800; }
+.profile-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.profile-note b { color: var(--text); }
+
+/* ---------- 장르 탭 옆 GenRank 원문 링크 · 검색창 ---------- */
+.tab-pair { display: inline-flex; align-items: center; gap: 2px; }
+.tab-ext {
+  display: inline-grid; place-items: center; width: 34px; min-height: 44px; border-radius: 10px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.tab-ext:hover { color: var(--amber); border-color: var(--amber); text-decoration: none; }
+.genre-src-links { margin: 2px 0 10px; font-size: 11.5px; color: var(--muted); }
+.genre-src-links a { color: var(--amber); font-weight: 700; }
+.search-wrap { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.search-wrap input {
+  min-height: 44px; width: 170px; max-width: 52vw; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px;
+}
+.search-wrap input::placeholder { color: #8B8278; }
+.no-results { display: block; }
+.no-results .btn { margin-left: 8px; vertical-align: middle; }
+
+/* ---------- 첫 화면 실측 발견 패널 ---------- */
+.findings {
+  margin-top: 26px; padding: 28px 0 26px;
+  background: linear-gradient(180deg, #1C1916 0%, #14110F 100%);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.findings h2 { margin: 0; font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; line-height: 1.22; }
+.findings h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; line-height: 1.4; }
+.finding-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-top: 18px; }
+.finding-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.finding-sub { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.finding-sub a { color: var(--amber); font-weight: 700; }
+.finding-block .stat-grid { margin-top: 12px; }
+.finding-block .stat-receipt { box-shadow: none; border: 1px solid rgba(28, 24, 20, 0.12); border-top: 4px solid var(--amber); }
+.finding-block .stat-receipt--alert { border-top-color: var(--crimson); }
+.stat-src { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 10px; }
+.stat-src a { color: #3B3228; font-weight: 700; text-decoration: underline; }
+.stat-src a:hover { color: #1C1814; }
+.spread-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.spread-card { padding: 10px 12px; border-radius: 10px; background: #1B1815; border: 1px solid var(--line-soft); }
+.spread-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+.spread-card h4 a { color: var(--text); }
+.spread-card h4 a:hover { color: var(--amber); }
+.spread-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.spread-row b { color: var(--text); font-family: var(--mono); font-weight: 700; }
+.spread-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.spread-gap { color: var(--amber); font-weight: 800; font-size: 13px; }
+.finding-quotes { margin-top: 14px; }
+.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+.quote-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.quote-src { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 12px; }
+.quote-card blockquote { margin: 8px 0 10px; padding-left: 12px; border-left: 3px solid var(--amber); font-size: 14px; line-height: 1.7; color: #EDE6DC; overflow-wrap: anywhere; }
+.quote-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 11.5px; }
+.quote-foot a { color: var(--amber); font-weight: 700; }
+.quote-note { margin-top: 10px; }
+.finding-questions { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: #1E1B18; padding: 4px 14px; }
+.finding-questions summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; font-size: 13px; color: var(--muted); }
+.finding-questions summary:hover { color: var(--text); }
+.fq-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.fq-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 10px; background: #1B1815; font-size: 13px; }
+.fq-list li > a { color: var(--text); font-weight: 700; }
+.fq-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 11.5px; }
+.fq-links a { color: var(--amber); font-weight: 700; }
+
+/* 가수 페이지 인라인 카드(좁은 2열 본문 안) */
+.song-card--inline {
+  grid-template-columns: 84px minmax(0, 1fr) minmax(160px, 0.7fr);
+  grid-template-areas: "rank main verdict" "side side side";
+}
+.song-card--inline .rail-rank { grid-area: rank; }
+.song-card--inline .rail-main { grid-area: main; }
+.song-card--inline .rail-verdict, .song-card--inline .verdict { grid-area: verdict; }
+.song-card--inline .rail-side { grid-area: side; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.song-card--inline .rail-side .card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.song-card--inline .rail-side .card-actions .btn { flex: 1 1 auto; }
+
+/* ---------- 선곡표 반응형 (≤1024px 2행 / ≤640px 모바일 간결) ---------- */
+@media (max-width: 1024px) {
+  .song-card {
+    grid-template-columns: 84px minmax(0, 1fr) minmax(172px, 0.68fr);
+    grid-template-areas: "rank main verdict" "side side side";
+    gap: 8px 12px; padding: 12px 14px;
+  }
+  .rail-rank { grid-area: rank; }
+  .rail-main { grid-area: main; }
+  .rail-verdict, .song-card .verdict { grid-area: verdict; }
+  .rail-side { grid-area: side; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+  .rail-side .card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rail-side .card-actions .btn { flex: 1 1 auto; }
+  .finding-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 12px; }
+  .song-card--inline .rail-side { flex-direction: column; align-items: stretch; gap: 2px; }
+  .song-card--inline .rail-side .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .hero { padding: 16px 0 4px; }
+  .hero-title { font-size: clamp(26px, 8vw, 36px); }
+  .hero-sub { font-size: 13.5px; }
+  .hero-grid { gap: 10px; margin-top: 12px; }
+  .panel { padding: 12px; }
+  .section-h2 { margin-top: 20px; }
+  .section-sub { font-size: 12.5px; }
+  .personal-badge { font-size: 12.5px; gap: 2px 10px; padding: 9px 12px; }
+  .profile-note { font-size: 11.5px; }
+  .findings { margin-top: 18px; padding: 20px 0 18px; }
+  .finding-block { padding: 12px; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat-num { font-size: 26px; }
+  .stat-label { font-size: 12px; }
+  .quote-card { padding: 12px; }
+  .quote-card blockquote { font-size: 13.5px; }
+  .toolbar { align-items: stretch; gap: 6px; }
+  .filters { width: 100%; }
+  .chip { flex: 1 1 auto; padding: 6px 10px; font-size: 12px; }
+  .search-wrap { flex: 1 1 100%; }
+  .search-wrap input { flex: 1 1 auto; width: auto; max-width: none; }
+  .sort-wrap { flex: 1 1 100%; justify-content: space-between; }
+  .sort-wrap select { flex: 1 1 auto; }
+  .tabs { gap: 4px; }
+  .tab { padding: 6px 10px; font-size: 12.5px; }
+  .tab-ext { width: 44px; min-height: 44px; }
+  .song-list { gap: 8px; }
+  .song-card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas: "rank main" "verdict verdict" "side side";
+    gap: 8px 10px; padding: 12px; border-radius: 12px;
+  }
+  .rail-rank .score { display: none; }
+  .rank-badge { font-size: 12px; padding: 2px 6px; }
+  .rank-badge small { display: none; }
+  .rail-top .score { font-size: 10.5px; }
+  .rail-main .card-name { font-size: 18px; }
+  .rail-main .card-song { font-size: 13.5px; }
+  .rail-main .card-ref { font-size: 11.5px; }
+  .song-card .verdict { padding: 8px 10px; }
+  .verdict-label { font-size: 14px; }
+  .verdict-sub { font-size: 11px; }
+  .rail-side { flex-direction: column; align-items: stretch; gap: 2px; }
+  .rail-meta { justify-content: space-between; }
+  .card-genrank { min-height: 44px; font-size: 12px; }
+  .rail-side .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rail-side .card-actions .btn { min-height: 44px; font-size: 12.5px; padding: 6px 8px; }
+  .head-ext { width: 100%; }
+  .head-ext a { min-height: 44px; font-size: 12.5px; }
+  .data-status { font-size: 12px; padding: 10px 12px; }
+  .data-status .btn { min-height: 44px; }
+  .legend { font-size: 11px; }
+  .no-results .btn { margin: 8px auto 0; display: flex; width: fit-content; }
+  .fq-list li { font-size: 12.5px; }
+}
 
 @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes recBtn { 0%, 100% { box-shadow: 0 0 0 0 rgba(224, 62, 45, 0.5); } 50% { box-shadow: 0 0 0 8px rgba(224, 62, 45, 0); } }

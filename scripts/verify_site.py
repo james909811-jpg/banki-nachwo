@@ -138,6 +138,29 @@ def main():
                 if not target.exists():
                     errors.append(f"{route}: og:image 파일 없음 → {target}")
 
+    # 1b) 모든 페이지 고유 <title> · <meta name="description"> · og:image · canonical
+    seen_title = {}
+    seen_desc = {}
+    meta_ok = 0
+    for route, (f, text, p) in pages.items():
+        t = p.title.strip()
+        d = (p.meta.get("description") or "").strip()
+        og = (p.meta.get("og:image") or "").strip()
+        if t in seen_title:
+            errors.append(f"중복 <title>: {route} == {seen_title[t]} → '{t}'")
+        else:
+            seen_title[t] = route
+        if d in seen_desc:
+            errors.append(f"중복 meta description: {route} == {seen_desc[d]}")
+        else:
+            seen_desc[d] = route
+        if t and d and og and p.links_canonical:
+            meta_ok += 1
+        if not og:
+            errors.append(f"{route}: og:image 없음")
+    if meta_ok != len(pages):
+        errors.append(f"고유 title·description·og:image·canonical 완비 페이지 {meta_ok}/{len(pages)}")
+
     # 2) 내부 링크
     checked = 0
     missing = {}
@@ -277,6 +300,46 @@ def main():
         if len(data["artists"]) < 40 or len(data["artists"]) > 48:
             warnings.append(f"매핑 가수 수 {len(data['artists'])}명 (권장 40~48)")
 
+    # 5b) 첫 화면 발견 패널 · 카드별 GenRank 원문 링크 · 측정 주 배지
+    home_entry = pages.get("/")
+    card_count = 0
+    week_on_cards = 0
+    genrank_on_cards = 0
+    if home_entry:
+        home_text = home_entry[1]
+        card_blocks = re.findall(r'<article class="song-card".*?</article>', home_text, re.S)
+        card_count = len(card_blocks)
+        if card_count != 45:
+            errors.append(f"첫 화면 곡 카드 {card_count}장 != 45장")
+        for i, blk in enumerate(card_blocks):
+            if 'class="week-badge' in blk:
+                week_on_cards += 1
+            else:
+                errors.append(f"첫 화면 곡 카드 #{i + 1} 에 측정 주 배지 없음")
+            if 'card-genrank' in blk and "https://www.genrank.com/ko-kr/e/" in blk:
+                genrank_on_cards += 1
+            else:
+                errors.append(f"첫 화면 곡 카드 #{i + 1} 에 GenRank 원문(entity) 링크 없음")
+        for gkey in ("content-music-ballad", "content-music-trot", "content-music-kpop"):
+            if f"https://www.genrank.com/ko-kr/c/{gkey}" not in home_text:
+                errors.append(f"첫 화면에 GenRank 카테고리 링크 없음: {gkey}")
+        if home_text.count("https://www.genrank.com/ko-kr/q/") < 15:
+            errors.append("첫 화면에 GenRank 질문 원문 링크가 15개 미만")
+        for needle, label in [
+            ('id="findings"', "첫 화면 실측 발견 패널"),
+            ('id="personalBadge"', "개인화 한 줄 요약 배지"),
+            ("localStorage", "키 프로필 저장 안내"),
+            ('id="dataStatus"', "데이터 상태 안내 배너"),
+            ('id="noResults"', "빈 결과 안내"),
+            ('id="resetFilters"', "필터 초기화 버튼"),
+            ('id="songSearch"', "검색 입력"),
+            ("측정 주 2026-12-20 주 (W52)", "측정 주 배지 텍스트"),
+        ]:
+            if needle not in home_text:
+                errors.append(f"첫 화면 누락: {label} ({needle})")
+        if home_text.index('id="findings"') > home_text.index('class="results-section"'):
+            errors.append("실측 발견 패널이 곡 목록보다 아래에 있음")
+
     # 6) 정적 파일
     for rel in ("sitemap.xml", "robots.txt", "404.html", ".nojekyll", "og.png", "assets/style.css", "assets/app.js"):
         if not (DIST / rel).exists():
@@ -298,7 +361,42 @@ def main():
     if len(locs) != len(page_routes):
         warnings.append(f"sitemap URL {len(locs)}개 vs HTML 페이지 {len(page_routes)}개")
 
+    # 7) 저장소 수준: 주간 자동 갱신 스크립트 · README 필수 항목
+    weekly = ROOT / "scripts" / "update_weekly.sh"
+    if not weekly.exists():
+        errors.append("scripts/update_weekly.sh 없음")
+    else:
+        wtxt = weekly.read_text(encoding="utf-8")
+        if not os.access(weekly, os.X_OK):
+            errors.append("scripts/update_weekly.sh 실행 권한 없음 (chmod +x)")
+        for cmd in ("fetch_genrank.py", "build_site.py", "verify_site.py"):
+            if cmd not in wtxt:
+                errors.append(f"scripts/update_weekly.sh 에 {cmd} 호출 없음")
+    readme = ROOT / "README.md"
+    if readme.exists():
+        rtxt = readme.read_text(encoding="utf-8")
+        for needle in (
+            "https://james909811-jpg.github.io/banki-nachwo/",
+            "출처: GenRank.com",
+            "/api/v2",
+            "/categories?language=ko",
+            "/categories/{key}/rankings",
+            "/categories/{key}/questions",
+            "/categories/{key}/matrix",
+            "/categories/{key}/history",
+            "/questions/{slug}/results",
+            "scripts/update_weekly.sh",
+            "GENRANK_API_KEY",
+            "week.yml",
+        ):
+            if needle not in rtxt:
+                errors.append(f"README.md 에 '{needle}' 항목 없음")
+    else:
+        errors.append("README.md 없음")
+
     print(f"HTML 페이지: {len(pages)} (sitemap URL {len(locs)})")
+    print(f"메타 검사: 고유 title {len(seen_title)} · 고유 description {len(seen_desc)} · og:image·canonical 완비 {meta_ok}/{len(pages)}")
+    print(f"첫 화면 카드: {card_count}장 · 측정 주 배지 {week_on_cards}/{card_count} · GenRank 원문 링크 {genrank_on_cards}/{card_count}")
     print(f"내부 링크 검사: {checked}건 통과 · 깨진 링크 {sum(len(v) for v in missing.values())}건")
     print(f"오류: {len(errors)} · 경고: {len(warnings)}")
     for w in warnings:

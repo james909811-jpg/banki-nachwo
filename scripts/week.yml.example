@@ -1,0 +1,33 @@
+# .github/workflows/week.yml 예시 — 쓰려면 이 파일을 .github/workflows/week.yml 로 복사하세요.
+# (GitHub App 에 workflows 권한이 없다면 .github/workflows 만드는 대신 cron 으로
+#  scripts/update_weekly.sh 를 그대로 돌려도 됩니다.)
+name: weekly-genrank-refresh
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"   # 매주 일요일 15:00 KST (06:00 UTC) — GenRank 주간 측정 공개 시각
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: GenRank API v2 → raw/ → dist/ → 검증
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          GENRANK_SPACING: "6.1"
+        run: bash scripts/update_weekly.sh
+      - name: 변경 시 커밋 · 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw dist
+          git diff --cached --quiet || git commit -m "chore: weekly GenRank data refresh"
+          git push

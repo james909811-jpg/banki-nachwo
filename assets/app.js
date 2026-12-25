@@ -73,6 +73,7 @@
     comfort: clampMidi(readStore(STORE_COMFORT, DEFAULT_MIDI)),
     genre: 'all',
     filter: 'all',
+    query: '',
     sort: 'near',
     receipt: [],
     recording: false,
@@ -168,7 +169,43 @@
 
     $all('[data-song-card]').forEach(updateCard);
     applyFilterSort();
+    updatePersonalBadge();
     renderReceipt();
+  }
+
+  /* 내 음역으로 부를 수 있는 한 줄 요약: 원키 딱 맞음 N곡 · 2키 내림 이내 M곡 · TOP 1 가수 */
+  function updatePersonalBadge() {
+    var badge = $('#personalBadge');
+    var grid = $('#songGrid');
+    if (!badge || !grid) return;
+    var cards = $all('[data-song-card]', grid);
+    if (!cards.length) return;
+    var ok = 0, within = 0, best = null, bestRank = 999;
+    cards.forEach(function (card) {
+      if (!card._v) updateCard(card);
+      var d = card._v.diff;
+      if (d <= 0) {
+        ok += 1;
+        var r = parseInt(card.getAttribute('data-best-rank'), 10);
+        if (!isNaN(r) && r < bestRank) { bestRank = r; best = card; }
+      }
+      if (d <= 2) within += 1;
+    });
+    var cEl = $('#pbComfort'); if (cEl) cEl.textContent = midiToNote(state.comfort);
+    var oEl = $('#pbOk'); if (oEl) oEl.textContent = String(ok);
+    var wEl = $('#pbWithin'); if (wEl) wEl.textContent = String(within);
+    var tEl = $('#pbTop');
+    if (tEl) {
+      while (tEl.firstChild) tEl.removeChild(tEl.firstChild);
+      if (best) {
+        var a = document.createElement('a');
+        a.href = best.getAttribute('data-href') || (best.querySelector('.card-name a') ? best.querySelector('.card-name a').getAttribute('href') : '#');
+        a.textContent = best.getAttribute('data-artist') + ' 「' + best.getAttribute('data-song') + '」';
+        tEl.appendChild(a);
+      } else {
+        tEl.textContent = '–';
+      }
+    }
   }
 
   function setComfort(m) {
@@ -190,7 +227,9 @@
       var genres = (card.getAttribute('data-genres') || '').split(' ');
       var showGenre = state.genre === 'all' || genres.indexOf(state.genre) !== -1;
       var showVerdict = state.filter === 'all' || v.cls === state.filter;
-      card.hidden = !(showGenre && showVerdict);
+      var hay = ((card.getAttribute('data-artist') || '') + ' ' + (card.getAttribute('data-song') || '')).toLowerCase();
+      var showQuery = !state.query || hay.indexOf(state.query) !== -1;
+      card.hidden = !(showGenre && showVerdict && showQuery);
     });
     cards.sort(function (a, b) {
       var sa = a._v ? Math.abs(a._v.diff) : 99;
@@ -526,8 +565,8 @@
   function startMic() {
     if (mic.active || state.micStarting) return;
     if (!micSupported()) {
-      setMicFallback('이 브라우저에서는 마이크 입력을 쓸 수 없어요. 아래 프리셋·슬라이더로 1초 만에 설정할 수 있습니다.');
-      setMicStatus('마이크 없이도 프리셋·슬라이더로 바로 판정됩니다.');
+      setMicFallback('이 브라우저에서는 마이크 입력을 쓸 수 없어요. 프리셋·슬라이더로 바로 판정 가능합니다.');
+      setMicStatus('마이크 없이도 프리셋·슬라이더로 바로 판정 가능합니다.');
       return;
     }
     state.micStarting = true;
@@ -574,18 +613,18 @@
       var name = err && err.name ? err.name : '';
       var msg;
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
-        msg = '마이크 권한이 거부됐어요. 주소창의 자물쇠(사이트 설정)에서 마이크를 [허용]으로 바꾸거나, 아래 프리셋·슬라이더로 1초 만에 설정할 수 있어요.';
+        msg = '마이크 권한이 거부됐어요. 주소창의 자물쇠(사이트 설정)에서 마이크를 [허용]으로 바꾸거나, 프리셋·슬라이더로 바로 판정 가능합니다.';
       } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-        msg = '마이크를 찾을 수 없어요. 이어폰 마이크를 꽂거나, 아래 프리셋·슬라이더를 이용하세요.';
+        msg = '마이크를 찾을 수 없어요. 이어폰 마이크를 꽂거나, 프리셋·슬라이더로 바로 판정 가능합니다.';
       } else if (name === 'NotReadableError' || name === 'TrackStartError') {
-        msg = '다른 앱이나 탭이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도하거나, 아래 프리셋·슬라이더를 이용하세요.';
+        msg = '다른 앱이나 탭이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 시도하거나, 프리셋·슬라이더로 바로 판정 가능합니다.';
       } else if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        msg = '마이크는 HTTPS(또는 localhost)에서만 켤 수 있어요. 아래 프리셋·슬라이더로 바로 설정할 수 있습니다.';
+        msg = '마이크는 HTTPS(또는 localhost)에서만 켤 수 있어요. 프리셋·슬라이더로 바로 판정 가능합니다.';
       } else {
-        msg = '마이크를 켜지 못했어요' + (name ? ' (' + name + ')' : '') + '. 아래 프리셋·슬라이더로 계속할 수 있어요.';
+        msg = '마이크를 켜지 못했어요' + (name ? ' (' + name + ')' : '') + '. 프리셋·슬라이더로 바로 판정 가능합니다.';
       }
       setMicFallback(msg);
-      setMicStatus('마이크 없이도 프리셋·슬라이더로 1초 만에 판정됩니다.');
+      setMicStatus('마이크 없이도 프리셋·슬라이더로 바로 판정 가능합니다.');
       resetLiveDisplay();
     });
   }
@@ -594,6 +633,64 @@
     if (state.micStarting) return;
     if (mic.active) stopMic(true);
     else startMic();
+  }
+
+  // ---------- 데이터 상태 안내 (느린 응답 · 오프라인/API 오류 · 다시 시도) ----------
+  var dataState = { req: 0, slowTimer: 0, hardTimer: 0 };
+
+  function dataUrl() {
+    var s = document.querySelector('script[src*="assets/app.js"]');
+    if (s && s.src) return s.src.replace(/assets\/app\.js(\?.*)?$/, 'data/banki.json');
+    return 'data/banki.json';
+  }
+  function setDataStatus(kind, msg, showRetry) {
+    var box = $('#dataStatus');
+    var txt = $('#dataStatusText');
+    var btn = $('#dataRetry');
+    if (!box || !txt) return;
+    if (kind === 'ok') {
+      box.hidden = true;
+      box.setAttribute('data-kind', 'ok');
+      return;
+    }
+    box.hidden = false;
+    box.setAttribute('data-kind', kind);
+    txt.textContent = msg;
+    if (btn) btn.hidden = !showRetry;
+  }
+  function clearDataTimers() {
+    if (dataState.slowTimer) { window.clearTimeout(dataState.slowTimer); dataState.slowTimer = 0; }
+    if (dataState.hardTimer) { window.clearTimeout(dataState.hardTimer); dataState.hardTimer = 0; }
+  }
+  function loadData() {
+    if (!window.fetch || !window.JSON) return;
+    var myReq = ++dataState.req;
+    clearDataTimers();
+    setDataStatus('ok', '', false);
+    dataState.slowTimer = window.setTimeout(function () {
+      if (myReq !== dataState.req) return;
+      setDataStatus('slow', '데이터 응답이 느립니다… 잠시만 기다려 주세요', false);
+    }, 1500);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    dataState.hardTimer = window.setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+    }, 9000);
+    fetch(dataUrl(), ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        if (myReq !== dataState.req) return;
+        clearDataTimers();
+        if (!json || typeof json !== 'object' || !json.meta || !json.meta.week_start) throw new Error('BAD_JSON');
+        setDataStatus('ok', '', false);
+      })
+      .catch(function () {
+        if (myReq !== dataState.req) return;
+        clearDataTimers();
+        setDataStatus('error', '저장된 정적 화면으로 표시 중입니다. 최신 데이터를 다시 불러오려면 새로고침 또는 [다시 시도]를 눌러 주세요.', true);
+      });
   }
 
   // ---------- 이벤트 연결 ----------
@@ -624,6 +721,22 @@
         applyFilterSort();
         return;
       }
+      var resetBtn = t.closest ? t.closest('#resetFilters') : null;
+      if (resetBtn) {
+        state.genre = 'all'; state.filter = 'all'; state.query = '';
+        $all('[data-genre-tab]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-genre-tab') === 'all' ? 'true' : 'false');
+        });
+        $all('[data-verdict-filter]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-verdict-filter') === 'all' ? 'true' : 'false');
+        });
+        var searchEl = $('#songSearch');
+        if (searchEl) searchEl.value = '';
+        applyFilterSort();
+        showToast('필터를 초기화했어요');
+        return;
+      }
+      if (t.closest && t.closest('#dataRetry')) { loadData(); return; }
       var copyBtn = t.closest ? t.closest('[data-copy-btn]') : null;
       if (copyBtn) {
         var card = copyBtn.closest('[data-song-card]');
@@ -650,11 +763,16 @@
       }
     });
 
-    // 슬라이더 (메인·가수 페이지 공통)
+    // 슬라이더 · 검색 (메인·가수 페이지 공통)
     document.addEventListener('input', function (ev) {
       var t = ev.target;
       if (t && t.matches && t.matches('[data-comfort-slider]')) {
         setComfort(parseInt(t.value, 10));
+        return;
+      }
+      if (t && t.id === 'songSearch') {
+        state.query = String(t.value || '').trim().toLowerCase();
+        applyFilterSort();
       }
     });
     document.addEventListener('change', function (ev) {
@@ -733,6 +851,7 @@
   function init() {
     bindEvents();
     updateComfortUI();
+    loadData();
   }
 
   if (document.readyState === 'loading') {
