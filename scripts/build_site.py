@@ -212,7 +212,7 @@ def load_json(path):
 
 
 def excerpt(text, limit=220):
-    t = text or ""
+    t = html.unescape(text or "")
     t = re.sub(r"\[?\s*강조\s*표시\s*(?:시작|끝)\s*\]?", "", t)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
     t = re.sub(r"https?://\S+", "", t)
