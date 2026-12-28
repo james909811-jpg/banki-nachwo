@@ -125,6 +125,7 @@ Base URL `https://www.genrank.com/api/v2` · 모든 요청 `Authorization: Beare
 ### 수집 스크립트 (`scripts/fetch_genrank.py`)
 - GenRank API 실패(401/403/429/5xx/네트워크/JSON) → `ERROR[코드]` 출력 후 exit 1 · **기존 `raw/` 캐시 유지** · 429/5xx 3회 백오프 재시도.
 - `GENRANK_API_KEY` 없음 → `ERROR: 환경변수 GENRANK_API_KEY 가 없습니다.` (exit 2) · `update_weekly.sh` 는 캐시로 재빌드.
+- **상태 시뮬레이션 테스트 훅**: `/?net=error` · `/?net=slow` · `/?net=offline` 로 네트워크 실패·지연·오프라인을 강제해 오류 UI와 [다시 시도] 동작을 검증할 수 있습니다(`?net=` 없이 열면 정상 동작).
 - `song_refs.json` slug 가 TOP 50 에 없으면 빌드 중단(이번 W53 에서 4곡 제외 처리).
 - 키 미등록 가수 → `키 판정 미등록 · GenRank 순위 표시` (순위·점수·GenRank 링크만 표시).
 
