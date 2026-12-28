@@ -393,6 +393,124 @@ def main():
         if "id=\"discoveryTeaser\"" in home_text:
             errors.append("첫 화면에 감사 대시보드 패널이 남아 있음")
 
+    # 5b-2) v4: 첫 화면 원문 근거(인용 5건 · 교차표 20명 · 서비스 비교) + 바로가기 동선
+    if home_entry:
+        import html as _html
+        ev = data.get("evidence", {}).get("quotes", []) if data_path.exists() else []
+        if not (3 <= len(ev) <= 5):
+            errors.append(f"evidence.quotes 개수 {len(ev)} (3~5건이어야 함)")
+        if home_text.count("data-evidence-card") != len(ev) or len(ev) < 3:
+            errors.append(f"첫 화면 원문 인용 카드 {home_text.count('data-evidence-card')} != {len(ev)}")
+        if home_text.count('data-cross-artist="') != 20:
+            errors.append(f"첫 화면 AI 상위 20명 교차표 행 {home_text.count('data-cross-artist=')} != 20")
+        for needle, label in [
+            ('id="homeFindings"', "첫 화면 원문 근거 섹션(#homeFindings)"),
+            ('id="quickActions"', "히어로 바로 아래 바로가기 동선"),
+            ('id="quickResultsBtn"', "바로가기 ① 바로 부를 수 있는 곡 보기"),
+            ('id="quickMicBtn"', "바로가기 ② 내 음역 1초 체크"),
+            ('id="quickLockerBtn"', "바로가기 ③ 지난번 보관함 이어보기"),
+            ('id="quickLockerCount"', "보관함 이어보기 곡 수"),
+            ('id="quickFitCount"', "바로 부를 수 있는 곡 수"),
+            ('id="hfQuotesTitle"', "원문 인용 섹션 제목"),
+            ('id="hfSvcTitle"', "서비스별 고음 vs 실용 정보 표"),
+            ('id="hfCrossTitle"', "AI 상위 20명 × 평균 음역 교차표"),
+        ]:
+            if needle not in home_text:
+                errors.append(f"첫 화면 누락(v4): {label} ({needle})")
+        # 바로가기 동선은 히어로(부스)보다 먼저, 근거 섹션은 곡 목록보다 먼저
+        if 'id="quickActions"' in home_text and 'class="booth"' in home_text:
+            if home_text.index('id="quickActions"') > home_text.index('class="booth"'):
+                errors.append("바로가기 동선이 부스 콘솔보다 아래에 있음")
+        if 'id="homeFindings"' in home_text and 'class="results-section"' in home_text:
+            if home_text.index('id="homeFindings"') > home_text.index('class="results-section"'):
+                errors.append("원문 근거 섹션이 곡 목록보다 아래에 있음")
+        # 인용문이 raw W53 원문과 실제로 일치하는지(말줌임표·마크다운 정리 후 부분문자열) 직접 검증
+        def _clean(t):
+            t = _html.unescape(t or "")
+            t = re.sub(r"\[?\s*강조\s*표시\s*(?:시작|끝)\s*\]?", "", t)
+            t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+            t = re.sub(r"\[[0-9,\s]+\]", "", t)
+            t = re.sub(r"https?://\S+", "", t)
+            t = re.sub(r"[*`_#]+", "", t)
+            t = re.sub(r"^\s*[>•-]\s*", "", t, flags=re.M)
+            t = re.sub(r"\s+", " ", t).strip()
+            return t
+        regs = {m["key"]: re.compile(m["regex"], re.I) for m in data["audit"]["metrics"]}
+        disc_entry = pages.get("/discovery/")
+        for qi, qt in enumerate(ev, 1):
+            raw_f = RAW / f"res_{qt.get('question_slug')}.json"
+            if not raw_f.exists():
+                errors.append(f"인용 #{qi}: raw 파일 없음 {raw_f.name}")
+                continue
+            rawd = json.loads(raw_f.read_text(encoding="utf-8"))
+            resp = next((r for r in rawd.get("responses", []) if r.get("model_id") == qt.get("model_id")), None)
+            if resp is None:
+                errors.append(f"인용 #{qi}: raw 응답 없음 {qt.get('model_id')}")
+                continue
+            rtext = _clean(resp.get("response_text"))
+            segs = [s for s in qt.get("quote", "").strip("…").split("…") if s]
+            if not segs or not all(s in rtext for s in segs):
+                errors.append(f"인용 #{qi}: 원문과 불일치 {qt.get('service')} / {qt.get('question_slug')}")
+            if not regs["high"].search(resp.get("response_text") or ""):
+                errors.append(f"인용 #{qi}: 고음·가창력 언급 없는 답변")
+            for zk in ("key_change", "song_number", "bpm"):
+                if regs[zk].search(resp.get("response_text") or ""):
+                    errors.append(f"인용 #{qi}: {zk} 언급 답변을 미언급 증거로 사용")
+            if _html.escape(qt.get("quote", "")) not in home_text:
+                errors.append(f"인용 #{qi}: 첫 화면 HTML에 원문 인용 텍스트 없음")
+            if qt.get("raw_file") not in home_text or qt.get("model_id") not in home_text:
+                errors.append(f"인용 #{qi}: 원문 파일·모델 ID 표기 누락")
+            if qt.get("anchor") and disc_entry:
+                if qt["anchor"] not in disc_entry[2].ids:
+                    errors.append(f"인용 #{qi}: /discovery/#{qt['anchor']} 앵커 없음")
+            qroute = qt.get("question_path") or ""
+            qentry = pages.get(qroute)
+            if qentry and qt.get("question_anchor") not in qentry[2].ids:
+                errors.append(f"인용 #{qi}: {qroute}#{qt.get('question_anchor')} 앵커 없음")
+        # 교차표 요약 수치 독립 재계산
+        cross_j = data.get("cross", {}) if data_path.exists() else {}
+        citems = cross_j.get("items", [])
+        cmapped = [c for c in citems if c.get("mapped")]
+        csum = cross_j.get("summary", {})
+        cm_hard = sum(1 for c in cmapped if c.get("need_male", 0) >= 4)
+        cf_hard = sum(1 for c in cmapped if c.get("need_female", 0) >= 4)
+        if len(citems) != 20 or len(cmapped) != csum.get("mapped") or cm_hard != csum.get("male_hard") or cf_hard != csum.get("female_hard"):
+            errors.append(f"cross 요약 불일치: items={len(citems)} mapped={len(cmapped)} male_hard={cm_hard} female_hard={cf_hard}")
+        if cmapped:
+            need_txt = f"{cm_hard}/{len(cmapped)}명({round(100.0 * cm_hard / len(cmapped), 1):.1f}%)이 남 F#4 기준 -4키 이상"
+            if need_txt not in home_text:
+                errors.append(f"첫 화면 교차 발견 문구 불일치: '{need_txt}' 없음")
+        # 서비스별 표 6행 및 0/15 문구
+        if home_text.count("class=\"svc-name\"") < 6:
+            errors.append("첫 화면 서비스별 비교 표가 6개 서비스 미만")
+        # 모바일 겹침 방지 CSS 규칙
+        css_txt = (DIST / "assets" / "style.css").read_text(encoding="utf-8") if (DIST / "assets" / "style.css").exists() else ""
+        if ".receipt-toggle { display: none; }" not in css_txt:
+            errors.append("모바일(≤640px) 플로팅 보관함 pill 숨김 규칙 없음")
+        if "padding-bottom: calc(96px" not in css_txt:
+            errors.append("모바일 하단 바 여백(padding-bottom) 규칙 없음")
+        # README 첫 100줄 안 필수 항목
+        readme_t = (ROOT / "README.md").read_text(encoding="utf-8").splitlines() if (ROOT / "README.md").exists() else []
+        top = "\n".join(readme_t[:100])
+        for needle, label in [
+            ("git clone https://github.com/james909811-jpg/banki-nachwo", "README 100줄: 실행 명령"),
+            ("python3 scripts/build_site.py", "README 100줄: 빌드 명령"),
+            ("python3 scripts/verify_site.py", "README 100줄: 검증 명령"),
+            ("docs/screenshots/desktop_home_1280x800.png", "README 100줄: 데스크톱 스크린샷"),
+            ("docs/screenshots/mobile_home_390x844.png", "README 100줄: 모바일 스크린샷"),
+            ("docs/screenshots/state_error_offline_1280x800.png", "README 100줄: 오류 오프라인 스크린샷"),
+            ("docs/screenshots/state_mic_denied_390x844.png", "README 100줄: 마이크 거부 스크린샷"),
+            ("/e/%EC%84%B1%EC%8B%9C%EA%B2%BD/", "README 100줄: 개별 주소 /e/성시경/"),
+            ("/e/%EC%9E%84%EC%98%81%EC%9B%85/", "README 100줄: 개별 주소 /e/임영웅/"),
+            ("/discovery/", "README 100줄: /discovery/"),
+            ("/weekly/", "README 100줄: /weekly/"),
+            ("?net=error", "README 100줄: 상태 폴백 테스트 URL"),
+            ("refresh_log.json", "README 100줄: 주간 갱신 실행 로그"),
+            ("scripts/week.yml.example", "README 100줄: Actions 예시/제약 사실"),
+        ]:
+            if needle not in top:
+                errors.append(f"README 첫 100줄 누락: {label} ({needle})")
+
     # 5c) 주간 갱신 페이지 · CHANGELOG
     wk_entry = pages.get("/weekly/")
     if not wk_entry:

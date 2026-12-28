@@ -301,6 +301,84 @@ def quote_around(text, rx, limit=130):
 
 HIGH_RX = re.compile(AUDIT_METRICS[0]["regex"], re.I)
 
+# v4: 첫 화면에 노출할 실측 원문 인용 5건 — 서비스(제공사)별로 1건씩, 질문은 겹치지 않게 고른다.
+HOME_QUOTE_GROUPS = [
+    ["anthropic/claude-haiku-5.5"],
+    ["google/gemini-3.5-flash-lite"],
+    ["openai/gpt-6-luna"],
+    ["serpapi/google-ai-overview"],
+    ["serpapi/naver-ai-mode", "serpapi/naver-ai-overview"],
+]
+
+
+def _home_quote_score(qt, names=()):
+    """인용문 품질 점수: 고음·음역이 직접 보이고, 질문문·출처 꼬리표가 없는 구체적 문장을 우선."""
+    s = 0
+    if re.search(r"고음|옥타브|음역", qt):
+        s += 4
+    if "고음" in qt:
+        s += 2
+    if "?" not in qt:
+        s += 2
+    meta_hits = re.findall(r"원하시는|알려주시면|골라 드릴게요|추천해 드릴게요|정리해 드릴게요|알려 주세요", qt)
+    s -= 8 * len(meta_hits)
+    if re.search(r"\([a-z0-9.-]+\.(?:com|co\.kr|net|org)\)", qt):
+        s -= 15
+    if 40 <= len(qt) <= 120:
+        s += 2
+    if ":" in qt or "「" in qt:
+        s += 2
+    if any(n and n in qt for n in names):
+        s += 2
+    return s
+
+
+def select_home_quotes(data, limit=5):
+    names = {a["display"] for a in data.get("artists", [])} | {a["name"] for a in data.get("artists", [])}
+    cands = []
+    for q in data["questions"]:
+        for r in q["responses"]:
+            tags = {t["key"]: t["hit"] for t in r["tags"]}
+            if not tags.get("high"):
+                continue
+            if tags.get("key_change") or tags.get("song_number") or tags.get("bpm"):
+                continue
+            qt = r.get("quote") or ""
+            if len(qt) < 30 or "|" in qt:
+                continue
+            cands.append((q, r))
+    used_q = set()
+    chosen = []
+    for group in HOME_QUOTE_GROUPS:
+        pool = [(q, r) for q, r in cands if r["model_id"] in group]
+        if not pool:
+            continue
+        # 질문이 겹치면 -3점만 주고, 더 좋은 인용이면 같은 질문의 다른 서비스 답변도 허용한다.
+        pool.sort(key=lambda c: (-(_home_quote_score(c[1]["quote"], names) - (3 if c[0]["slug"] in used_q else 0)),
+                                  -len(c[1]["quote"]), c[0]["slug"]))
+        q, r = pool[0]
+        used_q.add(q["slug"])
+        rid = r["model_id"].replace("/", "-").replace(".", "-")
+        hit_tags = [t for t in r["tags"] if t["hit"]]
+        hit_keys = [t["key"] for t in hit_tags]
+        chosen.append({
+            "question": q["text"], "question_slug": q["slug"], "question_path": q["path"],
+            "genrank_q_url": q["genrank_url"], "genre_short": q["genre_short"],
+            "service": r["service"], "provider": r.get("provider") or "",
+            "model_id": r["model_id"], "anchor": q["slug"] + "--" + rid,
+            "question_anchor": rid,
+            "discovery_path": "/discovery/", "question_page": q["path"],
+            "raw_file": f"raw/res_{q['slug']}.json",
+            "quote": r["quote"],
+            "tags": [t["label"] for t in hit_tags],
+            "tag_keys": hit_keys,
+            "explicit_high": bool(re.search(r"고음|옥타브|음역", r["quote"])),
+            "measured_at": r.get("measured_at"),
+        })
+        if len(chosen) >= limit:
+            break
+    return chosen
+
 
 # ----------------------------------------------------------------------------
 # 데이터 적재 & 가공
@@ -816,6 +894,9 @@ def load_dataset():
         },
     }
 
+    # (c2) v4 첫 화면 원문 인용 5건 — raw 응답에서 빌드 시점마다 직접 선택
+    data["home_quotes"] = select_home_quotes(data, 5)
+
     # (c) 주간 갱신 이력 · W52→W53 변동
     wd_path = DATA_DIR / "weekly_diff.json"
     if wd_path.exists():
@@ -1142,15 +1223,167 @@ def build_insight_strip(data):
 <aside class="insight-strip" id="insightStrip" aria-label="90편 AI 답변 한 줄 인사이트">
   <div class="wrap insight-in">
     <p class="insight-line"><span class="insight-tag mono">AI 90편</span>
-      AI에게 노래방 키를 물었더니 <b>키 조절 안내 {mm["key_change"]["count"]}편</b> ·
+      AI에게 노래방 키를 물었더니 <b>키 조절 안내 {mm["key_change"]["count"]}편</b> · TJ/금영 번호 <b>{mm["song_number"]["count"]}편</b> · BPM <b>{mm["bpm"]["count"]}편</b> ·
       고음·가창력은 <b>{mm["high"]["count"]}편({mm["high"]["pct"]:.1f}%)</b></span>
-    <a class="insight-link" href="{esc(url("/discovery/"))}">90편 감사 리포트 {ICON_ARROW}</a>
+    <span class="insight-links">
+      <a class="insight-link" href="#homeFindings">원문 인용 {len(data["home_quotes"])}건 · 근거 표 보기 ↓</a>
+      <a class="insight-link" href="{esc(url("/discovery/"))}">90편 감사 리포트 {ICON_ARROW}</a>
+    </span>
   </div>
   <details class="q-origin">
     <summary class="wrap">GenRank.com 질문 {len(data["questions"])}개 원문 링크 · 질문별 6편 감사 페이지</summary>
     <ul class="wrap q-origin-list">{q_origin_items}</ul>
   </details>
 </aside>'''
+
+
+def build_home_findings(data):
+    """v4 첫 화면 인사이트: raw W53 원문 인용 5건 + 서비스별 비교 + AI 상위 20명 × 평균 음역 교차표."""
+    meta = data["meta"]
+    audit = data["audit"]
+    cross = data["cross"]
+    cs = cross["summary"]
+    mm = {m["key"]: m for m in audit["metrics"]}
+    svc = audit["by_service"]
+    quotes = data["home_quotes"]
+
+    quote_cards = ""
+    for i, qt in enumerate(quotes, 1):
+        chips = "".join(
+            f'<span class="tag tag--{esc(k)}">{esc(label)}</span>'
+            for k, label in zip(qt["tag_keys"], qt["tags"])
+        ) or '<span class="tag tag--none">태그 없음</span>'
+        checks = (
+            '<span class="ev-check ev-check--hit">✓ 고음·가창력 언급</span>'
+            '<span class="ev-check ev-check--miss">✗ 키 조절 0/90</span>'
+            '<span class="ev-check ev-check--miss">✗ TJ/금영 번호 0/90</span>'
+            '<span class="ev-check ev-check--miss">✗ BPM 0/90</span>'
+        )
+        disc_href = esc(url(qt["discovery_path"]) + "#" + qt["anchor"])
+        q_href = esc(url(qt["question_page"]) + "#" + qt["question_anchor"])
+        measured = (qt.get("measured_at") or "")[:10]
+        quote_cards += f'''
+<article class="evidence-card" id="ev-{i}" data-evidence-card data-question-slug="{esc(qt["question_slug"])}" data-model-id="{esc(qt["model_id"])}">
+  <header class="ev-head">
+    <span class="ev-no mono">EVIDENCE {i:02d}</span>
+    <span class="ev-svc">{esc(qt["service"])}</span>
+    <span class="ev-provider">{esc(qt["provider"])}</span>
+    <span class="tags">{chips}</span>
+  </header>
+  <p class="ev-q"><span class="ev-q-tag mono">Q</span> 「{esc(qt["question"])}」 <span class="ev-genre">{esc(qt["genre_short"])}</span></p>
+  <blockquote class="evidence-quote">“{esc(qt["quote"])}”</blockquote>
+  <p class="ev-checks" aria-label="이 답변의 원문 태그 검사 결과">{checks}</p>
+  <footer class="ev-foot">
+    <a class="ev-link" href="{disc_href}">/discovery/ 원문 발췌 카드 →</a>
+    <a class="ev-link" href="{q_href}">질문 6답변 페이지 →</a>
+    <a class="ev-link" href="{esc(qt["genrank_q_url"])}" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>
+  </footer>
+  <p class="ev-src mono">원문 파일 {esc(qt["raw_file"])} · {esc(qt["model_id"])} · 측정 {esc(measured)}</p>
+</article>'''
+
+    svc_sorted = sorted(svc, key=lambda s: (-s["metrics"]["high"], s["short"]))
+    svc_rows = ""
+    for s in svc_sorted:
+        high = s["metrics"]["high"]
+        prac = s["practical"]
+        n = s["responses"]
+        hw = round(100.0 * high / max(n, 1), 1)
+        pw = round(100.0 * prac / max(n, 1), 1)
+        svc_rows += (
+            '<tr>'
+            f'<th scope="row"><span class="svc-name">{esc(s["short"])}</span><span class="svc-meta">{esc(s["provider"] or "")} · {n}편</span></th>'
+            f'<td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:{hw}%"></i></span><b>{high}/{n}</b></td>'
+            f'<td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:{pw}%"></i></span><b>{prac}/{n}</b></td>'
+            f'<td class="num mono zero" data-label="키 조절">{s["metrics"]["key_change"]}/{n}</td>'
+            f'<td class="num mono zero" data-label="TJ/금영 번호">{s["metrics"]["song_number"]}/{n}</td>'
+            f'<td class="num mono zero" data-label="BPM·박자">{s["metrics"]["bpm"]}/{n}</td>'
+            '</tr>'
+        )
+
+    cross_rows = ""
+    for i, c in enumerate(cross["items"], 1):
+        if c["mapped"]:
+            need = c["need_male"]
+            cls = "ok" if need <= 0 else ("adjust" if need <= 3 else "caution")
+            key_txt = verdict(c["ref_midi"], DEFAULT_COMFORT)["key"]
+            fem = c["need_female"]
+            fem_txt = "원키 OK" if fem <= 0 else f"-{fem}키"
+            fem_cls = "ok" if fem <= 0 else ("adjust" if fem <= 3 else "caution")
+            cross_rows += (
+                f'<tr data-cross-artist="{esc(c["name"])}" data-cross-mapped="1">'
+                f'<td class="num mono">{i}</td>'
+                f'<td><b>{esc(c["name"])}</b> <span class="muted mono">· {esc(c["genre_short"])} #{c["rank"]}</span> <span class="mono hf-mentions">{c["mentions"]}회</span></td>'
+                f'<td><a href="{esc(url(c["path"]))}">{esc(c["display"])} 「{esc(c["song"])}」</a> <span class="muted mono">{esc(c["ref_note"])}</span></td>'
+                f'<td class="num mono"><span class="need need--{cls}">{esc(key_txt)}</span></td>'
+                f'<td class="num mono"><span class="need need--{fem_cls}">{fem_txt}</span></td>'
+                '</tr>'
+            )
+        else:
+            cross_rows += (
+                f'<tr data-cross-artist="{esc(c["name"])}" data-cross-mapped="0">'
+                f'<td class="num mono">{i}</td>'
+                f'<td><b>{esc(c["name"])}</b> <span class="mono hf-mentions">{c["mentions"]}회</span></td>'
+                '<td class="muted">대표곡 키 미등록</td>'
+                '<td class="num mono muted">–</td><td class="num mono muted">–</td>'
+                '</tr>'
+            )
+
+    stat_items = "".join(
+        f'<div class="hf-stat{" hf-stat--alert" if m["emphasis"] else ""}"><span class="hf-stat-k">{esc(m["short"])}</span>'
+        f'<b class="mono">{m["count"]}/{m["total"]}</b><span class="mono">{m["pct"]:.1f}%</span></div>'
+        for m in audit["metrics"]
+    )
+
+    return f'''
+<section class="home-findings" id="homeFindings" aria-labelledby="homeFindingsTitle">
+  <div class="wrap">
+    <div class="hf-head">
+      <div>
+        <p class="kicker">RAW EVIDENCE · 90 AI ANSWERS · {esc(meta["week_code"])} {esc(meta["week_start"])}</p>
+        <h2 id="homeFindingsTitle" class="section-h2">AI에게 노래방을 물었더니 — <span class="hl">고음 언급 {mm["high"]["count"]}/90({mm["high"]["pct"]:.1f}%)</span>, <span class="hl">키 조절 안내 {mm["key_change"]["count"]}/90</span></h2>
+        <p class="section-sub">GenRank.com API v2 실측 응답 원문 {audit["total"]}편({audit["question_count"]}개 질문 × {audit["service_count"]}개 서비스, 측정일 {esc(audit["measured_date"])} · {esc(meta["week_badge_text"])})을 <code>scripts/build_site.py</code>가 빌드마다 직접 인용·재집계했습니다. 아래 인용 {len(quotes)}건은 raw 원문 그대로이며, 각 카드의 링크로 해당 답변 발췌와 원문 질문을 확인할 수 있습니다.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{esc(url("/discovery/"))}">90편 전수 감사 리포트 전체 보기 {ICON_ARROW}</a>
+    </div>
+
+    <div class="hf-stats" aria-label="90편 원문 정규식 재집계">{stat_items}</div>
+
+    <h3 id="hfQuotesTitle" class="hf-h3">발견 ① · 원문 인용 {len(quotes)}건 — 고음·가창력은 말해도, 노래방에서 쓸 키 조절·곡 번호·BPM은 0편</h3>
+    <p class="hf-sub">서비스별로 1건씩, 질문이 겹치지 않게 원문에서 고른 실제 답변 발췌(130자 이내)입니다. <b>키 조절·TJ/금영 곡 번호·BPM 안내는 90편 전체에서 0편</b>이라 어떤 답변에도 그 근거가 없습니다.</p>
+    <div class="evidence-grid" aria-labelledby="hfQuotesTitle">{quote_cards}</div>
+    <p class="hf-more"><a class="ev-link" href="{esc(url("/discovery/"))}#cmpTitle">/discovery/ 발견 ① 서비스별 비교 섹션 →</a> · <a class="ev-link" href="{esc(url("/discovery/"))}#exTitle">90편 발췌 카드 전체 →</a></p>
+
+    <section class="hf-block" aria-labelledby="hfSvcTitle">
+      <h3 id="hfSvcTitle" class="hf-h3">발견 ② · 서비스별 고음·가창력 vs 실용 정보 (각 15편)</h3>
+      <p class="hf-sub">실용 정보 = 노래방·난이도·키 조절·TJ/금영 곡 번호·BPM·박자 중 하나 이상이 실제로 나온 답변. Gemini 3.5 Flash-Lite 고음 {max(s["metrics"]["high"] for s in svc)}/15 · 실용 {max(s["practical"] for s in svc)}/15, GPT-6 Luna 고음 {min(s["metrics"]["high"] for s in svc)}/15 · 실용 {min(s["practical"] for s in svc)}/15. 6개 서비스 모두 키 조절·곡 번호·BPM은 0/15입니다.</p>
+      <p class="scroll-hint">표는 좌우로 밀어 전체 열을 볼 수 있습니다. (남 F#4 · 여 D5 기준 열 포함)</p>
+      <div class="table-scroll" role="region" aria-label="서비스별 고음과 실용 정보 비교 표" tabindex="0">
+      <table class="audit-table hf-svc-table">
+        <thead><tr><th>AI 서비스</th><th>고음·가창력</th><th>실용 정보</th><th>키 조절</th><th>곡 번호</th><th>BPM·박자</th></tr></thead>
+        <tbody>{svc_rows}</tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="hf-block" aria-labelledby="hfCrossTitle">
+      <h3 id="hfCrossTitle" class="hf-h3">발견 ③ · AI 상위 20명 가수 × 평균 음역 — <span class="hl">{cs["male_hard"]}/{cs["mapped"]}명({cs["male_hard_pct"]:.1f}%)이 남 F#4 기준 -4키 이상</span></h3>
+      <p class="hf-sub">90편 답변에 등장한 서로 다른 이름 <b>{cs["distinct"]}명 · 총 {cs["total_mentions"]}회</b> 중 가장 많이 언급된 상위 20명(상위 20명이 전체 언급의 {cs["top20_share"]:.1f}%)을 대표곡 참고 최고음과 교차했습니다. 상위 20명 중 <b>{cs["mapped"]}명</b>이 대표곡 키와 매핑됐고, 평균 남성 최고 편안 음 <b>F#4</b> 기준 <b>{cs["male_hard"]}/{cs["mapped"]}명({cs["male_hard_pct"]:.1f}%)</b>의 대표곡이 <b>-4키 이상</b> 내려야 합니다. 평균 여성 <b>D5</b> 기준은 <b>{cs["female_hard"]}/{cs["mapped"]}명({cs["female_hard_pct"]:.1f}%)</b>뿐입니다.</p>
+      <div class="cross-callouts">
+        <div class="callout-mini"><span class="mono">남 F#4 기준 · 상위 20명 중 매핑</span><b>{cs["male_hard"]}/{cs["mapped"]}명({cs["male_hard_pct"]:.1f}%)이 -4키 이상</b></div>
+        <div class="callout-mini"><span class="mono">여 D5 기준 · 상위 20명 중 매핑</span><b>{cs["female_hard"]}/{cs["mapped"]}명({cs["female_hard_pct"]:.1f}%)만 -4키 이상</b></div>
+        <div class="callout-mini"><span class="mono">90편 응답 엔티티 언급</span><b>{cs["distinct"]}명 · {cs["total_mentions"]}회 · 상위 20명 {cs["top20_share"]:.1f}%</b></div>
+      </div>
+      <p class="scroll-hint">표는 좌우로 밀어 「대표곡 · 남 F#4 · 여 D5 기준」 열까지 볼 수 있습니다.</p>
+      <div class="table-scroll" role="region" aria-label="AI 상위 20명 가수와 평균 음역 교차 요약 표" tabindex="0">
+      <table class="audit-table cross-table hf-cross-table">
+        <thead><tr><th>#</th><th>AI 답변 최다 언급 가수</th><th>대표곡 · 참고 최고음</th><th>남 F#4 기준</th><th>여 D5 기준</th></tr></thead>
+        <tbody>{cross_rows}</tbody>
+      </table>
+      </div>
+      <p class="table-note">언급 수 = 15개 질문 × 6개 서비스 90편 응답의 엔티티 목록에 이름이 오른 횟수. 참고 최고음은 일반 악보·노래방 참고치이며 원키 기준입니다. <a class="ev-link" href="{esc(url("/discovery/"))}#crossTitle">/discovery/ 교차표 전체 →</a></p>
+    </section>
+  </div>
+</section>'''
 
 
 def build_index(data):
@@ -1200,12 +1433,29 @@ def build_index(data):
     default_set = pick_setlist(artists, DEFAULT_COMFORT)
     set_items = setlist_items_html(default_set)
 
+    quick_actions = f'''
+<div class="quick-actions" id="quickActions" role="group" aria-label="첫 방문 5초 바로가기">
+  <a class="qa-btn qa-btn--amber" id="quickResultsBtn" href="#results" data-quick-filter="fit">
+    <span class="qa-no mono">01</span>
+    <span class="qa-body"><b>바로 부를 수 있는 곡 보기</b><span class="qa-sub"><span id="quickFitCount" class="mono">{len(ok_def)}</span>곡 · 지금 리모컨 설정 OK</span></span>
+  </a>
+  <a class="qa-btn" id="quickMicBtn" href="#micTitle">
+    <span class="qa-no mono">02</span>
+    <span class="qa-body"><b>내 음역 1초 체크</b><span class="qa-sub">마이크 흥얼거리기 또는 프리셋 6개</span></span>
+  </a>
+  <a class="qa-btn" id="quickLockerBtn" href="#myCornerTitle">
+    <span class="qa-no mono">03</span>
+    <span class="qa-body"><b>지난번 보관함 <span id="quickLockerCount" class="mono">0</span>곡 이어보기</b><span class="qa-sub">내 편한 키 · 성공 메모 · 영수증</span></span>
+  </a>
+</div>'''
+
     hero = f'''
 <section class="hero">
   <div class="wrap">
-    <p class="hero-eyebrow"><span class="rec-dot" aria-hidden="true"></span> REC · 로그인 0 · 음성 서버 전송 0 {wb} <span class="method-tag mono">v{esc(meta["methodology_version"])}</span> <span class="week-new-badge" id="weekNewBadge" hidden></span></p>
+    <p class="hero-eyebrow"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-item mono">REC · 로그인 0</span><span class="eyebrow-item mono">음성 서버 전송 0</span>{wb} <span class="method-tag mono">v{esc(meta["methodology_version"])}</span> <span class="week-new-badge" id="weekNewBadge" hidden></span></p>
     <h1 class="hero-title">회식 2차, 리모컨 잡기 전에<br><span class="led-text">반키 낮춰</span></h1>
     <p class="hero-sub">한 소절 흥얼거리면 내 최고 편안 음을 찾고, GenRank 실측 한국 음악 순위 위에서 <b>노래방 리모컨을 몇 키로 맞춰야 하는지</b> 바로 알려 드립니다. 마이크부터 3곡 세트 뽑기까지, 이 화면이 곧 코인노래방 부스입니다.</p>
+    {quick_actions}
 
     <div class="booth" aria-label="코인노래방 부스 콘솔">
       <div class="booth-head">
@@ -1275,8 +1525,9 @@ def build_index(data):
     {personal_badge}
     <p class="profile-note"><b>「내 단골 애창곡 보관함 · 음역 프로필」</b> — 고른 음역, 보관함, 성공 메모는 이 브라우저(localStorage)에 자동 저장돼 다음 회식 때 다시 열어도 그대로 유지됩니다. (로그인 0)</p>
   </div>
-</section>
+</section>'''
 
+    mycorner = f'''
 <section class="mycorner" aria-labelledby="myCornerTitle">
   <div class="wrap mycorner-grid">
     <article class="panel profile-panel" id="profilePanel">
@@ -1301,6 +1552,7 @@ def build_index(data):
 '''
 
     insight_html = build_insight_strip(data)
+    findings_html = build_home_findings(data)
 
     # 결과 레일
     cards = "\n".join(song_card_html(a, meta) for a in artists)
@@ -1421,7 +1673,7 @@ def build_index(data):
     title = "반키 낮춰 — 코노·회식 마이크 음역대 판정기 × GenRank 한국 음악 순위"
     desc = ("한 소절 흥얼거리면 내 최고 편안 음을 찾아 노래방 리모컨을 몇 키로 맞춰야 하는지 알려 주는 무료 웹앱. "
             "GenRank 실측 발라드·트로트·K-Pop TOP 50에서 내 키에 맞는 애창곡을 고르고 3곡 세트·예약 영수증·애창곡 보관함으로 공유하세요.")
-    body = (hero + insight_html + results + how
+    body = (hero + insight_html + findings_html + mycorner + results + how
             + '\n<noscript><p class="wrap noscript-note">JavaScript가 꺼져 있어도 기본 F#4 기준 판정과 전체 순위는 볼 수 있습니다. 마이크 판정·리모컨 다이얼·필터·보관함은 JavaScript가 필요합니다.</p></noscript>')
     return layout(title, desc, "/", body, meta=meta, genrank_url=SOURCE_ROOT, genrank_label="한국 인덱스 홈",
                   active="home", jsonld=jsonld, body_class="page-home", show_ext=True, og_key="home")
@@ -2426,6 +2678,7 @@ def build_public_json(data):
         },
         "cross": data["cross"],
         "concentration": data["concentration"],
+        "evidence": {"quotes": data["home_quotes"]},
         "weekly": {
             "refresh_log": data.get("refresh_log"),
             "diff": data.get("weekly_diff"),

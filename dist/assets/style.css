@@ -1132,14 +1132,14 @@ button { touch-action: manipulation; }
 .data-status[data-kind="offline"] { border-color: rgba(184,175,164,0.5); background: #1E1B18; color: var(--muted); }
 .data-status[data-kind="offline"] .data-status-dot { background: var(--muted); box-shadow: none; }
 
-/* --- v3 모바일 (≤640px) --- */
+/* --- v4 모바일 (≤640px): 플로팅 보관함 pill 숨김(하단 바와 중복 제거) · 하단 바 높이만큼 여백 확보 --- */
 @media (max-width: 640px) {
-  body { padding-bottom: 62px; }
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .mini-remote { display: grid; }
-  .receipt-toggle { bottom: 66px; }
-  .receipt-panel { bottom: 118px; max-height: min(70vh, 620px); }
-  .toast { bottom: 124px; }
-  .site-foot { padding-bottom: 30px; }
+  .receipt-toggle { display: none; }
+  .receipt-panel { left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: min(72vh, 620px); }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .site-foot { padding-bottom: 24px; }
   .booth { border-radius: 14px; }
   .booth-panel { padding: 12px; }
   .remote-body { grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; }
@@ -1177,3 +1177,115 @@ button { touch-action: manipulation; }
 .q-origin-list li > a:first-child { color: var(--text); font-weight: 700; }
 .q-origin-list li > a:first-child:hover { color: var(--amber); }
 .q-origin-ext { color: var(--amber); font-size: 11px; font-weight: 700; margin-left: auto; }
+
+
+/* ==========================================================================
+   v4 — 첫 화면 원문 근거(90편 인용 5건 · 서비스 비교 · AI 상위 20명 교차표)
+   + 히어로 바로 아래 3가지 바로가기 동선 + 모바일 헤더 줄바꿈 정리
+   ========================================================================== */
+.hero-eyebrow { flex-wrap: wrap; row-gap: 4px; }
+.eyebrow-item { white-space: nowrap; }
+.hero-eyebrow .week-badge, .hero-eyebrow .method-tag { white-space: nowrap; }
+
+/* --- 첫 방문 5초 바로가기 (히어로 바로 아래) --- */
+.quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 12px; }
+.qa-btn {
+  display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text);
+  text-decoration: none; transition: border-color 0.15s, background 0.15s, transform 0.05s;
+}
+.qa-btn:hover { border-color: var(--amber); text-decoration: none; background: #26221E; }
+.qa-btn:active { transform: translateY(1px); }
+.qa-btn--amber { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.qa-btn--amber:hover { background: var(--amber-deep); border-color: var(--amber-deep); }
+.qa-btn--amber .qa-sub { color: #4A3A10; }
+.qa-btn--amber .qa-no { background: var(--ink); color: var(--amber); }
+.qa-no {
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px;
+  background: var(--surface-2); color: var(--amber); font-size: 11px; font-weight: 800;
+}
+.qa-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.qa-body b { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+.qa-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+/* --- 인사이트 띠 링크 묶음 --- */
+.insight-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+
+/* --- 홈 발견 근거 섹션 --- */
+.home-findings { padding: 18px 0 6px; border-top: 1px solid var(--line); background: linear-gradient(180deg, #15120F 0%, #181614 100%); }
+.hf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; }
+.hf-head > div { flex: 1 1 560px; min-width: 0; }
+.hf-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 14px 0 4px; }
+.hf-stat {
+  display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: #171512; min-width: 0;
+}
+.hf-stat-k { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hf-stat b { font-size: 15px; font-weight: 800; color: var(--text); }
+.hf-stat > span:last-child { font-size: 10.5px; color: var(--muted); }
+.hf-stat--alert { border-color: rgba(224, 62, 45, 0.55); background: rgba(224, 62, 45, 0.08); }
+.hf-stat--alert b, .hf-stat--alert > span:last-child { color: var(--red-soft); }
+.hf-h3 { font-size: 16.5px; font-weight: 900; margin: 22px 0 4px; line-height: 1.35; letter-spacing: -0.01em; }
+.hf-sub { margin: 4px 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.6; max-width: 96ch; }
+.hf-sub code { font-family: var(--mono); font-size: 11px; color: var(--amber-deep); }
+.hf-more { margin: 10px 0 0; font-size: 11.5px; }
+
+.evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.evidence-card {
+  display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border: 1px solid var(--line);
+  border-left: 3px solid var(--amber); border-radius: 10px; background: #1B1815; min-width: 0;
+}
+.evidence-card:first-child { grid-column: 1 / -1; }
+.ev-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ev-no { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--amber); }
+.ev-svc { font-size: 13.5px; font-weight: 800; color: var(--text); }
+.ev-provider { font-size: 11px; color: var(--muted); }
+.ev-head .tags { margin-left: auto; }
+.ev-q { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+.ev-q-tag { display: inline-block; margin-right: 4px; padding: 0 5px; border: 1px solid var(--amber); border-radius: 4px; font-size: 10px; color: var(--amber); }
+.ev-genre { font-size: 10.5px; font-weight: 500; color: var(--muted); font-family: var(--mono); }
+.evidence-quote {
+  margin: 0; padding: 8px 10px; border-left: 2px solid var(--line); background: #13110F; border-radius: 0 6px 6px 0;
+  font-size: 13px; line-height: 1.62; color: #EDE6DC; overflow-wrap: anywhere;
+}
+.ev-checks { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.ev-check { display: inline-block; padding: 1px 6px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.ev-check--hit { color: var(--amber); background: rgba(255, 184, 0, 0.12); border: 1px solid rgba(255, 184, 0, 0.4); }
+.ev-check--miss { color: var(--red-soft); background: rgba(224, 62, 45, 0.1); border: 1px solid rgba(224, 62, 45, 0.38); }
+.ev-foot { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; }
+.ev-link { font-size: 11.5px; font-weight: 700; color: var(--amber); }
+.ev-src { margin: 0; font-size: 10px; color: var(--muted); overflow-wrap: anywhere; }
+
+.hf-block { margin-top: 6px; }
+.hf-bar { display: block; height: 6px; margin-bottom: 3px; border-radius: 2px; background: #2C2823; overflow: hidden; min-width: 54px; }
+.hf-bar i { display: block; height: 100%; border-radius: 2px; }
+.hf-bar--high i { background: var(--amber); }
+.hf-bar--prac i { background: var(--green); }
+.hf-svc-table th[scope="row"] { white-space: nowrap; }
+.hf-svc-table td b { color: var(--text); }
+.hf-svc-table td.zero { color: var(--red-soft); }
+.hf-mentions { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 4px; background: rgba(255, 184, 0, 0.12); color: var(--amber); font-size: 10.5px; }
+.hf-cross-table { min-width: 620px; }
+.hf-cross-table td { vertical-align: middle; }
+
+@media (max-width: 900px) {
+  .hf-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .evidence-grid { grid-template-columns: 1fr; }
+  .evidence-card:first-child { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  .quick-actions { grid-template-columns: 1fr; gap: 6px; margin: 12px 0 10px; }
+  .qa-btn { min-height: 58px; padding: 8px 10px; }
+  .qa-body b { font-size: 13px; }
+  .hf-head .btn { width: 100%; }
+  .hf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hf-h3 { font-size: 15px; }
+  .insight-links { width: 100%; }
+}
+@media (max-width: 760px) {
+  .home-findings .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .home-findings .table-scroll .hf-svc-table { min-width: 520px; }
+  .home-findings .table-scroll .hf-cross-table { min-width: 620px; }
+}
+.scroll-hint { display: none; margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+@media (max-width: 760px) { .scroll-hint { display: block; } }
