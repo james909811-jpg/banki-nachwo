@@ -289,6 +289,8 @@
       if (card._fit.ok) fit += 1;
     });
     el.innerHTML = '리모컨 <b>' + escHtml(shiftText(state.shift)) + '</b> 설정에서 바로 부를 수 있는 곡 <b>' + fit + '/' + cards.length + '</b>곡';
+    var qf = $('#quickFitCount');
+    if (qf) qf.textContent = String(fit);
   }
 
   function setShift(s) {
@@ -676,6 +678,8 @@
     var cnt = $('#lockerCount');
     var mr = $('#mrOpen');
     if (cnt) cnt.textContent = state.receipt.length + '곡';
+    var qlc = $('#quickLockerCount');
+    if (qlc) qlc.textContent = String(state.receipt.length);
     if (mr) mr.textContent = state.receipt.length ? '보관함 ' + state.receipt.length : '곡 찾기';
     if (!ul) return;
     while (ul.firstChild) ul.removeChild(ul.firstChild);
@@ -1115,8 +1119,32 @@
       if (t.closest && t.closest('#mrDown')) { setShift(state.shift - 1); return; }
       if (t.closest && t.closest('#mrUp')) { setShift(state.shift + 1); return; }
       if (t.closest && t.closest('#mrOpen')) {
+        if (state.receipt.length) { openReceipt(true); return; }
         var res = $('#results');
         if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (t.closest && t.closest('#quickResultsBtn')) {
+        if (ev.preventDefault) ev.preventDefault();
+        state.genre = 'all'; state.filter = 'fit'; state.query = '';
+        $all('[data-genre-tab]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-genre-tab') === 'all' ? 'true' : 'false');
+        });
+        $all('[data-verdict-filter]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-verdict-filter') === 'fit' ? 'true' : 'false');
+        });
+        var searchElQ = $('#songSearch');
+        if (searchElQ) searchElQ.value = '';
+        applyFilterSort();
+        var resQ = $('#results');
+        if (resQ && resQ.scrollIntoView) resQ.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (t.closest && t.closest('#quickLockerBtn')) {
+        if (state.receipt.length) {
+          if (ev.preventDefault) ev.preventDefault();
+          openReceipt(true);
+        }
         return;
       }
       if (t.closest && t.closest('#profileSaveBtn')) {

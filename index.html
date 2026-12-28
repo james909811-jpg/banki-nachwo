@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="/banki-nachwo/assets/style.css?v=960329cb">
+<link rel="stylesheet" href="/banki-nachwo/assets/style.css?v=cba3f068">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "반키 낮춰", "alternateName": "코노·회식 마이크 음역대 판정기 × GenRank 한국 음악 순위", "applicationCategory": "MusicApplication", "operatingSystem": "Web", "url": "https://james909811-jpg.github.io/banki-nachwo/", "description": "한 소절 흥얼거리면 내 최고 편안 음을 찾아 노래방에서 몇 키를 내려야 하는지 알려 주는 무료 웹앱. GenRank.com 한국 음악 순위 실측치 기반.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["Web Audio API 로컬 마이크 피치 검출", "리모컨 키 조절 다이얼 · 반키 자동 판정", "오늘 밤 3곡 세트 뽑기 (카톡용 한 줄 복사)", "내 단골 애창곡 보관함 · 음역 프로필 저장 (localStorage)", "GenRank 한국 음악 순위 TOP 50 · 주간 갱신 이력", "90편 AI 답변 전수 감사"]}</script>
 </head>
 <body class="page-home" data-week="W53" data-week-start="2026-12-27" data-week-label="2026-12-27 주 (W53)" data-methodology="7.3">
@@ -42,9 +42,24 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="hero-eyebrow"><span class="rec-dot" aria-hidden="true"></span> REC · 로그인 0 · 음성 서버 전송 0 <span class="week-badge mono" title="GenRank.com 측정 주 · 방법론 v7.3 · 2026년 12월 27일 주">측정 주 2026-12-27 주 (W53)</span> <span class="method-tag mono">v7.3</span> <span class="week-new-badge" id="weekNewBadge" hidden></span></p>
+    <p class="hero-eyebrow"><span class="rec-dot" aria-hidden="true"></span><span class="eyebrow-item mono">REC · 로그인 0</span><span class="eyebrow-item mono">음성 서버 전송 0</span><span class="week-badge mono" title="GenRank.com 측정 주 · 방법론 v7.3 · 2026년 12월 27일 주">측정 주 2026-12-27 주 (W53)</span> <span class="method-tag mono">v7.3</span> <span class="week-new-badge" id="weekNewBadge" hidden></span></p>
     <h1 class="hero-title">회식 2차, 리모컨 잡기 전에<br><span class="led-text">반키 낮춰</span></h1>
     <p class="hero-sub">한 소절 흥얼거리면 내 최고 편안 음을 찾고, GenRank 실측 한국 음악 순위 위에서 <b>노래방 리모컨을 몇 키로 맞춰야 하는지</b> 바로 알려 드립니다. 마이크부터 3곡 세트 뽑기까지, 이 화면이 곧 코인노래방 부스입니다.</p>
+    
+<div class="quick-actions" id="quickActions" role="group" aria-label="첫 방문 5초 바로가기">
+  <a class="qa-btn qa-btn--amber" id="quickResultsBtn" href="#results" data-quick-filter="fit">
+    <span class="qa-no mono">01</span>
+    <span class="qa-body"><b>바로 부를 수 있는 곡 보기</b><span class="qa-sub"><span id="quickFitCount" class="mono">8</span>곡 · 지금 리모컨 설정 OK</span></span>
+  </a>
+  <a class="qa-btn" id="quickMicBtn" href="#micTitle">
+    <span class="qa-no mono">02</span>
+    <span class="qa-body"><b>내 음역 1초 체크</b><span class="qa-sub">마이크 흥얼거리기 또는 프리셋 6개</span></span>
+  </a>
+  <a class="qa-btn" id="quickLockerBtn" href="#myCornerTitle">
+    <span class="qa-no mono">03</span>
+    <span class="qa-body"><b>지난번 보관함 <span id="quickLockerCount" class="mono">0</span>곡 이어보기</b><span class="qa-sub">내 편한 키 · 성공 메모 · 영수증</span></span>
+  </a>
+</div>
 
     <div class="booth" aria-label="코인노래방 부스 콘솔">
       <div class="booth-head">
@@ -115,7 +130,155 @@
     <p class="profile-note"><b>「내 단골 애창곡 보관함 · 음역 프로필」</b> — 고른 음역, 보관함, 성공 메모는 이 브라우저(localStorage)에 자동 저장돼 다음 회식 때 다시 열어도 그대로 유지됩니다. (로그인 0)</p>
   </div>
 </section>
+<aside class="insight-strip" id="insightStrip" aria-label="90편 AI 답변 한 줄 인사이트">
+  <div class="wrap insight-in">
+    <p class="insight-line"><span class="insight-tag mono">AI 90편</span>
+      AI에게 노래방 키를 물었더니 <b>키 조절 안내 0편</b> · TJ/금영 번호 <b>0편</b> · BPM <b>0편</b> ·
+      고음·가창력은 <b>38편(42.2%)</b></span>
+    <span class="insight-links">
+      <a class="insight-link" href="#homeFindings">원문 인용 5건 · 근거 표 보기 ↓</a>
+      <a class="insight-link" href="/banki-nachwo/discovery/">90편 감사 리포트 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </span>
+  </div>
+  <details class="q-origin">
+    <summary class="wrap">GenRank.com 질문 15개 원문 링크 · 질문별 6편 감사 페이지</summary>
+    <ul class="wrap q-origin-list"><li><a href="/banki-nachwo/q/music-ballad-best-general/">역대 최고의 발라드 가수 누구야?</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-2/">요즘 인기 있는 발라드 가수 추천해 줘</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-3/">드라마 OST 많이 부른 발라드 가수 누구야?</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-3" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-4/">국내 R&amp;B 가수 중에 실력파 추천해 줘</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-5/">가창력 좋은 여자 발라드 가수 추천해 줘</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-5" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general/">요즘 인기 있는 트로트 가수 누구야?</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-2/">역대 레전드 트로트 가수 누구야?</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-3/">요즘 뜨는 신인 트로트 가수 추천해 줘</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-3" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-4/">인기 많은 여자 트로트 가수 누구야?</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-5/">부모님 모시고 콘서트 가기 좋은 트로트 가수 추천해 줘</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-5" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general/">요즘 인기 있는 걸그룹 누구야?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general-2/">요즘 인기 있는 보이그룹 누구야?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/popular-k-pop-artists-ko/">가장 인기 있는 케이팝 아티스트는?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/popular-k-pop-artists-ko" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general-5/">인기 많은 케이팝 솔로 가수 누구야?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-5" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general-4/">라이브 잘하는 아이돌 추천해 줘</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li></ul>
+  </details>
+</aside>
+<section class="home-findings" id="homeFindings" aria-labelledby="homeFindingsTitle">
+  <div class="wrap">
+    <div class="hf-head">
+      <div>
+        <p class="kicker">RAW EVIDENCE · 90 AI ANSWERS · W53 2026-12-27</p>
+        <h2 id="homeFindingsTitle" class="section-h2">AI에게 노래방을 물었더니 — <span class="hl">고음 언급 38/90(42.2%)</span>, <span class="hl">키 조절 안내 0/90</span></h2>
+        <p class="section-sub">GenRank.com API v2 실측 응답 원문 90편(15개 질문 × 6개 서비스, 측정일 2026-12-26 · 2026-12-27 주 (W53))을 <code>scripts/build_site.py</code>가 빌드마다 직접 인용·재집계했습니다. 아래 인용 5건은 raw 원문 그대로이며, 각 카드의 링크로 해당 답변 발췌와 원문 질문을 확인할 수 있습니다.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="/banki-nachwo/discovery/">90편 전수 감사 리포트 전체 보기 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
 
+    <div class="hf-stats" aria-label="90편 원문 정규식 재집계"><div class="hf-stat"><span class="hf-stat-k">고음·가창력</span><b class="mono">38/90</b><span class="mono">42.2%</span></div><div class="hf-stat"><span class="hf-stat-k">노래방</span><b class="mono">6/90</b><span class="mono">6.7%</span></div><div class="hf-stat"><span class="hf-stat-k">난이도</span><b class="mono">2/90</b><span class="mono">2.2%</span></div><div class="hf-stat hf-stat--alert"><span class="hf-stat-k">키 조절</span><b class="mono">0/90</b><span class="mono">0.0%</span></div><div class="hf-stat hf-stat--alert"><span class="hf-stat-k">곡 번호</span><b class="mono">0/90</b><span class="mono">0.0%</span></div><div class="hf-stat hf-stat--alert"><span class="hf-stat-k">BPM·박자</span><b class="mono">0/90</b><span class="mono">0.0%</span></div></div>
+
+    <h3 id="hfQuotesTitle" class="hf-h3">발견 ① · 원문 인용 5건 — 고음·가창력은 말해도, 노래방에서 쓸 키 조절·곡 번호·BPM은 0편</h3>
+    <p class="hf-sub">서비스별로 1건씩, 질문이 겹치지 않게 원문에서 고른 실제 답변 발췌(130자 이내)입니다. <b>키 조절·TJ/금영 곡 번호·BPM 안내는 90편 전체에서 0편</b>이라 어떤 답변에도 그 근거가 없습니다.</p>
+    <div class="evidence-grid" aria-labelledby="hfQuotesTitle">
+<article class="evidence-card" id="ev-1" data-evidence-card data-question-slug="music-ballad-best-general" data-model-id="anthropic/claude-haiku-5.5">
+  <header class="ev-head">
+    <span class="ev-no mono">EVIDENCE 01</span>
+    <span class="ev-svc">Claude Haiku 5.5</span>
+    <span class="ev-provider">Anthropic</span>
+    <span class="tags"><span class="tag tag--high">고음·가창력</span></span>
+  </header>
+  <p class="ev-q"><span class="ev-q-tag mono">Q</span> 「역대 최고의 발라드 가수 누구야?」 <span class="ev-genre">발라드·R&amp;B</span></p>
+  <blockquote class="evidence-quote">“…이선희: 폭발적이면서도 안정적인 가창력으로 &quot;가창력 최고&quot; 평가를 자주 받습니다.…”</blockquote>
+  <p class="ev-checks" aria-label="이 답변의 원문 태그 검사 결과"><span class="ev-check ev-check--hit">✓ 고음·가창력 언급</span><span class="ev-check ev-check--miss">✗ 키 조절 0/90</span><span class="ev-check ev-check--miss">✗ TJ/금영 번호 0/90</span><span class="ev-check ev-check--miss">✗ BPM 0/90</span></p>
+  <footer class="ev-foot">
+    <a class="ev-link" href="/banki-nachwo/discovery/#music-ballad-best-general--anthropic-claude-haiku-5-5">/discovery/ 원문 발췌 카드 →</a>
+    <a class="ev-link" href="/banki-nachwo/q/music-ballad-best-general/#anthropic-claude-haiku-5-5">질문 6답변 페이지 →</a>
+    <a class="ev-link" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>
+  </footer>
+  <p class="ev-src mono">원문 파일 raw/res_music-ballad-best-general.json · anthropic/claude-haiku-5.5 · 측정 2026-12-26</p>
+</article>
+<article class="evidence-card" id="ev-2" data-evidence-card data-question-slug="music-trot-best-general-3" data-model-id="google/gemini-3.5-flash-lite">
+  <header class="ev-head">
+    <span class="ev-no mono">EVIDENCE 02</span>
+    <span class="ev-svc">Gemini 3.5 Flash-Lite</span>
+    <span class="ev-provider">Google</span>
+    <span class="tags"><span class="tag tag--high">고음·가창력</span></span>
+  </header>
+  <p class="ev-q"><span class="ev-q-tag mono">Q</span> 「요즘 뜨는 신인 트로트 가수 추천해 줘」 <span class="ev-genre">트로트</span></p>
+  <blockquote class="evidence-quote">“…박지현 특징: 시원시원한 고음과 폭발적인 에너지, 그리고 비주얼을 두루 갖추어 트로트계의 강력한 대세로 떠오른 가수입니다.…”</blockquote>
+  <p class="ev-checks" aria-label="이 답변의 원문 태그 검사 결과"><span class="ev-check ev-check--hit">✓ 고음·가창력 언급</span><span class="ev-check ev-check--miss">✗ 키 조절 0/90</span><span class="ev-check ev-check--miss">✗ TJ/금영 번호 0/90</span><span class="ev-check ev-check--miss">✗ BPM 0/90</span></p>
+  <footer class="ev-foot">
+    <a class="ev-link" href="/banki-nachwo/discovery/#music-trot-best-general-3--google-gemini-3-5-flash-lite">/discovery/ 원문 발췌 카드 →</a>
+    <a class="ev-link" href="/banki-nachwo/q/music-trot-best-general-3/#google-gemini-3-5-flash-lite">질문 6답변 페이지 →</a>
+    <a class="ev-link" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-3" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>
+  </footer>
+  <p class="ev-src mono">원문 파일 raw/res_music-trot-best-general-3.json · google/gemini-3.5-flash-lite · 측정 2026-12-26</p>
+</article>
+<article class="evidence-card" id="ev-3" data-evidence-card data-question-slug="music-ballad-best-general" data-model-id="openai/gpt-6-luna">
+  <header class="ev-head">
+    <span class="ev-no mono">EVIDENCE 03</span>
+    <span class="ev-svc">GPT-6 Luna</span>
+    <span class="ev-provider">OpenAI</span>
+    <span class="tags"><span class="tag tag--high">고음·가창력</span></span>
+  </header>
+  <p class="ev-q"><span class="ev-q-tag mono">Q</span> 「역대 최고의 발라드 가수 누구야?」 <span class="ev-genre">발라드·R&amp;B</span></p>
+  <blockquote class="evidence-quote">“…다만 가창력은 박효신, 무대와 록 발라드의 힘은 이승철을 최고로 꼽는 사람도 많아요.…”</blockquote>
+  <p class="ev-checks" aria-label="이 답변의 원문 태그 검사 결과"><span class="ev-check ev-check--hit">✓ 고음·가창력 언급</span><span class="ev-check ev-check--miss">✗ 키 조절 0/90</span><span class="ev-check ev-check--miss">✗ TJ/금영 번호 0/90</span><span class="ev-check ev-check--miss">✗ BPM 0/90</span></p>
+  <footer class="ev-foot">
+    <a class="ev-link" href="/banki-nachwo/discovery/#music-ballad-best-general--openai-gpt-6-luna">/discovery/ 원문 발췌 카드 →</a>
+    <a class="ev-link" href="/banki-nachwo/q/music-ballad-best-general/#openai-gpt-6-luna">질문 6답변 페이지 →</a>
+    <a class="ev-link" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>
+  </footer>
+  <p class="ev-src mono">원문 파일 raw/res_music-ballad-best-general.json · openai/gpt-6-luna · 측정 2026-12-26</p>
+</article>
+<article class="evidence-card" id="ev-4" data-evidence-card data-question-slug="music-trot-best-general-2" data-model-id="serpapi/google-ai-overview">
+  <header class="ev-head">
+    <span class="ev-no mono">EVIDENCE 04</span>
+    <span class="ev-svc">Google AI Overviews</span>
+    <span class="ev-provider">Google</span>
+    <span class="tags"><span class="tag tag--high">고음·가창력</span></span>
+  </header>
+  <p class="ev-q"><span class="ev-q-tag mono">Q</span> 「역대 레전드 트로트 가수 누구야?」 <span class="ev-genre">트로트</span></p>
+  <blockquote class="evidence-quote">“…서사와 가창력의 아이콘: 심수봉(「남자는 배 여자는 항구」, 「그때 그 사람」)과 조용필(「돌아와요 부산항에」)은 장르의 경계를 넓히며 세대를 초월한 명곡을 남겼습니다.…”</blockquote>
+  <p class="ev-checks" aria-label="이 답변의 원문 태그 검사 결과"><span class="ev-check ev-check--hit">✓ 고음·가창력 언급</span><span class="ev-check ev-check--miss">✗ 키 조절 0/90</span><span class="ev-check ev-check--miss">✗ TJ/금영 번호 0/90</span><span class="ev-check ev-check--miss">✗ BPM 0/90</span></p>
+  <footer class="ev-foot">
+    <a class="ev-link" href="/banki-nachwo/discovery/#music-trot-best-general-2--serpapi-google-ai-overview">/discovery/ 원문 발췌 카드 →</a>
+    <a class="ev-link" href="/banki-nachwo/q/music-trot-best-general-2/#serpapi-google-ai-overview">질문 6답변 페이지 →</a>
+    <a class="ev-link" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>
+  </footer>
+  <p class="ev-src mono">원문 파일 raw/res_music-trot-best-general-2.json · serpapi/google-ai-overview · 측정 2026-12-26</p>
+</article>
+<article class="evidence-card" id="ev-5" data-evidence-card data-question-slug="music-kpop-best-general-4" data-model-id="serpapi/naver-ai-mode">
+  <header class="ev-head">
+    <span class="ev-no mono">EVIDENCE 05</span>
+    <span class="ev-svc">Naver AI Tab</span>
+    <span class="ev-provider">Naver</span>
+    <span class="tags"><span class="tag tag--high">고음·가창력</span></span>
+  </header>
+  <p class="ev-q"><span class="ev-q-tag mono">Q</span> 「라이브 잘하는 아이돌 추천해 줘」 <span class="ev-genre">K-Pop</span></p>
+  <blockquote class="evidence-quote">“…도겸은 격한 안무 중에도 시원한 고음을 선보이고, 로제는 가성과 진성을 자연스럽게 오가며, 비투비는 멤버들의 탄탄한 보컬과 화음을 감상할 수 있습니다.…”</blockquote>
+  <p class="ev-checks" aria-label="이 답변의 원문 태그 검사 결과"><span class="ev-check ev-check--hit">✓ 고음·가창력 언급</span><span class="ev-check ev-check--miss">✗ 키 조절 0/90</span><span class="ev-check ev-check--miss">✗ TJ/금영 번호 0/90</span><span class="ev-check ev-check--miss">✗ BPM 0/90</span></p>
+  <footer class="ev-foot">
+    <a class="ev-link" href="/banki-nachwo/discovery/#music-kpop-best-general-4--serpapi-naver-ai-mode">/discovery/ 원문 발췌 카드 →</a>
+    <a class="ev-link" href="/banki-nachwo/q/music-kpop-best-general-4/#serpapi-naver-ai-mode">질문 6답변 페이지 →</a>
+    <a class="ev-link" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>
+  </footer>
+  <p class="ev-src mono">원문 파일 raw/res_music-kpop-best-general-4.json · serpapi/naver-ai-mode · 측정 2026-12-26</p>
+</article></div>
+    <p class="hf-more"><a class="ev-link" href="/banki-nachwo/discovery/#cmpTitle">/discovery/ 발견 ① 서비스별 비교 섹션 →</a> · <a class="ev-link" href="/banki-nachwo/discovery/#exTitle">90편 발췌 카드 전체 →</a></p>
+
+    <section class="hf-block" aria-labelledby="hfSvcTitle">
+      <h3 id="hfSvcTitle" class="hf-h3">발견 ② · 서비스별 고음·가창력 vs 실용 정보 (각 15편)</h3>
+      <p class="hf-sub">실용 정보 = 노래방·난이도·키 조절·TJ/금영 곡 번호·BPM·박자 중 하나 이상이 실제로 나온 답변. Gemini 3.5 Flash-Lite 고음 11/15 · 실용 3/15, GPT-6 Luna 고음 3/15 · 실용 0/15. 6개 서비스 모두 키 조절·곡 번호·BPM은 0/15입니다.</p>
+      <p class="scroll-hint">표는 좌우로 밀어 전체 열을 볼 수 있습니다. (남 F#4 · 여 D5 기준 열 포함)</p>
+      <div class="table-scroll" role="region" aria-label="서비스별 고음과 실용 정보 비교 표" tabindex="0">
+      <table class="audit-table hf-svc-table">
+        <thead><tr><th>AI 서비스</th><th>고음·가창력</th><th>실용 정보</th><th>키 조절</th><th>곡 번호</th><th>BPM·박자</th></tr></thead>
+        <tbody><tr><th scope="row"><span class="svc-name">Gemini</span><span class="svc-meta">Google · 15편</span></th><td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:73.3%"></i></span><b>11/15</b></td><td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:20.0%"></i></span><b>3/15</b></td><td class="num mono zero" data-label="키 조절">0/15</td><td class="num mono zero" data-label="TJ/금영 번호">0/15</td><td class="num mono zero" data-label="BPM·박자">0/15</td></tr><tr><th scope="row"><span class="svc-name">Google AIO</span><span class="svc-meta">Google · 15편</span></th><td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:60.0%"></i></span><b>9/15</b></td><td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:13.3%"></i></span><b>2/15</b></td><td class="num mono zero" data-label="키 조절">0/15</td><td class="num mono zero" data-label="TJ/금영 번호">0/15</td><td class="num mono zero" data-label="BPM·박자">0/15</td></tr><tr><th scope="row"><span class="svc-name">Naver Brief</span><span class="svc-meta">Naver · 15편</span></th><td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:46.7%"></i></span><b>7/15</b></td><td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:0.0%"></i></span><b>0/15</b></td><td class="num mono zero" data-label="키 조절">0/15</td><td class="num mono zero" data-label="TJ/금영 번호">0/15</td><td class="num mono zero" data-label="BPM·박자">0/15</td></tr><tr><th scope="row"><span class="svc-name">Claude</span><span class="svc-meta">Anthropic · 15편</span></th><td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:26.7%"></i></span><b>4/15</b></td><td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:6.7%"></i></span><b>1/15</b></td><td class="num mono zero" data-label="키 조절">0/15</td><td class="num mono zero" data-label="TJ/금영 번호">0/15</td><td class="num mono zero" data-label="BPM·박자">0/15</td></tr><tr><th scope="row"><span class="svc-name">Naver Tab</span><span class="svc-meta">Naver · 15편</span></th><td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:26.7%"></i></span><b>4/15</b></td><td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:13.3%"></i></span><b>2/15</b></td><td class="num mono zero" data-label="키 조절">0/15</td><td class="num mono zero" data-label="TJ/금영 번호">0/15</td><td class="num mono zero" data-label="BPM·박자">0/15</td></tr><tr><th scope="row"><span class="svc-name">GPT-6</span><span class="svc-meta">OpenAI · 15편</span></th><td class="num mono" data-label="고음·가창력"><span class="hf-bar hf-bar--high"><i style="width:20.0%"></i></span><b>3/15</b></td><td class="num mono" data-label="실용 정보"><span class="hf-bar hf-bar--prac"><i style="width:0.0%"></i></span><b>0/15</b></td><td class="num mono zero" data-label="키 조절">0/15</td><td class="num mono zero" data-label="TJ/금영 번호">0/15</td><td class="num mono zero" data-label="BPM·박자">0/15</td></tr></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="hf-block" aria-labelledby="hfCrossTitle">
+      <h3 id="hfCrossTitle" class="hf-h3">발견 ③ · AI 상위 20명 가수 × 평균 음역 — <span class="hl">10/16명(62.5%)이 남 F#4 기준 -4키 이상</span></h3>
+      <p class="hf-sub">90편 답변에 등장한 서로 다른 이름 <b>246명 · 총 804회</b> 중 가장 많이 언급된 상위 20명(상위 20명이 전체 언급의 30.5%)을 대표곡 참고 최고음과 교차했습니다. 상위 20명 중 <b>16명</b>이 대표곡 키와 매핑됐고, 평균 남성 최고 편안 음 <b>F#4</b> 기준 <b>10/16명(62.5%)</b>의 대표곡이 <b>-4키 이상</b> 내려야 합니다. 평균 여성 <b>D5</b> 기준은 <b>1/16명(6.2%)</b>뿐입니다.</p>
+      <div class="cross-callouts">
+        <div class="callout-mini"><span class="mono">남 F#4 기준 · 상위 20명 중 매핑</span><b>10/16명(62.5%)이 -4키 이상</b></div>
+        <div class="callout-mini"><span class="mono">여 D5 기준 · 상위 20명 중 매핑</span><b>1/16명(6.2%)만 -4키 이상</b></div>
+        <div class="callout-mini"><span class="mono">90편 응답 엔티티 언급</span><b>246명 · 804회 · 상위 20명 30.5%</b></div>
+      </div>
+      <p class="scroll-hint">표는 좌우로 밀어 「대표곡 · 남 F#4 · 여 D5 기준」 열까지 볼 수 있습니다.</p>
+      <div class="table-scroll" role="region" aria-label="AI 상위 20명 가수와 평균 음역 교차 요약 표" tabindex="0">
+      <table class="audit-table cross-table hf-cross-table">
+        <thead><tr><th>#</th><th>AI 답변 최다 언급 가수</th><th>대표곡 · 참고 최고음</th><th>남 F#4 기준</th><th>여 D5 기준</th></tr></thead>
+        <tbody><tr data-cross-artist="임영웅" data-cross-mapped="1"><td class="num mono">1</td><td><b>임영웅</b> <span class="muted mono">· 트로트 #2</span> <span class="mono hf-mentions">18회</span></td><td><a href="/banki-nachwo/e/%EC%9E%84%EC%98%81%EC%9B%85/">임영웅 「사랑은 늘 도망가」</a> <span class="muted mono">G4</span></td><td class="num mono"><span class="need need--adjust">-1키</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="송가인" data-cross-mapped="1"><td class="num mono">2</td><td><b>송가인</b> <span class="muted mono">· 트로트 #1</span> <span class="mono hf-mentions">16회</span></td><td><a href="/banki-nachwo/e/%EC%86%A1%EA%B0%80%EC%9D%B8/">송가인 「가인이어라」</a> <span class="muted mono">E5</span></td><td class="num mono"><span class="need need--caution">-10키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--adjust">-2키</span></td></tr><tr data-cross-artist="방탄소년단" data-cross-mapped="1"><td class="num mono">3</td><td><b>방탄소년단</b> <span class="muted mono">· K-Pop #1</span> <span class="mono hf-mentions">15회</span></td><td><a href="/banki-nachwo/e/%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8/">방탄소년단 「봄날」</a> <span class="muted mono">G#4</span></td><td class="num mono"><span class="need need--adjust">-2키</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="장윤정" data-cross-mapped="1"><td class="num mono">4</td><td><b>장윤정</b> <span class="muted mono">· 트로트 #4</span> <span class="mono hf-mentions">14회</span></td><td><a href="/banki-nachwo/e/%EC%9E%A5%EC%9C%A4%EC%A0%95/">장윤정 「어머나」</a> <span class="muted mono">D5</span></td><td class="num mono"><span class="need need--caution">-8키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="박정현" data-cross-mapped="1"><td class="num mono">5</td><td><b>박정현</b> <span class="muted mono">· 발라드·R&amp;B #4</span> <span class="mono hf-mentions">13회</span></td><td><a href="/banki-nachwo/e/%EB%B0%95%EC%A0%95%ED%98%84/">박정현 「꿈에」</a> <span class="muted mono">F5</span></td><td class="num mono"><span class="need need--caution">-11키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--adjust">-3키</span></td></tr><tr data-cross-artist="백지영" data-cross-mapped="1"><td class="num mono">6</td><td><b>백지영</b> <span class="muted mono">· 발라드·R&amp;B #2</span> <span class="mono hf-mentions">13회</span></td><td><a href="/banki-nachwo/e/%EB%B0%B1%EC%A7%80%EC%98%81/">백지영 「총 맞은 것처럼」</a> <span class="muted mono">D#5</span></td><td class="num mono"><span class="need need--caution">-9키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--adjust">-1키</span></td></tr><tr data-cross-artist="아이유" data-cross-mapped="1"><td class="num mono">7</td><td><b>아이유</b> <span class="muted mono">· K-Pop #12</span> <span class="mono hf-mentions">13회</span></td><td><a href="/banki-nachwo/e/%EC%95%84%EC%9D%B4%EC%9C%A0/">아이유 「좋은 날」</a> <span class="muted mono">F#5</span></td><td class="num mono"><span class="need need--caution">-12키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--caution">-4키</span></td></tr><tr data-cross-artist="거미" data-cross-mapped="1"><td class="num mono">8</td><td><b>거미</b> <span class="muted mono">· 발라드·R&amp;B #3</span> <span class="mono hf-mentions">12회</span></td><td><a href="/banki-nachwo/e/%EA%B1%B0%EB%AF%B8/">거미 「친구라도 될 걸 그랬어」</a> <span class="muted mono">E5</span></td><td class="num mono"><span class="need need--caution">-10키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--adjust">-2키</span></td></tr><tr data-cross-artist="성시경" data-cross-mapped="1"><td class="num mono">9</td><td><b>성시경</b> <span class="muted mono">· 발라드·R&amp;B #1</span> <span class="mono hf-mentions">12회</span></td><td><a href="/banki-nachwo/e/%EC%84%B1%EC%8B%9C%EA%B2%BD/">성시경 「너의 모든 순간」</a> <span class="muted mono">F#4</span></td><td class="num mono"><span class="need need--ok">원키</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="스트레이 키즈" data-cross-mapped="0"><td class="num mono">10</td><td><b>스트레이 키즈</b> <span class="mono hf-mentions">12회</span></td><td class="muted">대표곡 키 미등록</td><td class="num mono muted">–</td><td class="num mono muted">–</td></tr><tr data-cross-artist="aespa" data-cross-mapped="0"><td class="num mono">11</td><td><b>aespa</b> <span class="mono hf-mentions">11회</span></td><td class="muted">대표곡 키 미등록</td><td class="num mono muted">–</td><td class="num mono muted">–</td></tr><tr data-cross-artist="린 (가수)" data-cross-mapped="1"><td class="num mono">12</td><td><b>린 (가수)</b> <span class="muted mono">· 발라드·R&amp;B #7</span> <span class="mono hf-mentions">11회</span></td><td><a href="/banki-nachwo/e/%EB%A6%B0-%EA%B0%80%EC%88%98/">린 「시간을 거슬러」</a> <span class="muted mono">D5</span></td><td class="num mono"><span class="need need--caution">-8키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="박지현" data-cross-mapped="1"><td class="num mono">13</td><td><b>박지현</b> <span class="muted mono">· 트로트 #6</span> <span class="mono hf-mentions">11회</span></td><td><a href="/banki-nachwo/e/%EB%B0%95%EC%A7%80%ED%98%84/">박지현 「깜빡이를 키고 오세요」</a> <span class="muted mono">G4</span></td><td class="num mono"><span class="need need--adjust">-1키</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="블랙핑크" data-cross-mapped="1"><td class="num mono">14</td><td><b>블랙핑크</b> <span class="muted mono">· K-Pop #2</span> <span class="mono hf-mentions">11회</span></td><td><a href="/banki-nachwo/e/%EB%B8%94%EB%9E%99%ED%95%91%ED%81%AC/">블랙핑크 「불장난」</a> <span class="muted mono">D5</span></td><td class="num mono"><span class="need need--caution">-8키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="세븐틴" data-cross-mapped="0"><td class="num mono">15</td><td><b>세븐틴</b> <span class="mono hf-mentions">11회</span></td><td class="muted">대표곡 키 미등록</td><td class="num mono muted">–</td><td class="num mono muted">–</td></tr><tr data-cross-artist="영탁" data-cross-mapped="1"><td class="num mono">16</td><td><b>영탁</b> <span class="muted mono">· 트로트 #5</span> <span class="mono hf-mentions">11회</span></td><td><a href="/banki-nachwo/e/%EC%98%81%ED%83%81/">영탁 「찐이야」</a> <span class="muted mono">A4</span></td><td class="num mono"><span class="need need--adjust">-3키</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="이찬원" data-cross-mapped="1"><td class="num mono">17</td><td><b>이찬원</b> <span class="muted mono">· 트로트 #3</span> <span class="mono hf-mentions">11회</span></td><td><a href="/banki-nachwo/e/%EC%9D%B4%EC%B0%AC%EC%9B%90/">이찬원 「진또배기」</a> <span class="muted mono">G#4</span></td><td class="num mono"><span class="need need--adjust">-2키</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="로제" data-cross-mapped="0"><td class="num mono">18</td><td><b>로제</b> <span class="mono hf-mentions">10회</span></td><td class="muted">대표곡 키 미등록</td><td class="num mono muted">–</td><td class="num mono muted">–</td></tr><tr data-cross-artist="아이브" data-cross-mapped="1"><td class="num mono">19</td><td><b>아이브</b> <span class="muted mono">· K-Pop #6</span> <span class="mono hf-mentions">10회</span></td><td><a href="/banki-nachwo/e/%EC%95%84%EC%9D%B4%EB%B8%8C/">아이브 「LOVE DIVE」</a> <span class="muted mono">C#5</span></td><td class="num mono"><span class="need need--caution">-7키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--ok">원키 OK</span></td></tr><tr data-cross-artist="태연" data-cross-mapped="1"><td class="num mono">20</td><td><b>태연</b> <span class="muted mono">· 발라드·R&amp;B #13</span> <span class="mono hf-mentions">10회</span></td><td><a href="/banki-nachwo/e/%ED%83%9C%EC%97%B0/">태연 「만약에」</a> <span class="muted mono">E5</span></td><td class="num mono"><span class="need need--caution">-10키(또는 옥타브↓)</span></td><td class="num mono"><span class="need need--adjust">-2키</span></td></tr></tbody>
+      </table>
+      </div>
+      <p class="table-note">언급 수 = 15개 질문 × 6개 서비스 90편 응답의 엔티티 목록에 이름이 오른 횟수. 참고 최고음은 일반 악보·노래방 참고치이며 원키 기준입니다. <a class="ev-link" href="/banki-nachwo/discovery/#crossTitle">/discovery/ 교차표 전체 →</a></p>
+    </section>
+  </div>
+</section>
 <section class="mycorner" aria-labelledby="myCornerTitle">
   <div class="wrap mycorner-grid">
     <article class="panel profile-panel" id="profilePanel">
@@ -138,18 +301,6 @@
   </div>
 </section>
 
-<aside class="insight-strip" id="insightStrip" aria-label="90편 AI 답변 한 줄 인사이트">
-  <div class="wrap insight-in">
-    <p class="insight-line"><span class="insight-tag mono">AI 90편</span>
-      AI에게 노래방 키를 물었더니 <b>키 조절 안내 0편</b> ·
-      고음·가창력은 <b>38편(42.2%)</b></span>
-    <a class="insight-link" href="/banki-nachwo/discovery/">90편 감사 리포트 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
-  <details class="q-origin">
-    <summary class="wrap">GenRank.com 질문 15개 원문 링크 · 질문별 6편 감사 페이지</summary>
-    <ul class="wrap q-origin-list"><li><a href="/banki-nachwo/q/music-ballad-best-general/">역대 최고의 발라드 가수 누구야?</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-2/">요즘 인기 있는 발라드 가수 추천해 줘</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-3/">드라마 OST 많이 부른 발라드 가수 누구야?</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-3" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-4/">국내 R&amp;B 가수 중에 실력파 추천해 줘</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-ballad-best-general-5/">가창력 좋은 여자 발라드 가수 추천해 줘</a><span class="q-meta">발라드·R&amp;B</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-ballad-best-general-5" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general/">요즘 인기 있는 트로트 가수 누구야?</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-2/">역대 레전드 트로트 가수 누구야?</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-3/">요즘 뜨는 신인 트로트 가수 추천해 줘</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-3" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-4/">인기 많은 여자 트로트 가수 누구야?</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-trot-best-general-5/">부모님 모시고 콘서트 가기 좋은 트로트 가수 추천해 줘</a><span class="q-meta">트로트</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-trot-best-general-5" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general/">요즘 인기 있는 걸그룹 누구야?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general-2/">요즘 인기 있는 보이그룹 누구야?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-2" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/popular-k-pop-artists-ko/">가장 인기 있는 케이팝 아티스트는?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/popular-k-pop-artists-ko" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general-5/">인기 많은 케이팝 솔로 가수 누구야?</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-5" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li><li><a href="/banki-nachwo/q/music-kpop-best-general-4/">라이브 잘하는 아이돌 추천해 줘</a><span class="q-meta">K-Pop</span><a class="q-origin-ext" href="https://www.genrank.com/ko-kr/q/music-kpop-best-general-4" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li></ul>
-  </details>
-</aside>
 <section class="results-section" id="results" aria-labelledby="resultsTitle">
   <div class="wrap">
     <div class="results-head">
@@ -597,6 +748,6 @@
 <button class="mr-btn" id="mrUp" type="button" aria-label="리모컨 키 한 단계 올리기">+</button>
 <button class="mr-open" id="mrOpen" type="button" aria-label="선곡표로 이동">곡 찾기</button>
 </nav>
-<script src="/banki-nachwo/assets/app.js?v=8706fcf3" defer></script>
+<script src="/banki-nachwo/assets/app.js?v=f9a20438" defer></script>
 </body>
 </html>
