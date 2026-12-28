@@ -27,7 +27,7 @@ GenRank 2027 개발 트랙 출품작 `0097` · 배포 https://james909811-jpg.gi
 ### 데이터의 새 쓰임 (/discovery/)
 - 발견 ① 서비스별 **고음·음역 언급 vs 실용 정보 언급** 비교 막대 (Gemini 11/15 고음 vs 실용 3/15, GPT-6 Luna 3/15 vs 0/15 등).
 - 발견 ② 장르별 AI 추천 **쏠림 지수** — 상위 5명이 4주 언급의 36.2~37.8% 차지.
-- 발견 ③ **AI 상위 20명 가수 × 평균 음역 교차표** — 대표곡 매핑 15명 중 평균 남성 F#4 기준 60%(9명)가 -4키 이상, 여성 D5 기준은 1명(6.7%).
+- 발견 ③ **AI 상위 20명 가수 × 평균 음역 교차표** — 대표곡 매핑 16명 중 평균 남성 F#4 기준 62.5%(10명)가 -4키 이상, 여성 D5 기준은 1명(6.2%).
 
 ### SEO · 안정성
 - 63개 HTML 전 페이지 **고유 JSON-LD 1~2개**(WebPage/WebApplication/CollectionPage/QAPage/ProfilePage/BreadcrumbList) + **페이지별 고유 og:image 62개**(`/og/{key}.png`, 1200×630) + canonical + sitemap.

@@ -758,13 +758,15 @@ def load_dataset():
         return art_lookup.get(base)
 
     ent_mentions = {}
-    for (_, r) in all_responses:
-        seen_names = set()
-        for e in r.get("entities", []):
-            nm = e.get("name")
-            if nm and nm not in seen_names:
-                seen_names.add(nm)
-                ent_mentions[nm] = ent_mentions.get(nm, 0) + 1
+    # 90편 응답 원문의 전체 엔티티 목록(상위 25명까지)을 질문별 raw 응답에서 직접 집계
+    for _slug, _res in res_by_slug.items():
+        for r in _res.get("responses", []):
+            seen_names = set()
+            for e in (r.get("entities") or []):
+                nm = e.get("name")
+                if nm and nm not in seen_names:
+                    seen_names.add(nm)
+                    ent_mentions[nm] = ent_mentions.get(nm, 0) + 1
     ent_total = sum(ent_mentions.values())
     ent_sorted = sorted(ent_mentions.items(), key=lambda kv: (-kv[1], kv[0]))
     cross_items = []
