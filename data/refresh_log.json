@@ -1,0 +1,30 @@
+{
+  "site": "반키 낮춰",
+  "schedule": "매주 일요일 15:00 KST (cron 0 6 * * 0) · GenRank 주간 측정 공개 시점",
+  "pipeline": [
+    "scripts/update_weekly.sh",
+    "scripts/fetch_genrank.py",
+    "scripts/build_site.py",
+    "scripts/verify_site.py"
+  ],
+  "history": [
+    {
+      "week": "2026-12-20",
+      "code": "W52",
+      "methodology": "7.2",
+      "fetched_at": "2026-12-25T14:10:00+09:00",
+      "responses": 90,
+      "songs_mapped": 45,
+      "note": "v1·v2 최초 수집 · GenRank 개발 트랙 0097 제출"
+    },
+    {
+      "week": "2026-12-27",
+      "code": "W53",
+      "methodology": "7.3",
+      "fetched_at": "2026-12-28T11:36:00+09:00",
+      "responses": 90,
+      "songs_mapped": 41,
+      "note": "weekly refresh 실행 · 신규 진입 7명(발라드) · 방법론 v7.2→v7.3 · 4주 매트릭스 창 12-06~12-27 · v3 배포"
+    }
+  ]
+}

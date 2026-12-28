@@ -118,6 +118,18 @@ def main():
             errors.append(f"{route}: canonical 없음")
         if not p.meta.get("og:title") or not p.meta.get("og:description") or not p.meta.get("og:image"):
             errors.append(f"{route}: og:title/description/image 누락")
+        # v3: 모든 페이지에 유효한 JSON-LD 구조화 데이터 1개 이상
+        lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        if not lds:
+            errors.append(f"{route}: JSON-LD 구조화 데이터 없음")
+        else:
+            for ld_raw in lds:
+                try:
+                    ld_obj = json.loads(ld_raw)
+                    if "@context" not in ld_obj or "@type" not in ld_obj:
+                        errors.append(f"{route}: JSON-LD 에 @context/@type 없음")
+                except Exception as e:
+                    errors.append(f"{route}: JSON-LD 파싱 오류 {e}")
         # 중복 id 검사
         ids = re.findall(r'\sid="([^"]+)"', text)
         seen_ids = set()
@@ -160,6 +172,22 @@ def main():
             errors.append(f"{route}: og:image 없음")
     if meta_ok != len(pages):
         errors.append(f"고유 title·description·og:image·canonical 완비 페이지 {meta_ok}/{len(pages)}")
+    # v3: 페이지별 고유 공유 그림(/og/{key}.png) — 404 제외 모든 페이지
+    og_imgs = {}
+    og_pages_ok = 0
+    for route, (f, text, p) in pages.items():
+        if route == "/404.html":
+            continue
+        og = (p.meta.get("og:image") or "").strip()
+        if og and "/og/" in og and og.endswith(".png"):
+            og_pages_ok += 1
+        if og in og_imgs:
+            errors.append(f"중복 og:image: {route} == {og_imgs[og]} → {og}")
+        else:
+            og_imgs[og] = route
+    non404 = len([r for r in pages if r != "/404.html"])
+    if og_pages_ok != non404 or len(og_imgs) != non404:
+        errors.append(f"페이지별 고유 og:image {og_pages_ok}/{non404} (고유 {len(og_imgs)})")
 
     # 2) 내부 링크
     checked = 0
@@ -241,9 +269,18 @@ def main():
         errors.append("dist/data/banki.json 없음")
     else:
         data = json.loads(data_path.read_text(encoding="utf-8"))
-        for key in ("meta", "presets", "verdict_rule", "genres", "artists", "audit", "questions"):
+        for key in ("meta", "presets", "verdict_rule", "genres", "artists", "audit", "questions", "cross", "concentration", "weekly"):
             if key not in data:
                 errors.append(f"banki.json: '{key}' 키 없음")
+        for ck in ("items", "summary", "dist", "mapped_total"):
+            if ck not in data.get("cross", {}):
+                errors.append(f"banki.json cross.{ck} 없음")
+        if not data.get("cross", {}).get("items"):
+            errors.append("banki.json cross.items 비어 있음")
+        if not data.get("concentration"):
+            errors.append("banki.json concentration 비어 있음")
+        if not (data.get("weekly", {}).get("refresh_log") or {}).get("history"):
+            errors.append("banki.json weekly.refresh_log.history 없음")
         # 90편 재계산 검증 (raw 원문에서 독립적으로 다시 계산)
         res_files = sorted(RAW.glob("res_*.json"))
         total = 0
@@ -309,8 +346,9 @@ def main():
         home_text = home_entry[1]
         card_blocks = re.findall(r'<article class="song-card".*?</article>', home_text, re.S)
         card_count = len(card_blocks)
-        if card_count != 45:
-            errors.append(f"첫 화면 곡 카드 {card_count}장 != 45장")
+        n_artists = len(data["artists"]) if data_path.exists() else 45
+        if card_count != n_artists or card_count < 40:
+            errors.append(f"첫 화면 곡 카드 {card_count}장 != 매핑 가수 {n_artists}명")
         for i, blk in enumerate(card_blocks):
             if 'class="week-badge' in blk:
                 week_on_cards += 1
@@ -325,20 +363,48 @@ def main():
                 errors.append(f"첫 화면에 GenRank 카테고리 링크 없음: {gkey}")
         if home_text.count("https://www.genrank.com/ko-kr/q/") < 15:
             errors.append("첫 화면에 GenRank 질문 원문 링크가 15개 미만")
+        meta_j = data["meta"] if data_path.exists() else {}
+        week_text = f"측정 주 {meta_j.get('week_start')} 주 ({meta_j.get('week_code')})"
         for needle, label in [
-            ('id="findings"', "첫 화면 실측 발견 패널"),
+            ('id="insightStrip"', "90편 감사 한 줄 인사이트 띠"),
             ('id="personalBadge"', "개인화 한 줄 요약 배지"),
+            ('id="remoteKeyValue"', "리모컨 키 조절 다이얼"),
+            ('id="keyDownBtn"', "리모컨 키 − 버튼"),
+            ('id="setList"', "오늘 밤 3곡 세트"),
+            ('id="setCopyBtn"', "카톡용 한 줄 복사 버튼"),
+            ('id="profilePanel"', "내 음역대 프로필"),
+            ('id="lockerList"', "내 단골 애창곡 보관함"),
+            ('id="miniRemote"', "하단 고정 미니 리모컨"),
+            ('id="weekNewBadge"', "주간 갱신 NEW 배지"),
             ("localStorage", "키 프로필 저장 안내"),
             ('id="dataStatus"', "데이터 상태 안내 배너"),
             ('id="noResults"', "빈 결과 안내"),
             ('id="resetFilters"', "필터 초기화 버튼"),
             ('id="songSearch"', "검색 입력"),
-            ("측정 주 2026-12-20 주 (W52)", "측정 주 배지 텍스트"),
+            (week_text, "측정 주 배지 텍스트"),
         ]:
             if needle not in home_text:
                 errors.append(f"첫 화면 누락: {label} ({needle})")
-        if home_text.index('id="findings"') > home_text.index('class="results-section"'):
-            errors.append("실측 발견 패널이 곡 목록보다 아래에 있음")
+        if home_text.index('id="insightStrip"') > home_text.index('class="results-section"'):
+            errors.append("인사이트 띠가 곡 목록보다 아래에 있음")
+        if home_text.count("data-remote-fit") != card_count:
+            errors.append(f"리모컨 적합 배지 {home_text.count('data-remote-fit')} != {card_count}")
+        if "id=\"discoveryTeaser\"" in home_text:
+            errors.append("첫 화면에 감사 대시보드 패널이 남아 있음")
+
+    # 5c) 주간 갱신 페이지 · CHANGELOG
+    wk_entry = pages.get("/weekly/")
+    if not wk_entry:
+        errors.append("주간 갱신 페이지 /weekly/ 없음")
+    else:
+        wtxt = wk_entry[1]
+        for needle in ("W52", "W53", "갱신 이력", "update_weekly.sh", "refresh_log"):
+            if needle not in wtxt:
+                errors.append(f"/weekly/ 누락: {needle}")
+    if "/discovery/" in pages and "build_discovery_extra" not in pages["/discovery/"][1]:
+        for needle in ("AI 상위 20명", "장르마다 1/3", "실용 정보"):
+            if needle not in pages["/discovery/"][1]:
+                errors.append(f"/discovery/ v3 발견 섹션 누락: {needle}")
 
     # 6) 정적 파일
     for rel in ("sitemap.xml", "robots.txt", "404.html", ".nojekyll", "og.png", "assets/style.css", "assets/app.js"):
@@ -359,7 +425,10 @@ def main():
     locs = re.findall(r"<loc>(.*?)</loc>", sm)
     page_routes = [r for r in pages if r != "/404.html"]
     if len(locs) != len(page_routes):
-        warnings.append(f"sitemap URL {len(locs)}개 vs HTML 페이지 {len(page_routes)}개")
+        errors.append(f"sitemap URL {len(locs)}개 != HTML 페이지 {len(page_routes)}개")
+    # v3: CHANGELOG.md
+    if not (ROOT / "CHANGELOG.md").exists():
+        errors.append("CHANGELOG.md 없음")
 
     # 7) 저장소 수준: 주간 자동 갱신 스크립트 · README 필수 항목
     weekly = ROOT / "scripts" / "update_weekly.sh"
@@ -388,6 +457,11 @@ def main():
             "scripts/update_weekly.sh",
             "GENRANK_API_KEY",
             "week.yml",
+            "JSON-LD",
+            "리모컨 키 조절 다이얼",
+            "내 단골 애창곡 보관함",
+            "주간 갱신",
+            "docs/screenshots",
         ):
             if needle not in rtxt:
                 errors.append(f"README.md 에 '{needle}' 항목 없음")
@@ -397,6 +471,7 @@ def main():
     print(f"HTML 페이지: {len(pages)} (sitemap URL {len(locs)})")
     print(f"메타 검사: 고유 title {len(seen_title)} · 고유 description {len(seen_desc)} · og:image·canonical 완비 {meta_ok}/{len(pages)}")
     print(f"첫 화면 카드: {card_count}장 · 측정 주 배지 {week_on_cards}/{card_count} · GenRank 원문 링크 {genrank_on_cards}/{card_count}")
+    print(f"페이지별 고유 og:image: {og_pages_ok}/{non404} · JSON-LD: 전 페이지 검사")
     print(f"내부 링크 검사: {checked}건 통과 · 깨진 링크 {sum(len(v) for v in missing.values())}건")
     print(f"오류: {len(errors)} · 경고: {len(warnings)}")
     for w in warnings:

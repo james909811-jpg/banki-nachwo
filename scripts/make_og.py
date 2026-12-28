@@ -159,7 +159,7 @@ def main():
     f_r_head = font(SANS, 26)
     draw.text((ix0, ry0 + 20), "반키 낮춰", font=f_r_head, fill=INK, stroke_width=1, stroke_fill=INK)
     f_r_date = font(MONO, 17)
-    date_txt = "2026-12-25"
+    date_txt = "2026-12-28"
     draw.text((ix1 - text_w(draw, date_txt, f_r_date), ry0 + 28), date_txt, font=f_r_date, fill=INK)
 
     def dashed(y):
@@ -208,8 +208,8 @@ def main():
     draw.text((ix0, ry0 + rh - 40), "GenRank.com 실측 순위 기반 · 참고 최고음은 일반 악보 참고치", font=f_r_foot, fill=(120, 106, 88))
 
     # ---------- 하단 출처 ----------
-    f_foot = fit_text(draw, "출처: GenRank.com (2026년 12월 20일 주 · 방법론 v7.2)  ·  AI 답변 90편 감사: 키 조절 0/90", SANS, 20, W - M * 2)
-    draw.text((M, 584), "출처: GenRank.com (2026년 12월 20일 주 · 방법론 v7.2)  ·  AI 답변 90편 감사: 키 조절 0/90", font=f_foot, fill=MUTED)
+    f_foot = fit_text(draw, "출처: GenRank.com (2026년 12월 27일 주 · 방법론 v7.3)  ·  AI 답변 90편 감사: 키 조절 0/90", SANS, 20, W - M * 2)
+    draw.text((M, 584), "출처: GenRank.com (2026년 12월 27일 주 · 방법론 v7.3)  ·  AI 답변 90편 감사: 키 조절 0/90", font=f_foot, fill=MUTED)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)

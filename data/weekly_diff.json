@@ -1,0 +1,389 @@
+{
+  "generated_at": "2026-12-28T11:40:00+09:00",
+  "from_week": "2026-12-20",
+  "to_week": "2026-12-27",
+  "from_code": "W52",
+  "to_code": "W53",
+  "methodology_from": "7.2",
+  "methodology_to": "7.3",
+  "source": "GenRank.com API v2 실측 캐시 비교 (raw_w52 → raw_w53)",
+  "genres": {
+    "ballad": {
+      "total_from": 172,
+      "total_to": 227,
+      "top1": {
+        "name": "성시경",
+        "score": 246.1
+      },
+      "new_count": 7,
+      "new": [
+        {
+          "rank": 9,
+          "name": "최유리",
+          "score": 74.6,
+          "slug": "최유리"
+        },
+        {
+          "rank": 24,
+          "name": "이적",
+          "score": 49.9,
+          "slug": "이적"
+        },
+        {
+          "rank": 27,
+          "name": "김아연",
+          "score": 45.3,
+          "slug": "김아연"
+        },
+        {
+          "rank": 29,
+          "name": "10cm",
+          "score": 43.1,
+          "slug": "10cm"
+        },
+        {
+          "rank": 34,
+          "name": "이예지",
+          "score": 34,
+          "slug": "이예지"
+        },
+        {
+          "rank": 46,
+          "name": "이석훈",
+          "score": 27.1,
+          "slug": "이석훈"
+        },
+        {
+          "rank": 49,
+          "name": "우효",
+          "score": 26.8,
+          "slug": "우효"
+        }
+      ],
+      "risers": [
+        {
+          "name": "이승기",
+          "slug": "이승기",
+          "from": 120,
+          "to": 38,
+          "delta": 82
+        },
+        {
+          "name": "카더가든",
+          "slug": "카더가든",
+          "from": 94,
+          "to": 36,
+          "delta": 58
+        },
+        {
+          "name": "김동률",
+          "slug": "김동률",
+          "from": 54,
+          "to": 12,
+          "delta": 42
+        },
+        {
+          "name": "윤종신",
+          "slug": "윤종신",
+          "from": 77,
+          "to": 35,
+          "delta": 42
+        },
+        {
+          "name": "한로로",
+          "slug": "한로로",
+          "from": 74,
+          "to": 41,
+          "delta": 33
+        }
+      ],
+      "fallers": [
+        {
+          "name": "빅마마",
+          "slug": "빅마마",
+          "from": 30,
+          "to": 50,
+          "delta": -20
+        },
+        {
+          "name": "이소라",
+          "slug": "이소라",
+          "from": 24,
+          "to": 40,
+          "delta": -16
+        },
+        {
+          "name": "이승철",
+          "slug": "이승철",
+          "from": 29,
+          "to": 43,
+          "delta": -14
+        },
+        {
+          "name": "김광석",
+          "slug": "김광석",
+          "from": 32,
+          "to": 45,
+          "delta": -13
+        },
+        {
+          "name": "백예린",
+          "slug": "백예린",
+          "from": 27,
+          "to": 39,
+          "delta": -12
+        }
+      ],
+      "dropped": [
+        {
+          "name": "Zion.T",
+          "slug": "zion-t",
+          "prev_rank": 31
+        },
+        {
+          "name": "SOLE (가수)",
+          "slug": "sole-south-korean-singer",
+          "prev_rank": 33
+        },
+        {
+          "name": "AKMU (악동뮤지션)",
+          "slug": "akmu-악동뮤지션",
+          "prev_rank": 34
+        },
+        {
+          "name": "수민",
+          "slug": "수민",
+          "prev_rank": 35
+        },
+        {
+          "name": "이창섭",
+          "slug": "이창섭",
+          "prev_rank": 37
+        },
+        {
+          "name": "임창정",
+          "slug": "임창정",
+          "prev_rank": 39
+        },
+        {
+          "name": "윤하",
+          "slug": "윤하",
+          "prev_rank": 40
+        },
+        {
+          "name": "G.Soul",
+          "slug": "g-soul-south-korean-singer",
+          "prev_rank": 42
+        },
+        {
+          "name": "이수영",
+          "slug": "이수영",
+          "prev_rank": 44
+        },
+        {
+          "name": "박재정",
+          "slug": "박재정",
+          "prev_rank": 45
+        }
+      ],
+      "dropped_count": 13
+    },
+    "trot": {
+      "total_from": 114,
+      "total_to": 118,
+      "top1": {
+        "name": "송가인",
+        "score": 343.5
+      },
+      "new_count": 0,
+      "new": [],
+      "risers": [
+        {
+          "name": "김희재",
+          "slug": "김희재",
+          "from": 93,
+          "to": 41,
+          "delta": 52
+        },
+        {
+          "name": "박군",
+          "slug": "박군",
+          "from": 69,
+          "to": 42,
+          "delta": 27
+        },
+        {
+          "name": "손태진",
+          "slug": "손태진",
+          "from": 50,
+          "to": 26,
+          "delta": 24
+        },
+        {
+          "name": "장민호",
+          "slug": "장민호",
+          "from": 26,
+          "to": 11,
+          "delta": 15
+        },
+        {
+          "name": "하루 (트로트 가수)",
+          "slug": "하루-트로트-가수",
+          "from": 56,
+          "to": 45,
+          "delta": 11
+        }
+      ],
+      "fallers": [
+        {
+          "name": "이소나",
+          "slug": "이소나",
+          "from": 34,
+          "to": 44,
+          "delta": -10
+        },
+        {
+          "name": "정동원",
+          "slug": "정동원",
+          "from": 36,
+          "to": 46,
+          "delta": -10
+        },
+        {
+          "name": "심수봉",
+          "slug": "심수봉",
+          "from": 30,
+          "to": 39,
+          "delta": -9
+        },
+        {
+          "name": "배호",
+          "slug": "배호",
+          "from": 39,
+          "to": 48,
+          "delta": -9
+        },
+        {
+          "name": "이미자",
+          "slug": "이미자",
+          "from": 14,
+          "to": 22,
+          "delta": -8
+        }
+      ],
+      "dropped": [
+        {
+          "name": "린 (가수)",
+          "slug": "린-가수",
+          "prev_rank": 46
+        },
+        {
+          "name": "성민",
+          "slug": "성민",
+          "prev_rank": 47
+        },
+        {
+          "name": "손빈아",
+          "slug": "손빈아",
+          "prev_rank": 48
+        },
+        {
+          "name": "배아현",
+          "slug": "배아현",
+          "prev_rank": 49
+        }
+      ],
+      "dropped_count": 4
+    },
+    "kpop": {
+      "total_from": 199,
+      "total_to": 185,
+      "top1": {
+        "name": "방탄소년단",
+        "score": 366.9
+      },
+      "new_count": 0,
+      "new": [],
+      "risers": [
+        {
+          "name": "태연",
+          "slug": "태연",
+          "from": 46,
+          "to": 37,
+          "delta": 9
+        },
+        {
+          "name": "A2O LITE",
+          "slug": "a2o-lite",
+          "from": 37,
+          "to": 29,
+          "delta": 8
+        },
+        {
+          "name": "Hearts2Hearts",
+          "slug": "hearts2hearts-2",
+          "from": 39,
+          "to": 31,
+          "delta": 8
+        },
+        {
+          "name": "TUIDE (걸그룹)",
+          "slug": "tuide-걸그룹",
+          "from": 42,
+          "to": 35,
+          "delta": 7
+        },
+        {
+          "name": "투어스",
+          "slug": "투어스",
+          "from": 47,
+          "to": 40,
+          "delta": 7
+        }
+      ],
+      "fallers": [
+        {
+          "name": "지수",
+          "slug": "지수",
+          "from": 36,
+          "to": 45,
+          "delta": -9
+        },
+        {
+          "name": "투모로우바이투게더",
+          "slug": "투모로우바이투게더",
+          "from": 32,
+          "to": 39,
+          "delta": -7
+        },
+        {
+          "name": "리센느",
+          "slug": "리센느",
+          "from": 11,
+          "to": 16,
+          "delta": -5
+        },
+        {
+          "name": "TWICE",
+          "slug": "twice",
+          "from": 14,
+          "to": 19,
+          "delta": -5
+        },
+        {
+          "name": "슈퍼주니어",
+          "slug": "슈퍼주니어",
+          "from": 33,
+          "to": 38,
+          "delta": -5
+        }
+      ],
+      "dropped": [],
+      "dropped_count": 0
+    }
+  },
+  "totals": {
+    "new_entrants": 7,
+    "dropped": 17
+  }
+}

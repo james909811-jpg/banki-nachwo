@@ -17,6 +17,7 @@ Python 3 표준 라이브러리만 사용합니다. (0.5~2초 빌드)
 출력:
     dist/  (index.html, discovery/, c/{key}/, q/{slug}/, e/{slug}/, data/banki.json, assets/, og.png, sitemap.xml, robots.txt, 404.html, .nojekyll)
 """
+import hashlib
 import html
 import json
 import math
@@ -44,6 +45,7 @@ else:
 
 SITE_ORIGIN = (os.environ.get("BANKI_SITE_ORIGIN", "https://james909811-jpg.github.io") or "").rstrip("/")
 
+OG_PAGES = []
 SOURCE_NAME = "GenRank.com"
 SOURCE_ROOT = "https://www.genrank.com/ko-kr"
 DISCLAIMER = ("참고 최고음은 일반 악보·노래방 참고치(원키 기준)이며 실제 편곡·옥타브·가성 사용에 따라 달라질 수 있습니다. "
@@ -706,6 +708,117 @@ def load_dataset():
         "ballad_category_url": f"{SOURCE_ROOT}/c/content-music-ballad",
         "ballad_matrix_window": ballad["mat"]["window"],
     }
+
+    # ===== v3 추가 데이터 (모두 raw 응답/실측에서 빌드 시점에 계산) =====
+    PRACTICAL_KEYS = ("karaoke", "difficulty", "key_change", "song_number", "bpm")
+
+    def _practical(r):
+        return any(t["hit"] and t["key"] in PRACTICAL_KEYS for t in r["tags"])
+
+    for svc in data["audit"]["by_service"]:
+        rows = [r for (_, r) in all_responses if r["model_id"] == svc["model_id"]]
+        svc["responses"] = len(rows)
+        svc["practical"] = sum(1 for r in rows if _practical(r))
+    prac_total = sum(1 for (_, r) in all_responses if _practical(r))
+    data["audit"]["practical"] = prac_total
+    data["audit"]["practical_pct"] = round(100.0 * prac_total / total, 1) if total else 0.0
+
+    # (a) 장르별 AI 추천 쏠림 (4주 언급 매트릭스 mentions 합계)
+    concentration = []
+    for key in GENRE_ORDER:
+        rows = data["genres"][key]["matrows"]
+        tot_m = sum(r["mentions"] for r in rows) or 1
+        rs = sorted(rows, key=lambda r: -r["mentions"])
+        top1 = rs[0]
+        concentration.append({
+            "key": key, "short": GENRE_SHORT[key], "total_mentions": tot_m,
+            "trials": top1["trials"],
+            "top1": {"name": top1["name"], "mentions": top1["mentions"],
+                     "pct": round(100.0 * top1["mentions"] / tot_m, 1)},
+            "top3_share": round(100.0 * sum(r["mentions"] for r in rs[:3]) / tot_m, 1),
+            "top5_share": round(100.0 * sum(r["mentions"] for r in rs[:5]) / tot_m, 1),
+            "top5": [{"rank": r["rank"], "name": r["name"], "mentions": r["mentions"],
+                      "pct": round(100.0 * r["mentions"] / tot_m, 1)} for r in rs[:5]],
+            "low": rs[-1]["mentions"],
+            "window": data["genres"][key]["mat"]["window"],
+        })
+    data["concentration"] = concentration
+
+    # (b) 90편 응답 엔티티 언급 집계 + 대표곡 참고 최고음 교차
+    art_lookup = {}
+    for a in data["artists"]:
+        art_lookup[a["display"]] = a
+        art_lookup[a["name"]] = a
+        art_lookup[a["slug"]] = a
+
+    def _lookup_artist(name):
+        if name in art_lookup:
+            return art_lookup[name]
+        base = re.sub(r"\s*\(.*\)\s*$", "", name)
+        return art_lookup.get(base)
+
+    ent_mentions = {}
+    for (_, r) in all_responses:
+        seen_names = set()
+        for e in r.get("entities", []):
+            nm = e.get("name")
+            if nm and nm not in seen_names:
+                seen_names.add(nm)
+                ent_mentions[nm] = ent_mentions.get(nm, 0) + 1
+    ent_total = sum(ent_mentions.values())
+    ent_sorted = sorted(ent_mentions.items(), key=lambda kv: (-kv[1], kv[0]))
+    cross_items = []
+    for nm, cnt in ent_sorted[:20]:
+        a = _lookup_artist(nm)
+        item = {"name": nm, "mentions": cnt, "mapped": bool(a)}
+        if a:
+            item.update({
+                "display": a["display"], "song": a["song"], "ref_note": a["ref_note"], "ref_midi": a["ref_midi"],
+                "need_male": a["ref_midi"] - DEFAULT_COMFORT, "need_female": a["ref_midi"] - 74,
+                "rank": a["primary"]["rank"], "genre_short": a["primary"]["genre_short"], "path": a["path"],
+                "genrank_url": a["genrank_url"],
+            })
+        cross_items.append(item)
+    mapped_cross = [c for c in cross_items if c["mapped"]]
+    dist = {}
+    for label, base in (("male", DEFAULT_COMFORT), ("female", 74)):
+        cc = {"ok": 0, "near": 0, "hard": 0}
+        for a in data["artists"]:
+            d = a["ref_midi"] - base
+            cc["ok" if d <= 0 else ("near" if d <= 3 else "hard")] += 1
+        dist[label] = cc
+    data["cross"] = {
+        "items": cross_items, "mapped_total": len(data["artists"]), "dist": dist,
+        "summary": {
+            "top_n": len(cross_items), "mapped": len(mapped_cross),
+            "male_hard": sum(1 for c in mapped_cross if c["need_male"] >= 4),
+            "male_ok": sum(1 for c in mapped_cross if c["need_male"] <= 0),
+            "female_hard": sum(1 for c in mapped_cross if c["need_female"] >= 4),
+            "female_ok": sum(1 for c in mapped_cross if c["need_female"] <= 0),
+            "male_hard_pct": round(100.0 * sum(1 for c in mapped_cross if c["need_male"] >= 4) / len(mapped_cross), 1) if mapped_cross else 0,
+            "female_hard_pct": round(100.0 * sum(1 for c in mapped_cross if c["need_female"] >= 4) / len(mapped_cross), 1) if mapped_cross else 0,
+            "top10_share": round(100.0 * sum(c for _, c in ent_sorted[:10]) / ent_total, 1) if ent_total else 0,
+            "top20_share": round(100.0 * sum(c for _, c in ent_sorted[:20]) / ent_total, 1) if ent_total else 0,
+            "distinct": len(ent_mentions), "total_mentions": ent_total,
+            "male_note": "F#4", "female_note": "D5",
+        },
+    }
+
+    # (c) 주간 갱신 이력 · W52→W53 변동
+    wd_path = DATA_DIR / "weekly_diff.json"
+    if wd_path.exists():
+        data["weekly_diff"] = load_json(wd_path)
+    rl_path = DATA_DIR / "refresh_log.json"
+    if rl_path.exists():
+        data["refresh_log"] = load_json(rl_path)
+    wk = {"new": {}, "risers": {}, "fallers": {}}
+    for key in GENRE_ORDER:
+        rows = data["genres"][key]["rankings"]
+        wk["new"][key] = [r for r in rows if r["delta"]["dir"] == "new"]
+        wk["risers"][key] = sorted([r for r in rows if r["delta"]["value"] > 0], key=lambda r: -r["delta"]["value"])[:5]
+        wk["fallers"][key] = sorted([r for r in rows if r["delta"]["value"] < 0], key=lambda r: r["delta"]["value"])[:5]
+    data["week_moves"] = wk
+
     return data
 
 
@@ -738,9 +851,9 @@ ICON_ARROW = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
 
-def head_html(title, description, path, *, og_type="website", jsonld=None, noindex=False):
+def head_html(title, description, path, *, og_type="website", jsonld=None, noindex=False, og_key=None):
     canon = canonical_url(path)
-    og_img = canonical_url("/og.png")
+    og_img = canonical_url(f"/og/{og_key}.png") if og_key else canonical_url("/og.png")
     ld = ""
     if jsonld:
         ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + "</script>\n"
@@ -761,6 +874,7 @@ def head_html(title, description, path, *, og_type="website", jsonld=None, noind
         f'<meta property="og:description" content="{esc(description)}">\n'
         f'<meta property="og:url" content="{esc(canon)}">\n'
         f'<meta property="og:image" content="{esc(og_img)}">\n'
+        f'<meta property="og:image:alt" content="{esc(title)}">\n'
         '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
         '<meta property="og:locale" content="ko_KR">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
@@ -840,38 +954,69 @@ def receipt_dock_html():
     return (
         '<div class="receipt-dock" id="receiptDock">\n'
         '<button class="receipt-toggle" id="receiptToggle" type="button" aria-expanded="false" aria-controls="receiptPanel">'
-        f'{ICON_RECEIPT}<span class="rt-label">노래방 예약 영수증</span><span class="receipt-count" id="receiptCount">0곡</span></button>\n'
-        '<section class="receipt-panel" id="receiptPanel" aria-label="노래방 예약 영수증" hidden>\n'
-        '<div class="receipt-panel-head"><h2>코인노래방 예약 영수증</h2>'
-        f'<button class="icon-btn" id="receiptClose" type="button" aria-label="영수증 닫기">{ICON_CLOSE}</button></div>\n'
+        f'{ICON_RECEIPT}<span class="rt-label">내 보관함 · 영수증</span><span class="receipt-count" id="receiptCount">0곡</span></button>\n'
+        '<section class="receipt-panel" id="receiptPanel" aria-label="내 단골 애창곡 보관함과 예약 영수증" hidden>\n'
+        '<div class="receipt-panel-head"><h2>내 단골 애창곡 보관함 · 예약 영수증</h2>'
+        f'<button class="icon-btn" id="receiptClose" type="button" aria-label="보관함 닫기">{ICON_CLOSE}</button></div>\n'
         '<div class="receipt-paper" id="receiptPaper">\n'
         '<div class="paper-head"><span>반키 낮춰</span><span id="receiptDate">----</span></div>\n'
-        '<p class="paper-sub">내 최고 편안 음 <b id="receiptComfort">F#4</b> · <span id="receiptComfortHz">370Hz</span></p>\n'
+        '<p class="paper-sub">내 최고 편안 음 <b id="receiptComfort">F#4</b> · <span id="receiptComfortHz">370Hz</span> · 리모컨 <b id="receiptShift">원키</b></p>\n'
         '<div class="paper-rule" aria-hidden="true"></div>\n'
         '<ol class="receipt-list" id="receiptList"></ol>\n'
-        '<p class="receipt-empty" id="receiptEmpty">아직 담은 곡이 없어요.<br>카드의 [예약 담기]를 눌러 부를 순서대로 모아 보세요.</p>\n'
+        '<p class="receipt-empty" id="receiptEmpty">아직 담은 곡이 없어요.<br>선곡표의 [보관함 담기]를 눌러 부를 곡과 내 편한 키·성공 메모를 남겨 보세요.</p>\n'
         '<div class="paper-rule" aria-hidden="true"></div>\n'
         '<div class="paper-total"><span>총 <b id="receiptTotal">0</b>곡</span><span class="paper-barcode" aria-hidden="true"></span></div>\n'
-        "</div>\n"
+        '</div>\n'
+        '<p class="receipt-note">보관함은 이 브라우저(localStorage)에만 저장됩니다. 곡마다 <b>내 편한 키</b>와 <b>성공 메모</b>(예: 「-2에서 후렴 성공」)를 남겨 두면 다음 회식에 그대로 열립니다.</p>'
         '<div class="receipt-actions">'
-        f'<button class="btn btn-paper" id="receiptCopy" type="button">{ICON_COPY}<span>전체 텍스트 복사</span></button>'
+        f'<button class="btn btn-paper" id="receiptCopy" type="button">{ICON_COPY}<span>카톡용 한 줄 복사</span></button>'
         f'<button class="btn btn-paper" id="receiptShare" type="button">{ICON_SHARE}<span>공유하기</span></button>'
         '<button class="btn btn-ghost btn-sm" id="receiptClear" type="button">비우기</button>'
-        "</div>\n</section>\n</div>\n"
+        '</div>\n</section>\n</div>\n'
         '<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>\n'
+        '<nav class="mini-remote" id="miniRemote" aria-label="하단 고정 미니 리모컨">\n'
+        '<div class="mr-cell"><span class="mr-label mono">MY RANGE</span><b id="mrComfort" class="mono">F#4</b></div>\n'
+        '<button class="mr-btn" id="mrDown" type="button" aria-label="리모컨 키 한 단계 내리기">−</button>\n'
+        '<div class="mr-cell mr-key"><span class="mr-label mono">KEY</span><b id="mrKey" class="mono">원키</b></div>\n'
+        '<button class="mr-btn" id="mrUp" type="button" aria-label="리모컨 키 한 단계 올리기">+</button>\n'
+        '<button class="mr-open" id="mrOpen" type="button" aria-label="선곡표로 이동">곡 찾기</button>\n'
+        '</nav>\n'
     )
 
 
 def layout(title, description, path, body, *, meta, genrank_url=SOURCE_ROOT, genrank_label="한국 인덱스",
-           active="", og_type="website", jsonld=None, body_class="", noindex=False, show_ext=False):
+           active="", og_type="website", jsonld=None, body_class="", noindex=False, show_ext=False, og_key=None,
+           crumbs=None):
+    if jsonld is None and not noindex:
+        jsonld = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": title,
+            "description": description,
+            "url": canonical_url(path),
+            "inLanguage": "ko",
+            "isPartOf": {"@type": "WebSite", "name": "반키 낮춰", "url": canonical_url("/")},
+            "about": {"@type": "Thing", "name": "노래방 키 조절 · GenRank 한국 음악 순위"},
+        }
+    crumb_ld = ""
+    if crumbs and not noindex:
+        items = [{"@type": "ListItem", "position": 1, "name": "홈", "item": canonical_url("/")}]
+        for i, (nm, pth) in enumerate(crumbs, 2):
+            items.append({"@type": "ListItem", "position": i, "name": nm, "item": canonical_url(pth)})
+        crumb_ld = ('<script type="application/ld+json">' + json.dumps(
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items},
+            ensure_ascii=False) + "</script>\n")
+    if not noindex:
+        OG_PAGES.append({"key": og_key or "home", "title": title, "description": description, "path": path, "week": meta.get("week_badge_text", "")})
     return (
-        head_html(title, description, path, og_type=og_type, jsonld=jsonld, noindex=noindex)
-        + f'<body class="{body_class}">\n'
+        head_html(title, description, path, og_type=og_type, jsonld=jsonld, noindex=noindex, og_key=og_key)
+        + f'<body class="{body_class}" data-week="{esc(meta.get("week_code", ""))}" data-week-start="{esc(meta.get("week_start", ""))}" data-week-label="{esc(meta.get("week_badge_text", ""))}" data-methodology="{esc(meta.get("methodology_version", ""))}">\n'
         + header_html(active, show_ext=show_ext)
         + data_status_html()
         + '<main id="main">\n' + body + "\n</main>\n"
         + footer_html(genrank_url, genrank_label, meta)
         + receipt_dock_html()
+        + crumb_ld
         + f'<script src="{esc(url("/assets/app.js"))}" defer></script>\n'
         + "</body>\n</html>\n"
     )
@@ -910,10 +1055,11 @@ def song_card_html(a, meta, comfort=DEFAULT_COMFORT, *, heading_tag="h3", varian
         f'<p class="card-ref">참고 최고음 <b class="mono">{esc(a["ref_note"])}</b> <span class="muted mono">{hz_label(ref_midi)}</span></p>'
         + also +
         '  </div>\n'
-        f'  <div class="verdict verdict--{v["cls"]} rail-verdict" data-verdict data-cls="{v["cls"]}">'
+        f'  <div class="verdict verdict--{v["cls"]} rail-verdict" data-verdict data-cls="{v["cls"]}" data-need="{v["diff"]}">'
         '<span class="verdict-dot" aria-hidden="true"></span>'
         f'<span class="verdict-label" data-verdict-label>{esc(v["label"])}</span>'
-        f'<span class="verdict-sub" data-verdict-sub>{esc(v["sub"])}</span></div>\n'
+        f'<span class="verdict-sub" data-verdict-sub>{esc(v["sub"])}</span>'
+        '<span class="remote-fit" data-remote-fit hidden></span></div>\n'
         '  <div class="rail-side">\n'
         f'    <div class="rail-meta"><a class="card-genrank" href="{esc(a["genrank_url"])}" target="_blank" rel="noopener" '
         f'title="{esc(a["display"])} GenRank.com 원문 페이지">GenRank 원문 ↗</a></div>\n'
@@ -921,7 +1067,7 @@ def song_card_html(a, meta, comfort=DEFAULT_COMFORT, *, heading_tag="h3", varian
         f'<a class="btn btn-ghost btn-sm" href="{esc(a["tj_url"])}" target="_blank" rel="noopener">TJ 검색</a>'
         f'<a class="btn btn-ghost btn-sm" href="{esc(a["ky_url"])}" target="_blank" rel="noopener">금영 검색</a>'
         '<button class="btn btn-ghost btn-sm" type="button" data-copy-btn>가수·곡명·추천키 복사</button>'
-        '<button class="btn btn-amber btn-sm" type="button" data-add-btn>예약 담기</button>'
+        '<button class="btn btn-amber btn-sm" type="button" data-add-btn>보관함 담기</button>'
         '</div>\n'
         '  </div>\n'
         '</article>'
@@ -931,131 +1077,77 @@ def song_card_html(a, meta, comfort=DEFAULT_COMFORT, *, heading_tag="h3", varian
 # ----------------------------------------------------------------------------
 # 페이지: index
 # ----------------------------------------------------------------------------
-def build_findings_html(data):
-    """첫 화면(키 판정기 바로 아래 · 곡 목록 위)에 올리는 실측 발견 패널."""
-    meta = data["meta"]
-    audit = data["audit"]
-    findings = data["findings"]
-    metrics_by_key = {m["key"]: m for m in audit["metrics"]}
-    wb = week_badge(meta)
-    cat_url = findings["ballad_category_url"]
-    disc_url = url("/discovery/")
+def pick_setlist(artists, comfort=DEFAULT_COMFORT):
+    """오늘 밤 3곡 세트: 오프닝(지금 설정 OK) · 클라이맥스(한두 키 내려 부르는 곡) · 마무리(여유 있게)."""
+    def rk(a):
+        return a["primary"]["rank"]
+    ok = sorted([a for a in artists if a["ref_midi"] - comfort <= 0], key=rk)
+    near = sorted([a for a in artists if 1 <= a["ref_midi"] - comfort <= 3], key=rk)
+    easy = sorted([a for a in artists if a["ref_midi"] - comfort <= -2], key=rk)
+    opening = ok[0] if ok else (near[0] if near else artists[0])
+    climax = next((a for a in near if a["slug"] != opening["slug"]), None)
+    if climax is None:
+        climax = next((a for a in ok if a["slug"] != opening["slug"]), artists[0])
+    pool = [a for a in (easy or ok or near or artists) if a["slug"] not in (opening["slug"], climax["slug"])]
+    closing = pool[0] if pool else artists[-1]
+    out = []
+    for role, a in (("오프닝", opening), ("클라이맥스", climax), ("마무리", closing)):
+        v = verdict(a["ref_midi"], comfort)
+        out.append({"role": role, "slug": a["slug"], "artist": a["display"], "song": a["song"],
+                    "note": a["ref_note"], "ref_midi": a["ref_midi"], "key": v["key"], "label": v["label"],
+                    "cls": v["cls"], "path": a["path"], "rank": a["primary"]["rank"],
+                    "genre_short": a["primary"]["genre_short"]})
+    return out
 
-    def stat(key, cls=""):
-        m = metrics_by_key[key]
-        return (
-            f'<div class="stat-receipt {cls}">'
-            f'<div class="stat-num mono">{m["count"]}<span>/{m["total"]}</span></div>'
-            f'<div class="stat-pct mono">{m["pct"]:.1f}%</div>'
-            f'<div class="stat-label">{esc(m["label"])}</div>'
-            f'<div class="stat-src"><a href="{esc(disc_url)}">집계 기준</a>'
-            f'<a href="{esc(cat_url)}" target="_blank" rel="noopener">원문 ↗</a></div>'
-            '</div>'
-        )
 
-    spread_html = ""
-    for sp in findings["spreads"]:
-        nm = esc(sp["name"])
-        if sp.get("path"):
-            nm = f'<a href="{esc(url(sp["path"]))}">{nm}</a>'
-        spread_html += (
-            '<li class="spread-card">'
-            f'<h4>{nm} <span class="muted mono">발라드 #{sp["rank"]}</span></h4>'
-            f'<div class="spread-row"><span>최고 · {esc(sp["hi"]["short"])}</span>'
-            f'<b>{sp["hi"]["mentions"]}/{sp["hi"]["trials"]} ({sp["hi"]["pct"]:.0f}%)</b></div>'
-            f'<div class="spread-row"><span>최저 · {esc(sp["lo"]["short"])}</span>'
-            f'<b>{sp["lo"]["mentions"]}/{sp["lo"]["trials"]} ({sp["lo"]["pct"]:.0f}%)</b></div>'
-            f'<div class="spread-foot"><span class="spread-gap mono">격차 {sp["gap"]}%p</span>'
-            f'<a class="card-genrank" href="{esc(sp["genrank_url"])}" target="_blank" rel="noopener">GenRank 원문 ↗</a></div>'
+def setlist_items_html(items):
+    out = ""
+    for i, it in enumerate(items, 1):
+        out += (
+            f'<li class="set-item set-item--{it["cls"]}" data-set-item>'
+            f'<span class="set-no mono">{i:02d}</span>'
+            f'<span class="set-role">{esc(it["role"])}</span>'
+            f'<span class="set-song"><a href="{esc(url(it["path"]))}">{esc(it["artist"])}</a>'
+            f' <span class="set-title">「{esc(it["song"])}」</span></span>'
+            f'<span class="set-key mono">{esc(it["key"])}</span>'
+            f'<span class="set-meta mono muted">#{it["rank"]} {esc(it["genre_short"])} · 최고음 {esc(it["note"])}</span>'
             '</li>'
         )
+    return out
 
-    quote_html = ""
-    for qt in findings["quotes"]:
-        tags = "".join(f'<span class="tag tag--{esc(k)}">{esc(lbl)}</span>'
-                       for k, lbl in zip(qt.get("tag_keys", []), qt.get("tags", [])))
-        quote_html += (
-            '<figure class="quote-card">'
-            f'<div class="quote-src"><span class="svc-name">{esc(qt["service_short"])}</span>'
-            f'<span class="muted">「{esc(qt["question"])}」</span></div>'
-            f'<blockquote class="resp-excerpt">{esc(qt["quote"])}</blockquote>'
-            f'<figcaption class="quote-foot"><span class="tags">{tags}</span>'
-            f'<a href="{esc(url(qt["question_path"]))}">질문 감사 페이지</a>'
-            f'<a href="{esc(qt["genrank_q_url"])}" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a>'
-            '</figcaption></figure>'
-        )
-    if quote_html:
-        quote_html += ('<p class="finding-sub quote-note">위 두 문장은 원문에서 고음·가창력이 나온 문장을 그대로 잘라낸 것입니다. '
-                       '두 답변 모두 키 조절·반키·TJ/금영 곡 번호·BPM 언급은 없습니다(90편 전체 0건). '
-                       f'전체 90편 발췌와 재현 가능한 정규식은 <a href="{esc(disc_url)}">90편 감사 리포트</a>에 있습니다.</p>')
 
-    q_items = "".join(
+def build_insight_strip(data):
+    meta = data["meta"]
+    audit = data["audit"]
+    mm = {m["key"]: m for m in audit["metrics"]}
+    q_origin_items = "".join(
         f'<li><a href="{esc(url(q["path"]))}">{esc(q["text"])}</a>'
-        f'<span class="fq-links"><span class="q-meta">{esc(q["genre_short"])}</span>'
-        f'<a href="{esc(q["genrank_url"])}" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></span></li>'
+        f'<span class="q-meta">{esc(q["genre_short"])}</span>'
+        f'<a class="q-origin-ext" href="{esc(q["genrank_url"])}" target="_blank" rel="noopener">GenRank 질문 원문 ↗</a></li>'
         for q in data["questions"]
     )
-    win = findings["ballad_matrix_window"]
-
-    high = metrics_by_key["high"]
-    keyc = metrics_by_key["key_change"]
     return f'''
-<section class="findings" id="findings" aria-labelledby="findingsTitle">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="kicker">90편 전수 감사 · 15개 질문 × 6개 AI 서비스 · {wb}</p>
-        <h2 id="findingsTitle">AI에게 노래방 키를 물었더니, <span class="hl">키 얘기는 {keyc["count"]}편</span></h2>
-        <p class="section-sub">GenRank.com에 쌓인 실제 AI 답변 90편(Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · GPT-6 Luna · Google AI Overviews · Naver AI Tab · Naver AI Briefing)의 원문을 빌드 스크립트가 정규식으로 전수 집계했습니다. 숫자는 하드코딩이 아니라 <code>raw/res_*.json</code>에서 빌드할 때마다 다시 계산됩니다.</p>
-      </div>
-      <a class="btn btn-amber" href="{esc(disc_url)}">90편 감사 리포트 보기 {ICON_ARROW}</a>
-    </div>
-
-    <div class="finding-grid">
-      <section class="finding-block" aria-labelledby="fmTitle">
-        <h3 id="fmTitle">① 6개 지표 실측 — 고음·가창력 {high["pct"]:.1f}% vs 키 조절 {keyc["pct"]:.1f}%</h3>
-        <p class="finding-sub">측정 주 <b class="mono">{esc(meta["week_badge_text"])}</b> · 각 숫자 옆 출처: 90편 감사 집계 기준 · GenRank.com 응답 원문</p>
-        <div class="stat-grid">
-          {stat("high")}
-          {stat("karaoke")}
-          {stat("difficulty")}
-          {stat("key_change", "stat-receipt--alert")}
-          {stat("song_number", "stat-receipt--alert")}
-          {stat("bpm", "stat-receipt--alert")}
-        </div>
-        <p class="audit-foot">고음·가창력은 {high["pct"]:.1f}%나 언급하지만, 정작 노래방에서 리모컨을 잡았을 때 필요한 <b>키 조절·반키 안내({keyc["count"]}/90)</b>, <b>TJ/금영 곡 번호({metrics_by_key["song_number"]["count"]}/90)</b>, <b>BPM·박자 수치({metrics_by_key["bpm"]["count"]}/90)</b>는 단 한 편도 없었습니다. 이 사이트가 그 빈칸을 채웁니다.</p>
-      </section>
-
-      <section class="finding-block" aria-labelledby="fsTitle">
-        <h3 id="fsTitle">② 같은 가수인데 AI 서비스마다 추천이 이렇게 다릅니다</h3>
-        <p class="finding-sub">발라드·R&amp;B 4주 언급 매트릭스({esc(win["from_week"])} ~ {esc(win["to_week"])}, 서비스별 20회 측정)에서 서비스 간 격차 상위 3명. 언급률 = 이름이 나온 답변 ÷ 시도 횟수.</p>
-        <ul class="spread-list">{spread_html}</ul>
-        <p class="finding-sub">출처: <a href="{esc(cat_url)}" target="_blank" rel="noopener">GenRank.com 발라드·R&amp;B 카테고리 원문 ↗</a></p>
-      </section>
-    </div>
-
-    <section class="finding-quotes" aria-labelledby="fqTitle">
-      <h3 id="fqTitle">③ 실제 AI 답변 원문 — 고음·가창력은 말해도, 몇 키를 내려야 하는지는 말하지 않습니다</h3>
-      <div class="quote-grid">{quote_html}</div>
-    </section>
-
-    <details class="finding-questions">
-      <summary>감사한 GenRank 질문 15개 — 질문별 감사 페이지 · GenRank 질문 원문 링크</summary>
-      <ul class="fq-list">{q_items}</ul>
-    </details>
+<aside class="insight-strip" id="insightStrip" aria-label="90편 AI 답변 한 줄 인사이트">
+  <div class="wrap insight-in">
+    <p class="insight-line"><span class="insight-tag mono">AI 90편</span>
+      AI에게 노래방 키를 물었더니 <b>키 조절 안내 {mm["key_change"]["count"]}편</b> ·
+      고음·가창력은 <b>{mm["high"]["count"]}편({mm["high"]["pct"]:.1f}%)</b></span>
+    <a class="insight-link" href="{esc(url("/discovery/"))}">90편 감사 리포트 {ICON_ARROW}</a>
   </div>
-</section>
-'''
+  <details class="q-origin">
+    <summary class="wrap">GenRank.com 질문 {len(data["questions"])}개 원문 링크 · 질문별 6편 감사 페이지</summary>
+    <ul class="wrap q-origin-list">{q_origin_items}</ul>
+  </details>
+</aside>'''
 
 
 def build_index(data):
     meta = data["meta"]
     artists = data["artists"]
     audit = data["audit"]
-    metrics_by_key = {m["key"]: m for m in audit["metrics"]}
     wb = week_badge(meta)
+    wk_code = meta["week_code"]
 
-    # 히어로
     presets_html = "".join(
         f'<button class="preset" type="button" data-comfort-midi="{p["midi"]}" data-note="{p["note"]}" '
         f'aria-pressed="{"true" if p["midi"] == DEFAULT_COMFORT else "false"}">'
@@ -1064,6 +1156,19 @@ def build_index(data):
     )
     bars = "".join("<i></i>" for _ in range(24))
 
+    # 리모컨 키 다이얼 스톱: -5 … +3 (0 = 원키)
+    SHIFT_MIN, SHIFT_MAX = -5, 3
+    def shift_label(s):
+        if s == 0:
+            return "원키"
+        return ("♭" + str(-s)) if s < 0 else ("♯" + str(s))
+    stops_html = "".join(
+        f'<button class="key-stop{" is-zero" if s == 0 else ""}" type="button" data-shift="{s}" '
+        f'aria-pressed="{"true" if s == 0 else "false"}" aria-label="리모컨 {esc(shift_label(s))} 설정">'
+        f'<span class="ks-mark"></span><span class="ks-label mono">{esc(shift_label(s))}</span></button>'
+        for s in range(SHIFT_MIN, SHIFT_MAX + 1)
+    )
+
     # 개인화 한 줄 요약 (기본 F#4 기준 서버 렌더 · app.js 가 음역이 바뀔 때마다 실시간 재계산)
     ok_def = [a for a in artists if a["ref_midi"] - DEFAULT_COMFORT <= 0]
     within2_def = [a for a in artists if a["ref_midi"] - DEFAULT_COMFORT <= 2]
@@ -1071,59 +1176,119 @@ def build_index(data):
     top_link = (f'<a href="{esc(url(top_def["path"]))}">{esc(top_def["display"])} 「{esc(top_def["song"])}」</a>'
                 if top_def else "–")
     personal_badge = (
-        '<p class="personal-badge" id="personalBadge" aria-live="polite">'
-        f'<span class="pb-item">내 음역 <b class="mono" id="pbComfort">{midi_to_note(DEFAULT_COMFORT)}</b> 기준</span>'
+        f'<p class="personal-badge" id="personalBadge" aria-live="polite" data-week="{esc(wk_code)}">'
+        f'<span class="pb-item"><span class="pb-tag mono">MY RANGE</span> 내 음역 <b class="mono" id="pbComfort">{midi_to_note(DEFAULT_COMFORT)}</b></span>'
         f'<span class="pb-item">원키 딱 맞음 <b class="mono" id="pbOk">{len(ok_def)}</b>곡</span>'
         f'<span class="pb-item">2키 내림 이내 <b class="mono" id="pbWithin">{len(within2_def)}</b>곡</span>'
-        f'<span class="pb-item pb-top">TOP 1 가수 <span id="pbTop">{top_link}</span></span>'
+        f'<span class="pb-item pb-top">내 키 TOP 1 <span id="pbTop">{top_link}</span></span>'
+        f'<span class="pb-item pb-cross">AI 상위 20명 중 내 키 OK <b class="mono" id="pbCrossOk">–</b>명</span>'
         '</p>'
     )
+
+    default_set = pick_setlist(artists, DEFAULT_COMFORT)
+    set_items = setlist_items_html(default_set)
 
     hero = f'''
 <section class="hero">
   <div class="wrap">
-    <p class="hero-eyebrow"><span class="rec-dot" aria-hidden="true"></span> REC · 로그인 0 · 음성 서버 전송 0 {week_badge(meta)}</p>
+    <p class="hero-eyebrow"><span class="rec-dot" aria-hidden="true"></span> REC · 로그인 0 · 음성 서버 전송 0 {wb} <span class="method-tag mono">v{esc(meta["methodology_version"])}</span> <span class="week-new-badge" id="weekNewBadge" hidden></span></p>
     <h1 class="hero-title">회식 2차, 리모컨 잡기 전에<br><span class="led-text">반키 낮춰</span></h1>
-    <p class="hero-sub">코노·회식 마이크 음역대 판정기 × GenRank 한국 음악 순위. 한 소절 흥얼거리면 내 최고 편안 음을 찾고, 노래방에서 몇 키를 내려야 하는지 바로 알려 드립니다.</p>
+    <p class="hero-sub">한 소절 흥얼거리면 내 최고 편안 음을 찾고, GenRank 실측 한국 음악 순위 위에서 <b>노래방 리모컨을 몇 키로 맞춰야 하는지</b> 바로 알려 드립니다. 마이크부터 3곡 세트 뽑기까지, 이 화면이 곧 코인노래방 부스입니다.</p>
 
-    <div class="hero-grid">
-      <section class="panel mic-panel" aria-labelledby="micTitle">
-        <h2 id="micTitle" class="panel-title"><span class="step-no">1</span> 마이크로 한 소절 흥얼거리기</h2>
-        <div class="led-display" aria-live="polite">
-          <div class="led-note mono" id="liveNote">--</div>
-          <div class="led-hz mono"><span id="liveHz">0</span><small>Hz</small></div>
-          <div class="led-cents" id="liveCents">대기 중</div>
-        </div>
-        <div class="led-meter" id="ledMeter" aria-hidden="true">{bars}</div>
-        <button class="btn btn-rec" id="micBtn" type="button" aria-pressed="false">{ICON_MIC}<span id="micBtnLabel">한 소절 흥얼거리기</span></button>
-        <p class="mic-status" id="micStatus">음성은 서버로 전송되지 않아요. 100% 이 브라우저 안에서만 분석합니다.</p>
-        <p class="mic-fallback" id="micFallback" role="status" hidden></p>
-      </section>
+    <div class="booth" aria-label="코인노래방 부스 콘솔">
+      <div class="booth-head">
+        <span class="booth-label mono">COIN NORAEBANG BOOTH · NO.0097</span>
+        <span class="booth-week">{week_badge(meta)} · 주간 갱신 <b class="mono">{esc(wk_code)}</b></span>
+      </div>
+      <div class="booth-grid">
+        <section class="booth-panel mic-panel" aria-labelledby="micTitle">
+          <h2 id="micTitle" class="panel-title"><span class="step-no">1</span> 마이크로 한 소절 흥얼거리기 <span class="panel-title-sub">1클릭 음역대 체크</span></h2>
+          <div class="led-display" aria-live="polite">
+            <div class="led-note mono" id="liveNote">--</div>
+            <div class="led-hz mono"><span id="liveHz">0</span><small>Hz</small></div>
+            <div class="led-cents" id="liveCents">대기 중</div>
+          </div>
+          <div class="led-meter" id="ledMeter" aria-hidden="true">{bars}</div>
+          <button class="btn btn-rec" id="micBtn" type="button" aria-pressed="false">{ICON_MIC}<span id="micBtnLabel">한 소절 흥얼거리기</span></button>
+          <p class="mic-status" id="micStatus">음성은 서버로 전송되지 않아요. 100% 이 브라우저 안에서만 분석합니다.</p>
+          <p class="mic-fallback" id="micFallback" role="status" hidden></p>
 
-      <section class="panel preset-panel" aria-labelledby="presetTitle">
-        <h2 id="presetTitle" class="panel-title"><span class="step-no">2</span> 마이크 없이 1초 설정</h2>
-        <div class="preset-grid" role="group" aria-label="음역 프리셋">{presets_html}</div>
-        <div class="slider-block">
-          <label for="comfortSlider">최고 편안 음 직접 고르기 <span class="muted">(A3~C6)</span></label>
-          <input type="range" id="comfortSlider" class="comfort-slider" data-comfort-slider min="{RANGE_MIN}" max="{RANGE_MAX}" step="1" value="{DEFAULT_COMFORT}" aria-valuetext="F#4">
-          <div class="slider-scale mono" aria-hidden="true"><span>A3</span><span>C4</span><span>C5</span><span>C6</span></div>
+          <div class="preset-block">
+            <h3 class="sub-title">마이크 없이 1초 설정 <span class="muted">— 프리셋 · 슬라이더</span></h3>
+            <div class="preset-grid" role="group" aria-label="음역 프리셋">{presets_html}</div>
+            <div class="slider-block">
+              <label for="comfortSlider">최고 편안 음 직접 고르기 <span class="muted">(A3~C6)</span></label>
+              <input type="range" id="comfortSlider" class="comfort-slider" data-comfort-slider min="{RANGE_MIN}" max="{RANGE_MAX}" step="1" value="{DEFAULT_COMFORT}" aria-valuetext="F#4">
+              <div class="slider-scale mono" aria-hidden="true"><span>A3</span><span>C4</span><span>C5</span><span>C6</span></div>
+            </div>
+            <div class="comfort-now">
+              <span class="comfort-now-label">내 최고 편안 음</span>
+              <strong class="comfort-now-note mono" id="comfortNoteBig">F#4</strong>
+              <span class="comfort-now-hz mono" id="comfortHzBig">370Hz</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="booth-side">
+          <section class="booth-panel remote-panel" aria-labelledby="remoteTitle">
+            <h2 id="remoteTitle" class="panel-title"><span class="step-no">2</span> 리모컨 키 조절 다이얼 <span class="panel-title-sub">KEY SWITCHER</span></h2>
+            <div class="remote-body">
+              <button class="remote-btn" id="keyDownBtn" type="button" aria-label="키 한 단계 내리기 (♭)">−</button>
+              <div class="remote-screen" aria-live="polite">
+                <span class="rs-label mono">KEY</span>
+                <span class="rs-value mono" id="remoteKeyValue">0</span>
+                <span class="rs-text" id="remoteKeyText">원키</span>
+              </div>
+              <button class="remote-btn" id="keyUpBtn" type="button" aria-label="키 한 단계 올리기 (♯)">+</button>
+            </div>
+            <div class="key-scale" role="group" aria-label="리모컨 키 단계">{stops_html}</div>
+            <p class="remote-result" id="remoteResult" aria-live="polite">리모컨 <b>원키(0)</b> 설정에서 바로 부를 수 있는 곡 <b>0</b>곡</p>
+            <p class="remote-hint">회식에서 실제로 누를 리모컨 키를 맞춰 두면 선곡표가 「지금 부를 수 있음 / 몇 키 더 내려야 함」으로 실시간 바뀝니다.</p>
+          </section>
+
+          <section class="booth-panel set-panel" aria-labelledby="setTitle">
+            <h2 id="setTitle" class="panel-title"><span class="step-no">3</span> 오늘 밤 3곡 세트 뽑기 <span class="panel-title-sub">오프닝 · 클라이맥스 · 마무리</span></h2>
+            <ol class="set-list" id="setList">{set_items}</ol>
+            <div class="set-actions">
+              <button class="btn btn-amber btn-sm" id="setDrawBtn" type="button">3곡 세트 다시 뽑기</button>
+              <button class="btn btn-ghost btn-sm" id="setCopyBtn" type="button">{ICON_COPY}<span>카톡용 한 줄 복사</span></button>
+              <button class="btn btn-ghost btn-sm" id="setShareBtn" type="button">{ICON_SHARE}<span>공유</span></button>
+            </div>
+            <p class="set-source mono" id="setSource">GenRank API v2 실측 · {esc(meta["week_badge_text"])}</p>
+          </section>
         </div>
-        <div class="comfort-now">
-          <span class="comfort-now-label">내 최고 편안 음</span>
-          <strong class="comfort-now-note mono" id="comfortNoteBig">F#4</strong>
-          <span class="comfort-now-hz mono" id="comfortHzBig">370Hz</span>
-        </div>
-      </section>
+      </div>
     </div>
 
     {personal_badge}
-    <p class="profile-note"><b>「내 회식 애창곡 키 프로필 저장」</b> — 고른 음역과 예약 영수증은 이 브라우저(localStorage)에 자동 저장됩니다. 다음 회식 때 다시 열면 그대로 유지돼요. (로그인 0)</p>
+    <p class="profile-note"><b>「내 단골 애창곡 보관함 · 음역 프로필」</b> — 고른 음역, 보관함, 성공 메모는 이 브라우저(localStorage)에 자동 저장돼 다음 회식 때 다시 열어도 그대로 유지됩니다. (로그인 0)</p>
+  </div>
+</section>
+
+<section class="mycorner" aria-labelledby="myCornerTitle">
+  <div class="wrap mycorner-grid">
+    <article class="panel profile-panel" id="profilePanel">
+      <h2 id="myCornerTitle" class="panel-title">내 음역대 프로필 <span class="panel-title-sub">지난 측정 대비 변동 추적</span></h2>
+      <div class="profile-now">
+        <strong class="profile-note-big mono" id="profileNote">F#4</strong>
+        <span class="profile-hz mono" id="profileHz">370Hz</span>
+        <span class="profile-delta" id="profileDelta">첫 기록 전</span>
+      </div>
+      <p class="profile-history-text" id="profileHistoryText">마이크로 재거나 프리셋을 고르면 날짜별로 기록되고, 지난 측정 대비 몇 키 올랐는지 알려 드립니다.</p>
+      <div class="profile-history" id="profileHistory" aria-live="polite"></div>
+      <button class="btn btn-ghost btn-sm" id="profileSaveBtn" type="button">오늘 음역으로 기록</button>
+    </article>
+    <article class="panel locker-panel">
+      <h2 class="panel-title">내 단골 애창곡 보관함 <span class="panel-title-sub">곡 · 내 편한 키 · 성공 메모</span> <span class="receipt-count" id="lockerCount">0곡</span></h2>
+      <ul class="locker-list" id="lockerList"></ul>
+      <p class="locker-empty" id="lockerEmpty">아직 저장한 곡이 없어요. 선곡표에서 [보관함 담기]를 누르면 곡·내 편한 키(−5~+3)·성공 메모가 이 브라우저에 남아 다음 회식에 그대로 열립니다.</p>
+      <button class="btn btn-ghost btn-sm" id="lockerOpenBtn" type="button">{ICON_RECEIPT}<span>보관함 · 예약 영수증 열기</span></button>
+    </article>
   </div>
 </section>
 '''
 
-    # 실측 발견 패널 (키 판정기 바로 아래 · 곡 목록 위)
-    findings_html = build_findings_html(data)
+    insight_html = build_insight_strip(data)
 
     # 결과 레일
     cards = "\n".join(song_card_html(a, meta) for a in artists)
@@ -1149,7 +1314,8 @@ def build_index(data):
     )
     filters = (
         '<button class="chip" type="button" data-verdict-filter="all" aria-pressed="true">전체</button>'
-        '<button class="chip chip--ok" type="button" data-verdict-filter="ok" aria-pressed="false">무난하게 부를 수 있음</button>'
+        '<button class="chip chip--fit" type="button" data-verdict-filter="fit" aria-pressed="false">지금 리모컨 설정으로 OK</button>'
+        '<button class="chip chip--ok" type="button" data-verdict-filter="ok" aria-pressed="false">원키 딱 맞음</button>'
         '<button class="chip chip--adjust" type="button" data-verdict-filter="adjust" aria-pressed="false">키 내리면 OK</button>'
         '<button class="chip chip--caution" type="button" data-verdict-filter="caution" aria-pressed="false">초고음 주의</button>'
     )
@@ -1168,14 +1334,16 @@ def build_index(data):
             f'<div class="unmapped-group"><h3>{esc(GENRE_TAB[g])} <span class="muted">· {len(rows)}명</span></h3>'
             f'<ul class="unmapped-list">{li}</ul></div>'
         )
+    unmapped_counts = " · ".join(f"{GENRE_TAB[g]} {len(data['unmapped'][g])}명" for g in GENRE_ORDER)
 
     results = f'''
 <section class="results-section" id="results" aria-labelledby="resultsTitle">
   <div class="wrap">
     <div class="results-head">
       <div class="results-title-wrap">
+        <p class="kicker">SONGBOOK · GenRank 실측 {esc(meta["week_code"])}</p>
         <h2 id="resultsTitle">내 키에 맞는 노래방 애창곡 선곡표</h2>
-        <p class="results-sub">{week_badge(meta, "week-badge--inline")} · 기준 <b id="comfortReadout" class="mono">F#4 · 370Hz</b> · <span id="resultCount">{len(artists)}곡</span> 표시</p>
+        <p class="results-sub">{week_badge(meta, "week-badge--inline")} · 기준 <b id="comfortReadout" class="mono">F#4 · 370Hz</b> · 리모컨 <b id="shiftReadout" class="mono">원키</b> · <span id="resultCount">{len(artists)}곡</span> 표시</p>
       </div>
       <div class="tabs" role="group" aria-label="장르 선택">{tabs}</div>
     </div>
@@ -1196,9 +1364,9 @@ def build_index(data):
 {cards}
     </div>
     <p class="no-results" id="noResults" hidden><span>조건에 맞는 곡이 없습니다.</span> <button class="btn btn-ghost btn-sm" id="resetFilters" type="button">필터 초기화</button></p>
-    <p class="legend"><span class="legend-item v-ok">● 원키 딱 맞음</span> <span class="legend-item v-adjust">● 키 내리면 OK</span> <span class="legend-item v-caution">● 초고음 주의</span> — 판정은 <b>참고 최고음 − 내 최고 편안 음</b> 반음 차이로 계산합니다. {esc(DISCLAIMER)}</p>
+    <p class="legend"><span class="legend-item v-ok">● 원키 딱 맞음</span> <span class="legend-item v-adjust">● 키 내리면 OK</span> <span class="legend-item v-caution">● 초고음 주의</span> · <span class="legend-item v-fit">◆ 지금 리모컨 설정으로 부를 수 있음</span> — 판정은 <b>참고 최고음 − 내 최고 편안 음</b> 반음 차이로 계산합니다. {esc(DISCLAIMER)}</p>
     <details class="unmapped">
-      <summary>키 판정 미등록 가수 · GenRank 순위 표시 (발라드 30명 · 트로트 37명 · K-Pop 45명)</summary>
+      <summary>키 판정 미등록 가수 · GenRank 순위 표시 ({esc(unmapped_counts)})</summary>
       {unmapped_blocks}
     </details>
   </div>
@@ -1210,9 +1378,9 @@ def build_index(data):
   <div class="wrap">
     <h2 id="howTitle" class="section-h2">리모컨 잡기 30초 전, 이렇게 씁니다</h2>
     <ol class="how-list">
-      <li><span class="how-no mono">01</span><h3>한 소절 흥얼 or 프리셋 선택</h3><p>마이크로 「아~」 한 소절을 부르거나, 6개 프리셋·슬라이더로 내 최고 편안 음을 1초 만에 고릅니다. 고른 음역은 이 브라우저에 저장됩니다.</p></li>
-      <li><span class="how-no mono">02</span><h3>선곡표에서 「몇 키 내릴지」 확인</h3><p>GenRank 실측 순위·점수·전주 대비 등락·측정 주 옆의 추천 키 LED 배지와 <b>GenRank 원문 ↗</b> 링크를 함께 확인합니다.</p></li>
-      <li><span class="how-no mono">03</span><h3>부를 순서대로 예약 영수증에 담기</h3><p>[예약 담기]로 곡을 모으면 코인노래방 예약 영수증처럼 순서를 바꾸고, 전체 텍스트를 복사하거나 공유할 수 있습니다.</p></li>
+      <li><span class="how-no mono">01</span><h3>한 소절 흥얼 or 프리셋 선택</h3><p>마이크로 「아~」 한 소절을 부르거나, 6개 프리셋·슬라이더로 내 최고 편안 음을 1초 만에 고릅니다. 고른 음역은 날짜별 프로필로 기록됩니다.</p></li>
+      <li><span class="how-no mono">02</span><h3>리모컨 다이얼을 돌려 몇 키 내릴지 확인</h3><p>리모컨을 ♭2로 맞추면 선곡표에서 지금 부를 수 있는 곡이 ◆로 표시됩니다. GenRank 실측 순위·점수·전주 대비 등락·측정 주 옆의 <b>GenRank 원문 ↗</b> 링크도 함께 확인합니다.</p></li>
+      <li><span class="how-no mono">03</span><h3>3곡 세트를 뽑아 보관함·영수증으로 저장</h3><p>[3곡 세트 뽑기]로 오프닝·클라이맥스·마무리를 받고, 부를 곡은 [보관함 담기]로 모아 내 편한 키·성공 메모를 남기고 카톡용 한 줄로 복사·공유합니다.</p></li>
     </ol>
   </div>
 </section>
@@ -1230,20 +1398,22 @@ def build_index(data):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
         "featureList": [
             "Web Audio API 로컬 마이크 피치 검출",
-            "반키 자동 키 판정",
-            "GenRank 한국 음악 순위 TOP 50",
-            "노래방 예약 영수증 (localStorage)",
+            "리모컨 키 조절 다이얼 · 반키 자동 판정",
+            "오늘 밤 3곡 세트 뽑기 (카톡용 한 줄 복사)",
+            "내 단골 애창곡 보관함 · 음역 프로필 저장 (localStorage)",
+            "GenRank 한국 음악 순위 TOP 50 · 주간 갱신 이력",
             "90편 AI 답변 전수 감사",
         ],
     }
 
     title = "반키 낮춰 — 코노·회식 마이크 음역대 판정기 × GenRank 한국 음악 순위"
-    desc = ("한 소절 흥얼거리면 내 최고 편안 음을 찾아 노래방에서 몇 키를 내려야 하는지 알려 주는 무료 웹앱. "
-            "GenRank 실측 발라드·트로트·K-Pop TOP 50에서 내 키에 맞는 애창곡을 고르고 예약 영수증으로 공유하세요.")
-    body = (hero + findings_html + results + how
-            + '\n<noscript><p class="wrap noscript-note">JavaScript가 꺼져 있어도 기본 F#4 기준 판정과 전체 순위는 볼 수 있습니다. 마이크 판정·필터·영수증은 JavaScript가 필요합니다.</p></noscript>')
+    desc = ("한 소절 흥얼거리면 내 최고 편안 음을 찾아 노래방 리모컨을 몇 키로 맞춰야 하는지 알려 주는 무료 웹앱. "
+            "GenRank 실측 발라드·트로트·K-Pop TOP 50에서 내 키에 맞는 애창곡을 고르고 3곡 세트·예약 영수증·애창곡 보관함으로 공유하세요.")
+    body = (hero + insight_html + results + how
+            + '\n<noscript><p class="wrap noscript-note">JavaScript가 꺼져 있어도 기본 F#4 기준 판정과 전체 순위는 볼 수 있습니다. 마이크 판정·리모컨 다이얼·필터·보관함은 JavaScript가 필요합니다.</p></noscript>')
     return layout(title, desc, "/", body, meta=meta, genrank_url=SOURCE_ROOT, genrank_label="한국 인덱스 홈",
-                  active="home", jsonld=jsonld, body_class="page-home", show_ext=True)
+                  active="home", jsonld=jsonld, body_class="page-home", show_ext=True, og_key="home")
+
 
 
 # ----------------------------------------------------------------------------
@@ -1337,7 +1507,7 @@ def build_discovery(data):
 <section class="method" aria-labelledby="methodTitle">
   <h2 id="methodTitle">방법론 · 재현 가능한 정규식 집계</h2>
   <ol class="method-list">
-    <li><b>표본</b>: GenRank.com API v2 <code>/questions/{{slug}}/results?language=ko</code>의 2026-12-20 주차 응답 15개 질문 × 6개 서비스 = <b>{audit["total"]}편</b> (측정일 {esc(audit["measured_date"])}, KST 기준 12월 20일 주). 질문당 서비스 1회 응답 원문이며, GenRank의 4주 반복 측정 점수와는 다른 '원문 태그 집계'입니다.</li>
+    <li><b>표본</b>: GenRank.com API v2 <code>/questions/{{slug}}/results?language=ko</code>의 {esc(meta["week_start"])} 주차({esc(meta["week_code"])} · 방법론 v{esc(meta["methodology_version"])}) 응답 15개 질문 × 6개 서비스 = <b>{audit["total"]}편</b> (측정일 {esc(audit["measured_date"])}, KST 기준 {esc(meta["week_label"])}). 질문당 서비스 1회 응답 원문이며, GenRank의 4주 반복 측정 점수와는 다른 '원문 태그 집계'입니다.</li>
     <li><b>집계</b>: 이 사이트의 <code>scripts/build_site.py</code>가 빌드할 때마다 원문(<code>raw/res_*.json</code>)에 아래 정규식을 적용해 <b>숫자를 직접 다시 계산</b>합니다. 하드코딩된 수치가 아닙니다.</li>
     <li><b>왜 정규식인가</b>: 90편이라는 작은 표본에서 문장 단위 분류 모델을 쓰면 재현이 어렵습니다. 정규식은 누구나 같은 결과를 검증할 수 있고, 0편(키 조절·곡 번호·BPM)처럼 <b>없다는 사실</b>을 보여 주는 데 적합합니다.</li>
   </ol>
@@ -1363,6 +1533,8 @@ def build_discovery(data):
 </section>
 '''
 
+    discovery_extra = build_discovery_extra(data)
+    cross_s = data["cross"]["summary"]
     body = f'''
 <section class="page-hero">
   <div class="wrap">
@@ -1399,6 +1571,8 @@ def build_discovery(data):
       </div>
     </section>
 
+    {discovery_extra}
+
     <section aria-labelledby="exTitle">
       <h2 id="exTitle" class="section-h2">실제 답변 발췌 카드 (90편 · 220자 이내)</h2>
       <p class="section-sub">원문 전체가 아니라 220자 이내로 줄인 발췌입니다. 태그가 붙은 단어가 실제로 어떤 문맥에서 나왔는지 확인할 수 있습니다.</p>
@@ -1410,11 +1584,123 @@ def build_discovery(data):
 </section>
 '''
 
-    title = "90편 AI 답변 전수 감사 — 키 조절 안내 0편 | 반키 낮춰"
-    desc = ("GenRank 실측 AI 답변 90편(15개 질문 × 6개 서비스)을 정규식으로 전수 집계. 고음·가창력 40/90(44.4%) vs "
-            "키 조절·반키·전조 0/90, TJ/금영 곡 번호 0/90, BPM·박자 0/90. 방법론·정규식·원문 발췌 공개.")
+    mm_ = {x["key"]: x for x in audit["metrics"]}
+    title = f"90편 AI 답변 전수 감사 — 키 조절 안내 {mm_['key_change']['count']}편 | 반키 낮춰"
+    desc = (f"GenRank 실측 AI 답변 90편(15개 질문 × 6개 서비스)을 정규식으로 전수 집계. 고음·가창력 {mm_['high']['count']}/90({mm_['high']['pct']:.1f}%) vs "
+            f"키 조절·반키·전조 {mm_['key_change']['count']}/90, TJ/금영 곡 번호 {mm_['song_number']['count']}/90, BPM·박자 {mm_['bpm']['count']}/90. "
+            f"서비스별 실용 정보 비교, 장르 쏠림, AI 추천 가수 × 평균 음역 교차표 공개.")
     return layout(title, desc, "/discovery/", body, meta=meta, genrank_url=SOURCE_ROOT,
-                  genrank_label="한국 인덱스 홈 · 질문별 응답 원문", active="discovery", body_class="page-discovery")
+                  genrank_label="한국 인덱스 홈 · 질문별 응답 원문", active="discovery", body_class="page-discovery",
+                  og_key="discovery", crumbs=[("90편 전수 감사", "/discovery/")])
+
+
+def build_discovery_extra(data):
+    """v3 데이터 발견 섹션: 서비스별 고음 vs 실용 정보, 장르 쏠림 지수, AI 추천 가수 × 평균 음역 교차표."""
+    meta = data["meta"]
+    audit = data["audit"]
+    cross = data["cross"]
+    cs = cross["summary"]
+    svc = audit["by_service"]
+    svc_max = max(max(s["metrics"]["high"], s["practical"]) for s in svc) or 1
+
+    svc_bars = ""
+    for s in sorted(svc, key=lambda x: (-x["metrics"]["high"], x["short"])):
+        hw = round(100.0 * s["metrics"]["high"] / svc_max, 1)
+        pw = round(100.0 * s["practical"] / svc_max, 1)
+        svc_bars += (
+            '<div class="cmp-row">'
+            f'<span class="cmp-name">{esc(s["short"])}</span>'
+            f'<span class="cmp-bars"><span class="cmp-bar cmp-bar--high"><i style="width:{hw}%"></i></span>'
+            f'<span class="cmp-bar cmp-bar--prac"><i style="width:{pw}%"></i></span></span>'
+            f'<span class="cmp-num mono">{s["metrics"]["high"]}/{s["responses"]} <span class="muted">고음</span> · '
+            f'{s["practical"]}/{s["responses"]} <span class="muted">실용</span></span>'
+            '</div>'
+        )
+
+    conc_cards = ""
+    for c in data["concentration"]:
+        bars = ""
+        for t in c["top5"]:
+            bars += (
+                f'<li><span class="conc-name">{esc(t["name"])}</span>'
+                f'<span class="conc-bar"><i style="width:{min(100, round(t["pct"] * 6, 1))}%"></i></span>'
+                f'<span class="conc-val mono">{t["mentions"]}회 · {t["pct"]:.1f}%</span></li>'
+            )
+        conc_cards += (
+            f'<article class="conc-card"><h3>{esc(c["short"])} <span class="muted mono">4주 · {c["trials"]}회 시도</span></h3>'
+            f'<p class="conc-top"><b>{esc(c["top1"]["name"])}</b> <span class="mono">{c["top1"]["pct"]:.1f}%</span> '
+            f'<span class="muted">· 상위 5명 합계</span> <b class="mono">{c["top5_share"]:.1f}%</b></p>'
+            f'<ul class="conc-list">{bars}</ul>'
+            f'<p class="conc-foot">상위 25명 전체 언급 {c["total_mentions"]}회 중 · 최하위 {c["low"]}회</p></article>'
+        )
+
+    rows_html = ""
+    for i, c in enumerate(cross["items"], 1):
+        if c["mapped"]:
+            need = c["need_male"]
+            cls = "ok" if need <= 0 else ("adjust" if need <= 3 else "caution")
+            key_txt = verdict(c["ref_midi"], DEFAULT_COMPAT_NOTE)["key"]
+            fem = c["need_female"]
+            fem_txt = "원키 OK" if fem <= 0 else f"-{fem}키"
+            fem_cls = "ok" if fem <= 0 else ("adjust" if fem <= 3 else "caution")
+            rows_html += (
+                '<tr>'
+                f'<td class="num mono">{i}</td>'
+                f'<td><b>{esc(c["name"])}</b> <span class="muted mono">· {esc(c["genre_short"])} #{c["rank"]}</span></td>'
+                f'<td class="num mono">{c["mentions"]}회</td>'
+                f'<td><a href="{esc(url(c["path"]))}">{esc(c["display"])} 「{esc(c["song"])}」</a> '
+                f'<span class="muted mono">{esc(c["ref_note"])}</span></td>'
+                f'<td class="num mono"><span class="need need--{cls}">{esc(key_txt)}</span></td>'
+                f'<td class="num mono"><span class="need need--{fem_cls}">{esc(fem_txt)}</span></td>'
+                '</tr>'
+            )
+        else:
+            rows_html += (
+                '<tr>'
+                f'<td class="num mono">{i}</td>'
+                f'<td><b>{esc(c["name"])}</b></td>'
+                f'<td class="num mono">{c["mentions"]}회</td>'
+                '<td class="muted">대표곡 키 미등록</td>'
+                '<td class="num mono muted">–</td><td class="num mono muted">–</td>'
+                '</tr>'
+            )
+
+    dist = cross["dist"]
+    mt = cross["mapped_total"]
+    return f'''
+    <section aria-labelledby="cmpTitle">
+      <h2 id="cmpTitle" class="section-h2">발견 ① 고음·가창력은 말해도, 노래방에서 쓸 실용 정보는 거의 없습니다</h2>
+      <p class="section-sub">90편 응답을 빌드 시점에 정규식으로 재집계한 서비스별 비교. <b>고음·음역</b> = 고음·옥타브·가창력·음역 중 하나 이상, <b>실용</b> = 노래방·난이도·키 조절·TJ/금영 곡 번호·BPM·박자 중 하나 이상이 실제로 나온 답변 수(각 서비스 15편).</p>
+      <div class="cmp-chart" role="img" aria-label="서비스별 고음 언급과 실용 정보 언급 비교">{svc_bars}</div>
+      <p class="table-note">범례: <span class="lg lg--high">■ 고음·음역</span> <span class="lg lg--prac">■ 실용 정보(노래방·키·번호·BPM)</span> · 6개 서비스 모두 키 조절·TJ/금영 곡 번호·BPM·박자 언급은 <b>0/15</b>. 실용 8편은 전부 '노래방' 단어 {audit['metrics'][1]['count']}편과 예매 난이도 {audit['metrics'][2]['count']}편뿐입니다.</p>
+    </section>
+
+    <section aria-labelledby="concTitle">
+      <h2 id="concTitle" class="section-h2">발견 ② AI 추천은 장르마다 1/3이 상위 5명에게 몰립니다</h2>
+      <p class="section-sub">GenRank 4주 언급 매트릭스(상위 25명 × 6개 서비스, 창 {esc(data["genres"]["content-music-ballad"]["mat"]["window"]["from_week"])} ~ {esc(data["genres"]["content-music-ballad"]["mat"]["window"]["to_week"])})의 <code>mentions</code> 합계 기준. 세 장르 모두 상위 5명이 전체 언급의 약 36~38%를 차지하고, 나머지 20명은 나눠 갖습니다.</p>
+      <div class="conc-grid">{conc_cards}</div>
+    </section>
+
+    <section aria-labelledby="crossTitle">
+      <h2 id="crossTitle" class="section-h2">발견 ③ AI 상위 20명 가수, 평균 목소리로는 <span class="hl">{cs["male_hard_pct"]:.0f}%가 4키 이상 내려야</span> 합니다</h2>
+      <p class="section-sub">90편 AI 답변에 등장한 서로 다른 이름 <b>{cs["distinct"]}명 · 총 {cs["total_mentions"]}회</b> 중 가장 많이 언급된 상위 20명을, 이 사이트의 대표곡 참고 최고음과 교차한 결과입니다. 상위 20명 중 <b>{cs["mapped"]}명</b>이 대표곡 키와 매핑됐고, 평균 남성 최고 편안 음 <b>F#4</b> 기준 <b>{cs["male_hard"]}/{cs["mapped"]}명({cs["male_hard_pct"]:.1f}%)</b>의 대표곡이 <b>-4키 이상</b> 내려야 합니다. 평균 여성 <b>D5</b> 기준은 <b>{cs["female_hard"]}/{cs["mapped"]}명({cs["female_hard_pct"]:.1f}%)</b>뿐입니다.</p>
+      <div class="cross-callouts">
+        <div class="callout-mini"><span class="mono">F#4 기준 전체 {mt}곡</span><b>원키 OK {dist["male"]["ok"]}곡 · 1~3키 {dist["male"]["near"]}곡 · 4키+ {dist["male"]["hard"]}곡 ({round(100.0*dist["male"]["hard"]/mt,1):.1f}%)</b></div>
+        <div class="callout-mini"><span class="mono">D5 기준 전체 {mt}곡</span><b>원키 OK {dist["female"]["ok"]}곡 · 1~3키 {dist["female"]["near"]}곡 · 4키+ {dist["female"]["hard"]}곡 ({round(100.0*dist["female"]["hard"]/mt,1):.1f}%)</b></div>
+        <div class="callout-mini"><span class="mono">AI 답변 언급 집중도</span><b>상위 10명 {cs["top10_share"]:.1f}% · 상위 20명 {cs["top20_share"]:.1f}%</b></div>
+      </div>
+      <div class="table-scroll" role="region" aria-label="AI 상위 언급 가수와 평균 음역 교차표" tabindex="0">
+      <table class="audit-table cross-table">
+        <thead><tr><th>#</th><th>AI 답변 최다 언급 가수</th><th>언급</th><th>대표곡 · 참고 최고음</th><th>남 F#4 기준</th><th>여 D5 기준</th></tr></thead>
+        <tbody>{rows_html}</tbody>
+      </table>
+      </div>
+      <p class="table-note">언급 수 = 15개 질문 × 6개 서비스 90편의 응답 엔티티 목록에 이름이 오른 횟수. 대표곡 키는 일반 악보·노래방 참고치이며, 첫 화면의 리모컨 다이얼·음역 설정으로 내 키 기준 결과를 바로 확인할 수 있습니다.</p>
+    </section>
+'''
+
+
+DEFAULT_COMPAT_NOTE = DEFAULT_COMFORT
 
 
 # ----------------------------------------------------------------------------
@@ -1615,9 +1901,18 @@ def build_category(data, key):
     title = f"{short} AI 순위 TOP 50 — {top['name']} 1위 | 반키 낮춰"
     desc = (f"GenRank {meta['week_label']} {short} AI 순위 TOP 50. 1위 {top['name']} (점수 {fmt_score(top['score'])}), "
             f"최대 상승 {riser['name']} {riser['delta']['text']}. 가수별 키 가이드·참고 최고음과 서비스별 4주 언급 히트맵.")
+    cat_ld = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc,
+        "url": canonical_url(f"/c/{key}/"), "inLanguage": "ko",
+        "isPartOf": {"@type": "WebSite", "name": "반키 낮춰", "url": canonical_url("/")},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(rankings),
+                       "itemListElement": [{"@type": "ListItem", "position": r["rank"], "name": r["name"]} for r in rankings[:10]]},
+        "citation": genrank_url,
+    }
     return layout(title, desc, f"/c/{key}/", body, meta=meta, genrank_url=genrank_url,
                   genrank_label=f"{short} 카테고리 페이지", active=GENRE_FILE[key].replace("kpop", "kpop"),
-                  body_class="page-category", og_type="website")
+                  body_class="page-category", og_type="website", jsonld=cat_ld, og_key=f"c-content-music-{GENRE_FILE[key]}",
+                  crumbs=[(short, f"/c/{key}/")])
 
 
 # ----------------------------------------------------------------------------
@@ -1710,9 +2005,18 @@ def build_question(data, q):
     title = f"「{q['text']}」 AI 6개 답변 감사 — 키 조절 {counts['key_change']}/6 | 반키 낮춰"
     desc = (f"GenRank 질문 「{q['text']}」에 6개 AI 서비스(Claude·Gemini·GPT·Google AIO·Naver)가 답한 원문 220자 발췌와 태그. "
             f"고음·가창력 {counts['high']}/6, 노래방 {counts['karaoke']}/6, 키 조절 {counts['key_change']}/6.")
+    q_ld = {
+        "@context": "https://schema.org", "@type": "QAPage", "name": title, "description": desc,
+        "url": canonical_url(q["path"]), "inLanguage": "ko",
+        "mainEntity": {"@type": "Question", "name": q["text"], "text": q["text"],
+                       "answerCount": len(q["responses"]),
+                       "suggestedAnswer": [{"@type": "Answer", "text": r["excerpt"]} for r in q["responses"][:3]]},
+        "citation": genrank_url,
+    }
     return layout(title, desc, q["path"], body, meta=meta, genrank_url=genrank_url,
                   genrank_label="질문 결과 페이지", active=GENRE_FILE[q["genre"]].replace("kpop", "kpop"),
-                  body_class="page-question")
+                  body_class="page-question", jsonld=q_ld, og_key="q-" + q["slug"],
+                  crumbs=[(gshort, f"/c/{q['genre']}/"), ("질문 감사", q["path"])])
 
 
 # ----------------------------------------------------------------------------
@@ -1848,9 +2152,152 @@ def build_entity(data, a):
     title = f"{a['display']} — {a['primary']['genre_short']} {a['primary']['rank']}위 · 「{a['song']}」 참고 최고음 {a['ref_note']} | 반키 낮춰"
     desc = (f"GenRank {a['primary']['genre_short']} {a['primary']['rank']}위 {a['display']} (점수 {fmt_score(a['primary']['score'])}). "
             f"애창곡 「{a['song']}」 참고 최고음 {a['ref_note']} 기준 내 키 판정 계산기와 서비스별 4주 언급 막대.")
+    e_ld = {
+        "@context": "https://schema.org", "@type": "ProfilePage", "name": title, "description": desc,
+        "url": canonical_url(path), "inLanguage": "ko",
+        "mainEntity": {"@type": "MusicGroup", "name": a["display"], "genre": a["primary"]["genre_short"],
+                       "name": a["display"]},
+        "citation": a["genrank_url"],
+    }
+    slug_key = "e-" + hashlib.md5(a["slug"].encode("utf-8")).hexdigest()[:8]
     return layout(title, desc, path, body, meta=meta, genrank_url=a["genrank_url"],
                   genrank_label=f"{a['display']} 엔티티 페이지", active=GENRE_FILE[a["primary"]["genre"]].replace("kpop", "kpop"),
-                  body_class="page-entity", og_type="profile")
+                  body_class="page-entity", og_type="profile", jsonld=e_ld, og_key=slug_key,
+                  crumbs=[(a["primary"]["genre_short"], f"/c/{a['primary']['genre']}/"), (a["display"], path)])
+
+
+def build_weekly(data):
+    """주간 갱신 이력 페이지 — W52→W53 실제 데이터 비교 · 갱신 파이프라인 · 다음 갱신 시각."""
+    meta = data["meta"]
+    wd = data.get("weekly_diff")
+    log = data.get("refresh_log") or {}
+    hist = log.get("history") or []
+    wk = data["week_moves"]
+
+    hist_rows = ""
+    for h in reversed(hist):
+        hist_rows += (
+            '<tr>'
+            f'<td><b class="mono">{esc(h["code"])}</b> <span class="muted">{esc(h["week"])}</span></td>'
+            f'<td class="mono">{esc(h["fetched_at"].replace("T", " ")[:16])}</td>'
+            f'<td class="mono">v{esc(h["methodology"])}</td>'
+            f'<td class="num mono">{h["responses"]}편</td>'
+            f'<td class="num mono">{h["songs_mapped"]}곡</td>'
+            f'<td>{esc(h["note"])}</td>'
+            '</tr>'
+        )
+
+    genre_blocks = ""
+    genre_names = {"ballad": "발라드·R&B", "trot": "트로트", "kpop": "K-Pop"}
+    if wd:
+        for g in ("ballad", "trot", "kpop"):
+            gg = wd["genres"].get(g) or {}
+            new_items = "".join(
+                f'<li><span class="wm-rank mono">#{x["rank"]}</span><b>{esc(x["name"])}</b>'
+                f'<span class="mono muted">점수 {x["score"]}</span><span class="delta delta--new">NEW</span></li>'
+                for x in gg.get("new", [])
+            ) or '<li class="muted">신규 진입 없음</li>'
+            rise_items = "".join(
+                f'<li><span class="wm-rank mono">#{x["to"]}</span><b>{esc(x["name"])}</b>'
+                f'<span class="mono muted">{x["from"]}위 → {x["to"]}위</span><span class="delta delta--up">▲{x["delta"]}</span></li>'
+                for x in gg.get("risers", [])
+            ) or '<li class="muted">상승 없음</li>'
+            fall_items = "".join(
+                f'<li><span class="wm-rank mono">#{x["to"]}</span><b>{esc(x["name"])}</b>'
+                f'<span class="mono muted">{x["from"]}위 → {x["to"]}위</span><span class="delta delta--down">▼{-x["delta"]}</span></li>'
+                for x in gg.get("fallers", [])
+            ) or '<li class="muted">하락 없음</li>'
+            genre_blocks += (
+                f'<article class="wmove-card"><h3>{esc(genre_names[g])} '
+                f'<span class="muted mono">1위 {esc(gg.get("top1", {}).get("name", "–"))} · 전체 {gg.get("total_from", "–")}→{gg.get("total_to", "–")}명</span></h3>'
+                f'<div class="wmove-cols">'
+                f'<div><h4>이번 주 NEW <span class="mono">{gg.get("new_count", 0)}명</span></h4><ul class="wm-list">{new_items}</ul></div>'
+                f'<div><h4>최대 상승</h4><ul class="wm-list">{rise_items}</ul></div>'
+                f'<div><h4>최대 하락</h4><ul class="wm-list">{fall_items}</ul></div>'
+                '</div></article>'
+            )
+
+    # 현재 순위에서 delta 가 있는 곡 (곡 카드 NEW/▲/▼ 배지)
+    live_new = sum(len(v) for v in wk["new"].values())
+    live_up = sum(1 for g in GENRE_ORDER for r in data["genres"][g]["rankings"] if r["delta"]["value"] > 0)
+    live_down = sum(1 for g in GENRE_ORDER for r in data["genres"][g]["rankings"] if r["delta"]["value"] < 0)
+
+    pipeline = " → ".join(f"<code>{esc(p)}</code>" for p in (log.get("pipeline") or []))
+
+    body = f'''
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치"><a href="{esc(url("/"))}">홈</a><span aria-hidden="true">/</span><span>주간 갱신 이력</span></nav>
+    <p class="kicker">WEEKLY REFRESH · 매주 일요일 15:00 KST · {week_badge(meta, "week-badge--inline")}</p>
+    <h1>주간 갱신 <span class="led-text">{esc(meta["week_code"])}</span> — 이번 주 무엇이 바뀌었나</h1>
+    <p class="page-sub">GenRank.com 주간 측정(일요일 갱신)에 맞춰 <code>scripts/update_weekly.sh</code>가 API v2 실측 데이터를 다시 받아 정적 사이트 전체를 재빌드합니다. 이 페이지는 직전 주차(<b class="mono">{esc(wd["from_code"]) if wd else "W52"}</b>) 캐시와 현재 주차(<b class="mono">{esc(meta["week_code"])}</b>) 캐시를 실제로 비교한 결과입니다.</p>
+    <div class="kpi-row">
+      <div class="kpi"><span class="kpi-label">측정 주</span><strong class="mono">{esc(meta["week_start"])}</strong><span class="mono">{esc(meta["week_code"])} · 방법론 v{esc(meta["methodology_version"])}</span></div>
+      <div class="kpi"><span class="kpi-label">TOP 50 NEW 진입</span><strong class="mono">{live_new}명</strong><span class="mono">W52 캐시 대비</span></div>
+      <div class="kpi"><span class="kpi-label">순위 상승</span><strong class="mono">{live_up}명</strong><span class="mono">하락 {live_down}명</span></div>
+      <div class="kpi"><span class="kpi-label">키 매핑 대표곡</span><strong class="mono">{len(data["artists"])}곡</strong><span class="mono">TOP 50 실재 slug 검증</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="weekly-body">
+  <div class="wrap">
+    <section aria-labelledby="wmoveTitle">
+      <h2 id="wmoveTitle" class="section-h2">W52 → W53 실제 변동 <span class="muted">— GenRank API rankings.previous_rank 비교</span></h2>
+      <div class="wmove-grid">{genre_blocks}</div>
+    </section>
+
+    <section aria-labelledby="whistTitle">
+      <h2 id="whistTitle" class="section-h2">갱신 이력 <span class="muted">— 실제 실행 기록</span></h2>
+      <div class="table-scroll" role="region" aria-label="주간 갱신 이력 표" tabindex="0">
+        <table class="audit-table">
+          <thead><tr><th>주차</th><th>실행 시각 (KST)</th><th>방법론</th><th>응답</th><th>매핑곡</th><th>메모</th></tr></thead>
+          <tbody>{hist_rows}</tbody>
+        </table>
+      </div>
+      <p class="table-note">원본 기록은 <code>data/refresh_log.json</code>, 주차 비교는 <code>data/weekly_diff.json</code> 에 커밋되어 있습니다.</p>
+    </section>
+
+    <section aria-labelledby="wpipeTitle">
+      <h2 id="wpipeTitle" class="section-h2">갱신 파이프라인 · 자동화</h2>
+      <ol class="method-list">
+        <li><b>수집</b> <code>scripts/fetch_genrank.py</code> — GenRank API v2 28개 호출(카테고리·질문·순위·8주 추이·4주 매트릭스·응답 15개). GenRank API 키는 환경변수로만 읽고 저장·출력하지 않습니다.</li>
+        <li><b>빌드</b> <code>scripts/build_site.py</code> — 측정 주 배지·순위·90편 감사 수치·NEW/▲/▼ 배지·이 페이지를 새 데이터에서 매번 다시 계산합니다.</li>
+        <li><b>검증</b> <code>scripts/verify_site.py</code> — 고유 메타·JSON-LD·깨진 링크 0·비밀값 0·90편 수치 재계산 일치를 강제합니다.</li>
+        <li><b>실행</b> {pipeline} · cron <code>0 6 * * 0</code>(일 15:00 KST). GitHub App 의 workflows 권한 제약으로 <code>.github/workflows/week.yml</code> 파일은 저장소에 직접 넣지 못해 <code>scripts/week.yml.example</code> 로 제공하며, 동일한 4단계를 cron·로컬에서 그대로 실행할 수 있습니다.</li>
+        <li><b>다음 갱신</b> 2027-01-03(일) 15:00 KST — 현재 캐시 <b class="mono">{esc(meta["week_code"])}</b> · 방법론 v{esc(meta["methodology_version"])}.</li>
+      </ol>
+    </section>
+
+    <p class="genrank-cta"><a class="btn btn-amber" href="{esc(SOURCE_ROOT + "/c/content-music-ballad")}" target="_blank" rel="noopener">GenRank.com에서 이번 주 원문 순위 보기 {ICON_EXT}</a></p>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="wnTitle">
+  <div class="wrap">
+    <h2 id="wnTitle" class="section-h2">이번 주 순위 변동, 선곡표에 바로 반영</h2>
+    <p class="section-sub">선곡표의 곡마다 <span class="delta delta--new">NEW</span> <span class="delta delta--up">▲</span> <span class="delta delta--down">▼</span> 배지와 측정 주 배지가 붙어 있어, 사이트를 다시 열면 이번 주 변동을 그 자리에서 확인할 수 있습니다.</p>
+    <p class="cta-row"><a class="btn btn-amber" href="{esc(url("/"))}">선곡표에서 내 키로 확인하기 {ICON_ARROW}</a></p>
+  </div>
+</section>
+'''
+    title = f"W53 주간 갱신 이력 — W52→W53 순위 변동 | 반키 낮춰"
+    desc = (f"GenRank 주간 갱신 이력: {meta['week_start']} 주(W53 · 방법론 v{meta['methodology_version']}) 실측 데이터로 재빌드. "
+            f"TOP 50 신규 진입 {live_new}명·상승 {live_up}명·하락 {live_down}명, 실제 W52 캐시와 비교한 변동과 갱신 파이프라인 공개.")
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "DataFeed",
+        "name": "반키 낮춰 주간 갱신 이력",
+        "description": desc,
+        "url": canonical_url("/weekly/"),
+        "dataFeedElement": [
+            {"@type": "DataFeedItem", "dateModified": h["week"], "name": f"{h['code']} GenRank 갱신 (v{h['methodology']})"}
+            for h in hist
+        ],
+    }
+    return layout(title, desc, "/weekly/", body, meta=meta, genrank_url=SOURCE_ROOT,
+                  genrank_label="주간 갱신 이력", active="", body_class="page-weekly", jsonld=jsonld, og_key="weekly")
+
 
 
 # ----------------------------------------------------------------------------
@@ -1902,6 +2349,10 @@ def build_public_json(data):
             "week_start": meta["week_start"],
             "previous_week": meta["previous_week"],
             "week_label": meta["week_label"],
+            "week_date": meta["week_date"],
+            "week_code": meta["week_code"],
+            "week_badge_text": meta["week_badge_text"],
+            "previous_week": meta["previous_week"],
             "methodology_version": meta["methodology_version"],
             "source": SOURCE_NAME,
             "source_url": SOURCE_ROOT,
@@ -1958,6 +2409,16 @@ def build_public_json(data):
             "by_service": data["audit"]["by_service"],
             "by_question": data["audit"]["by_question"],
             "practical_any": data["audit"]["practical_any"],
+            "practical": data["audit"]["practical"],
+            "practical_pct": data["audit"]["practical_pct"],
+        },
+        "cross": data["cross"],
+        "concentration": data["concentration"],
+        "weekly": {
+            "refresh_log": data.get("refresh_log"),
+            "diff": data.get("weekly_diff"),
+            "new": {k: [r["name"] for r in v] for k, v in data["week_moves"]["new"].items()},
+            "risers": {k: [{"name": r["name"], "from": r["previous_rank"], "to": r["rank"]} for r in v] for k, v in data["week_moves"]["risers"].items()},
         },
         "questions": [
             {
@@ -2009,6 +2470,11 @@ def main():
     pages.append(("/discovery/", "0.9"))
     html_count += 1
 
+    # weekly
+    write_dist("weekly/index.html", build_weekly(data))
+    pages.append(("/weekly/", "0.8"))
+    html_count += 1
+
     # categories
     for key in GENRE_ORDER:
         write_dist(f"c/{key}/index.html", build_category(data, key))
@@ -2044,6 +2510,15 @@ def main():
             print("WARN: assets/og.png 없음 — scripts/make_og.py 를 먼저 실행하세요", file=sys.stderr)
     if (ASSETS_SRC / "og.png").exists():
         write_dist("og.png", (ASSETS_SRC / "og.png").read_bytes())
+    og_dir = ASSETS_SRC / "og"
+    og_copied = 0
+    if og_dir.exists():
+        for f in sorted(og_dir.glob("*.png")):
+            write_dist(f"og/{f.name}", f.read_bytes())
+            og_copied += 1
+    print(f"  페이지별 og 이미지 {og_copied}개 복사 (assets/og → dist/og)")
+    # 페이지별 og 생성용 메타 (scripts/make_og_pages.py 가 읽음)
+    write_dist("data/pages_meta.json", json.dumps(OG_PAGES, ensure_ascii=False, indent=1))
 
     # sitemap / robots / .nojekyll
     write_dist("sitemap.xml", build_sitemap(data, pages))
