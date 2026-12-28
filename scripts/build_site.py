@@ -46,6 +46,16 @@ else:
 SITE_ORIGIN = (os.environ.get("BANKI_SITE_ORIGIN", "https://james909811-jpg.github.io") or "").rstrip("/")
 
 OG_PAGES = []
+
+
+def asset_ver(name):
+    f = ASSETS_SRC / name
+    if not f.exists():
+        return "0"
+    return hashlib.md5(f.read_bytes()).hexdigest()[:8]
+
+
+ASSET_VER = {"css": asset_ver("style.css"), "js": asset_ver("app.js")}
 SOURCE_NAME = "GenRank.com"
 SOURCE_ROOT = "https://www.genrank.com/ko-kr"
 DISCLAIMER = ("참고 최고음은 일반 악보·노래방 참고치(원키 기준)이며 실제 편곡·옥타브·가성 사용에 따라 달라질 수 있습니다. "
@@ -890,7 +900,7 @@ def head_html(title, description, path, *, og_type="website", jsonld=None, noind
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">\n'
-        f'<link rel="stylesheet" href="{esc(url("/assets/style.css"))}">\n'
+        f'<link rel="stylesheet" href="{esc(url("/assets/style.css"))}?v={ASSET_VER["css"]}">\n'
         + ld +
         "</head>\n"
     )
@@ -1019,7 +1029,7 @@ def layout(title, description, path, body, *, meta, genrank_url=SOURCE_ROOT, gen
         + footer_html(genrank_url, genrank_label, meta)
         + receipt_dock_html()
         + crumb_ld
-        + f'<script src="{esc(url("/assets/app.js"))}" defer></script>\n'
+        + f'<script src="{esc(url("/assets/app.js"))}?v={ASSET_VER["js"]}" defer></script>\n'
         + "</body>\n</html>\n"
     )
 

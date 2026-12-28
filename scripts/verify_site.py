@@ -206,6 +206,7 @@ def main():
                     missing.setdefault(route, set()).add(val)
                 continue
             path_part, _, frag = val.partition("#")
+            path_part = path_part.split("?", 1)[0]
             if not path_part:
                 continue
             if path_part.startswith("/"):
