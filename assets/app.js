@@ -982,6 +982,7 @@
 
   // ---------- 데이터 상태 안내 (로딩 스켈레톤 · 느린 응답 · 실패/오프라인 · 다시 시도) ----------
   var dataState = { req: 0, slowTimer: 0, hardTimer: 0 };
+  var netDemo = ''; // ?net=error|slow|offline 상태 시뮬레이션 (테스트·검증용). 다시 시도 시 'ok'로 해제
 
   function dataUrl() {
     var s = document.querySelector('script[src*="assets/app.js"]');
@@ -1007,10 +1008,20 @@
     if (dataState.slowTimer) { window.clearTimeout(dataState.slowTimer); dataState.slowTimer = 0; }
     if (dataState.hardTimer) { window.clearTimeout(dataState.hardTimer); dataState.hardTimer = 0; }
   }
+  function netDemoMode() {
+    if (netDemo) return netDemo === 'ok' ? '' : netDemo;
+    var m = /[?&]net=(offline|error|slow)/.exec(window.location.search || '');
+    return m ? m[1] : '';
+  }
   function loadData() {
     if (!window.fetch || !window.JSON) return;
     var myReq = ++dataState.req;
     clearDataTimers();
+    var demo = netDemoMode();
+    if (demo === 'offline') {
+      setDataStatus('offline', '오프라인 상태입니다. 저장된 정적 화면으로 계속 사용할 수 있어요 — 순위·키 판정·보관함은 그대로 동작하고, 온라인이 되면 자동으로 최신 주간 데이터를 다시 확인합니다.', false);
+      return;
+    }
     if (navigator.onLine === false) {
       setDataStatus('offline', '오프라인 상태입니다. 저장된 정적 화면으로 계속 사용할 수 있어요 — 순위·키 판정·보관함은 그대로 동작하고, 온라인이 되면 자동으로 최신 주간 데이터를 다시 확인합니다.', false);
       return;
@@ -1020,6 +1031,22 @@
       if (myReq !== dataState.req) return;
       setDataStatus('slow', '데이터 응답이 느립니다… 잠시만 기다려 주세요. 정적 화면은 이미 사용할 수 있습니다.', false);
     }, 1500);
+    if (demo === 'error') {
+      window.setTimeout(function () {
+        if (myReq !== dataState.req) return;
+        clearDataTimers();
+        setDataStatus('error', '데이터 요청에 실패했습니다. 저장된 정적 화면으로 표시 중입니다. [다시 시도]를 누르거나 새로고침해 주세요.', true);
+      }, 600);
+      return;
+    }
+    if (demo === 'slow') {
+      window.setTimeout(function () {
+        if (myReq !== dataState.req) return;
+        clearDataTimers();
+        setDataStatus('slow', '데이터 응답이 느립니다… 잠시만 기다려 주세요. 정적 화면은 이미 사용할 수 있습니다.', false);
+      }, 1500);
+      return;
+    }
     var ctrl = window.AbortController ? new AbortController() : null;
     dataState.hardTimer = window.setTimeout(function () {
       if (ctrl) { try { ctrl.abort(); } catch (e) {} }
@@ -1151,7 +1178,7 @@
         showToast('필터를 초기화했어요');
         return;
       }
-      if (t.closest && t.closest('#dataRetry')) { loadData(); return; }
+      if (t.closest && t.closest('#dataRetry')) { netDemo = 'ok'; loadData(); return; }
       var copyBtn = t.closest ? t.closest('[data-copy-btn]') : null;
       if (copyBtn) {
         var card = copyBtn.closest('[data-song-card]');
